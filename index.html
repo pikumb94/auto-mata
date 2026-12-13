@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-14T00:15 unmake">
+<meta name="build" content="2026-12-14T00:25 exit">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: gioco minimale di costruzione di automi a stati finiti deterministici (DFA) su un foglio completamente bianco di giorno o nero di notte, con musica ambient rilassante che di notte diventa ovattata. Il giocatore legge un linguaggio in notazione matematica, disegna stati e transizioni con gesti guidati e guarda i simboli scorrere dal nastro lungo l'automa. La verifica controlla l'equivalenza esatta e mostra il controesempio più corto. Puzzle educativo di linguaggi formali in stile LaTeX, font Computer Modern.">
@@ -250,7 +250,7 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Dettagli">
   <nav id="nav" aria-label="Esercizi"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-14 · 00:15 · unmake</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-14 · 00:25 · exit</p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
  </aside>
@@ -815,13 +815,16 @@ async function play(w,rid,item){
  const fin=toks.filter(t=>st(t.q).f),rest=toks.filter(t=>!st(t.q).f);
  if(fin.length){
   for(const t of rest){const g=t.g;anim(400,u=>{g.style.opacity=1-u})}
-  const ex=fin.map(t=>{const B=st(t.q),a=finAng(t.q),c=Math.cos(a),n=Math.sin(a);for(const ts of t.g.lastChild.children)ts.classList.remove('u');return{g:t.g,B,s0:{x:B.x+R*c,y:B.y+R*n},s1:{x:B.x+(R+40)*c,y:B.y+(R+40)*n}}});
+  const ex=fin.map(t=>{const B=st(t.q),a=finAng(t.q),c=Math.cos(a),n=Math.sin(a);for(const ts of t.g.lastChild.children)ts.classList.remove('u');return{g:t.g,B,s0:{x:B.x+R*c,y:B.y+R*n},s1:{x:B.x+(R+36)*c,y:B.y+(R+36)*n},s2:{x:B.x+(R+100)*c,y:B.y+(R+100)*n}}});
   if(!await tween(160,t=>{const u=ease(t);for(const e of ex)at(e.g,e.B.x+(e.s0.x-e.B.x)*u,e.B.y+(e.s0.y-e.B.y)*u)},rid))return null;
   setCurs([]);
   if(!await tween(420,t=>{const u=ease(t);for(const e of ex)at(e.g,e.s0.x+(e.s1.x-e.s0.x)*u,e.s0.y+(e.s1.y-e.s0.y)*u)},rid))return null;
   for(const t of fin)fireF(t.q);sfx('acc');
+  for(const e of ex){const cc=e.g.firstChild;anim(360,t=>cc.setAttribute('r',6.5+4*Math.sin(t*Math.PI)))}
+  if(!await tween(560,t=>{const u=1-(1-t)**3;for(const e of ex)at(e.g,e.s1.x+(e.s2.x-e.s1.x)*u,e.s1.y+(e.s2.y-e.s1.y)*u)},rid))return null;
+  if(!await pause(180,rid))return null;
   for(const e of ex)e.g.style.opacity=0;
-  return{acc:true,q:fin[0].q,pt:vp(ex[0].s1.x,ex[0].s1.y-13)};
+  return{acc:true,q:fin[0].q,pt:vp(ex[0].s2.x,ex[0].s2.y-13)};
  }
  sfx('no');for(const t of toks)t.g.style.opacity=0;setCurs([]);
  const B=st(toks[0].q);return{acc:false,q:toks[0].q,pt:vp(B.x,B.y-R-16)};
