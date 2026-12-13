@@ -217,6 +217,9 @@ html.det #det{opacity:1;visibility:visible;transform:none}
 #f169{position:fixed;inset:0;z-index:100;background:#1c1c1c}
 #f169 iframe{position:absolute;left:50%;top:50%;width:1920px;height:1080px;border:0;transform-origin:center;background:#fff}
 #x169{position:absolute;top:8px;right:8px;z-index:2;color:#bbb;border-color:#555;background:#1c1c1c}
+#top,#rc,#tl{transition:opacity .8s,visibility .8s}
+html:not(.pre) #top{transition-delay:.7s}
+html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -500,7 +503,7 @@ function render(){
  for(const g of[...gE.children])if(!g.classList.contains('gone')&&!he.has(g.dataset.k))kill(g);
  const I=p.init!=null&&st(p.init);
  ia.style.display=I?'':'none';if(I)ia.setAttribute('d',`M${I.x-R-44},${I.y} L${I.x-R},${I.y}`);
- const has=p.st.length>0;$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has);
+ const has=p.st.length>0;root.classList.toggle('pre',TUT()&&!has);$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has);
  formal();place();guide();save();
 }
 function formal(){
@@ -668,12 +671,12 @@ svg.addEventListener('pointerdown',ev=>{
  }
  if(eg){if(TUT())return;if(ev.pointerType!=='mouse'){const k=eg.dataset.k;lp=setTimeout(()=>edgeMenu(k),550);return}if(sel!=null||popK){sel=null;popK=null;render()}return}
  const now=performance.now();
- if(gpos){if(ev.pointerType!=='mouse')gaim(p.x,p.y,true);tap=null;addState(gp.x,gp.y)}
+ if(gpos){if(TUT()){if(Math.hypot(p.x-gp.x,p.y-gp.y)>R+12)return}else if(ev.pointerType!=='mouse')gaim(p.x,p.y,true);tap=null;addState(gp.x,gp.y)}
  else if(tap&&tap.i==null&&now-tap.t<350&&Math.hypot(p.x-tap.x,p.y-tap.y)<24){tap=null;if(!TUT()||hk==='new')addState(p.x,p.y)}
  else{tap={t:now,x:p.x,y:p.y,i:null};if(sel!=null||popK||!pop.hidden){sel=null;popK=null;render()}}
 });
 svg.addEventListener('pointermove',ev=>{
- const p=pt(ev);if(drag&&Math.hypot(p.x-drag.x0,p.y-drag.y0)>6)lpClear();if(!drag){hover(p);if(gpos&&ev.pointerType==='mouse')gaim(p.x,p.y);return}
+ const p=pt(ev);if(drag&&Math.hypot(p.x-drag.x0,p.y-drag.y0)>6)lpClear();if(!drag){hover(p);if(gpos&&ev.pointerType==='mouse'&&!TUT())gaim(p.x,p.y);return}
  const d=Math.hypot(p.x-drag.x0,p.y-drag.y0);
  if(drag.mode==='move'){
   if(!drag.moved&&d<4)return;
