@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-13T23:25 chime">
+<meta name="build" content="2026-12-13T23:45 whoosh">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: gioco minimale di costruzione di automi a stati finiti deterministici (DFA) su un foglio completamente bianco di giorno o nero di notte, con musica ambient rilassante che di notte diventa ovattata. Il giocatore legge un linguaggio in notazione matematica, disegna stati e transizioni con gesti guidati e guarda i simboli scorrere dal nastro lungo l'automa. La verifica controlla l'equivalenza esatta e mostra il controesempio più corto. Puzzle educativo di linguaggi formali in stile LaTeX, font Computer Modern.">
@@ -250,7 +250,7 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Dettagli">
   <nav id="nav" aria-label="Esercizi"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-13 · 23:25 · chime</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-13 · 23:45 · whoosh</p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
  </aside>
@@ -329,7 +329,7 @@ function aStart(){
    AU.ep=C.createGain();AU.ep.connect(AU.mus);AU.ep.connect(AU.dl);
    AU.nt=C.currentTime+.4;AU.bt=0;AU.mel=74;setInterval(aTick,300);
   }
-  AU.c.resume();AU.m.gain.setTargetAtTime(vol(),AU.c.currentTime,1.5);
+  AU.c.resume();AU.m.gain.setTargetAtTime(vol(),AU.c.currentTime,.25);
  }catch(e){}
 }
 function voice(f,t,a,hold,rel,g,type,det,dst){
@@ -342,25 +342,28 @@ const BEAT=.8;
 const PROG=[{r:38,v:[57,61,64,66,69]},{r:43,v:[55,59,62,66,69]},{r:45,v:[57,59,61,64,69]},{r:42,v:[54,57,62,64,69]},{r:38,v:[57,62,64,66,71]},{r:40,v:[55,59,62,66,71]}];
 function ep(m,t,g,dur,dst){const C=AU.c,f=hz(m),e=C.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.012);e.gain.exponentialRampToValueAtTime(.0001,t+dur);e.connect(dst||AU.ep);
  [[1,1],[2,.16],[3,.03]].forEach(([h,a])=>{const o=C.createOscillator(),og=C.createGain();o.type='sine';o.frequency.value=f*h;og.gain.value=a;o.connect(og);og.connect(e);o.start(t);o.stop(t+dur+.05)})}
-function pad(m,t,g,dur,det){const C=AU.c,e=C.createGain(),a=dur*.35,r=dur*.45;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+a);e.gain.setValueAtTime(g,t+dur-r);e.gain.linearRampToValueAtTime(0,t+dur);e.connect(AU.mus);
+function pad(m,t,g,dur,det,af){const C=AU.c,e=C.createGain(),a=dur*(af||.35),r=dur*.45;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+a);e.gain.setValueAtTime(g,t+dur-r);e.gain.linearRampToValueAtTime(0,t+dur);e.connect(AU.mus);
  [['triangle',-det],['sine',det]].forEach(([ty,d])=>{const o=C.createOscillator();o.type=ty;o.frequency.value=hz(m);o.detune.value=d;o.connect(e);o.start(t);o.stop(t+dur+.05)})}
 function aTick(){
  const C=AU.c;if(!C||C.state!=='running')return;const t=C.currentTime;
  if(AU.nt<t)AU.nt=t+.1;if(!AU.nn||AU.nn<t)AU.nn=t+1.5;
  if(t+1.5>AU.nt){
   const ch=PROG[AU.bt%PROG.length],T=AU.nt;AU.cur=ch;
-  pad(ch.r,T,.03,14,3);pad(ch.r+12,T,.012,14,5);
-  ch.v.forEach((v,k)=>pad(v,T+k*.35,.0085,14,4+k));
+  const af=AU.bt?.35:.06;pad(ch.r,T,.03,14,3,af);pad(ch.r+12,T,.012,14,5,af);
+  ch.v.forEach((v,k)=>pad(v,T+k*(AU.bt?.35:.12),.0085,14,4+k,af));
   AU.bt++;AU.nt+=10;
  }
 }
 function nz(t,d,f,q,g){const C=AU.c;if(!AU.nb2){const n=C.sampleRate*.5,b=C.createBuffer(1,n,C.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;AU.nb2=b}const src=C.createBufferSource();src.buffer=AU.nb2;const bp=C.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*(.92+Math.random()*.16);bp.Q.value=q;const e=C.createGain();e.gain.setValueAtTime(g,t);e.gain.exponentialRampToValueAtTime(.001,t+d);src.connect(bp);bp.connect(e);e.connect(AU.fx);src.start(t,Math.random()*.4);src.stop(t+d+.02)}
+function whoosh(t,d){const C=AU.c;if(!AU.nb2)nz(t,.001,1000,1,.0001);const src=C.createBufferSource();src.buffer=AU.nb2;src.loop=true;const bp=C.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.4;bp.frequency.setValueAtTime(420,t);bp.frequency.exponentialRampToValueAtTime(2200,t+d*.55);bp.frequency.exponentialRampToValueAtTime(800,t+d);const e=C.createGain();e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(.13,t+d*.45);e.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(bp);bp.connect(e);e.connect(AU.fx);src.start(t,Math.random()*.3);src.stop(t+d+.05)}
 function sfx(k,i){
  const C=AU.c;if(!C||S.nofx||C.state!=='running')return;const t=C.currentTime+.01;
  if(k==='step')voice(hz(PEN[(i*2)%PEN.length]),t,.006,0,.9,.085,'sine');
  if(k==='tick')voice(hz(93),t,.002,0,.06,.022,'sine');
  if(k==='key'){nz(t,.028,2600,1.1,.5);voice(110,t,.002,0,.09,.16,'sine');voice(220,t,.001,0,.03,.04,'triangle');nz(t+.055+Math.random()*.02,.018,4200,1.6,.18)}
  if(k==='make'){AU.mk=((AU.mk||0)+1)%CHM.length;ep(CHM[AU.mk],t,.05,2.4,AU.fx)}
+ if(k==='whoosh'){whoosh(t,i||.9)}
+ if(k==='hint')ep(81,t,.032,1.8,AU.fx);
  if(k==='chime'){ep(81,t,.045,2.8,AU.fx);ep(86,t+.14,.035,2.8,AU.fx)}
  if(k==='acc')[74,76,78,81,83,86].forEach((m,j)=>voice(hz(m),t+j*.075,.008,0,1.4,.07,'sine'));
  if(k==='no'){voice(hz(71),t,.006,.06,.22,.075,'sine');voice(hz(66),t+.17,.006,.08,.38,.075,'sine')}
@@ -528,7 +531,11 @@ function place(){
 }
 
 /* ---------- guida gestuale ---------- */
-let gp=null,gt=null,graf=0;
+let gp=null,gt=null,graf=0,hintSnd=null;
+setInterval(()=>{if(!hintSnd||!AU.c||running)return;let ph,per,off;
+ if(hintSnd.k==='new'){per=2000;off=1120;ph=(performance.now()-hintSnd.t0)%per}else{per=2800;off=1750;ph=(svg.getCurrentTime()*1000)%per}
+ const pv=hintSnd.ph;hintSnd.ph=ph;if(pv==null)return;
+ if(pv<=ph?(pv<off&&ph>=off):(pv<off||ph>=off))sfx('hint')},40);
 function gfollow(){graf=0;if(!gp||!gt)return;gp.x+=(gt.x-gp.x)*.055;gp.y+=(gt.y-gp.y)*.055;const w=$('gw');if(w)w.setAttribute('transform',`translate(${gp.x},${gp.y})`);if(Math.hypot(gt.x-gp.x,gt.y-gp.y)>.3)graf=requestAnimationFrame(gfollow)}
 function gaim(x,y,now){if(!gp)return;const b=lim();gt={x:Math.max(b.x[0],Math.min(b.x[1],x)),y:Math.max(b.y[0],Math.min(b.y[1],y))};if(now||RM){gp.x=gt.x;gp.y=gt.y;const w=$('gw');if(w)w.setAttribute('transform',`translate(${gp.x},${gp.y})`);return}if(!graf)graf=requestAnimationFrame(gfollow)}
 let gSig='',gpos=null,hk=null,hs=null;const TUT=()=>S.lv<=1&&!S.done[S.lv];const canNext=()=>(won||S.done[S.lv]!=null)&&!running&&S.lv<LV.length-1;
@@ -552,7 +559,7 @@ function guide(){
   g=tapAt(x1,y,4,D,.02)+`<path class="gp" d="${d}" opacity="0">${A('opacity','0;0;.9;.9;0','0;.12;.3;.85;1',D)}</path><circle class="gc" cx="${x2}" cy="${y}" r="${R}" opacity="0">${A('opacity','0;0;.8;.8;0','0;.6;.7;.88;1',D)}</circle><circle class="gd" r="5" opacity="0"><animateMotion dur="${D}" repeatCount="indefinite" path="${d}" keyPoints="0;0;1;1" keyTimes="0;.14;.62;1" calcMode="linear"/>${A('opacity','0;1;1;0;0','0;.04;.62;.72;1',D)}</circle>`}
  if(k==='final'&&s){const D='2.6s',t=finAng(s.i),c=Math.cos(t),n=Math.sin(t),d=`M${s.x+R*c},${s.y+R*n} L${s.x+(R+34)*c},${s.y+(R+34)*n}`;
   g=tapAt(s.x,s.y,R,D,.04)+tapAt(s.x,s.y,R,D,.2)+`<path class="gfa" style="stroke-dasharray:34" d="${d}" marker-end="url(#arg)" opacity="0">${A('stroke-dashoffset','34;34;0;0','0;.38;.58;1',D)}${A('opacity','0;0;1;1;0','0;.36;.4;.88;1',D)}</path>`}
- const gs=k==='new'?'new'+tut:k+g;if(gs!==gSig){gSig=gs;gG.innerHTML=g?`<g class="hw">${g}</g>`:''}
+ const gs=k==='new'?'new'+tut:k+g;if(gs!==gSig){gSig=gs;hintSnd=k==='new'&&tut?{k:'new',t0:performance.now()}:k==='link'?{k:'link'}:null;gG.innerHTML=g?`<g class="hw">${g}</g>`:''}
  hk=k;hs=s?s.i:null;for(const g of gS.children)g.classList.toggle('dtap',k==='final'&&!!s&&+g.dataset.i===s.i);$('verify').classList.toggle('nudge',k==='verify');$('tn').hidden=true;tapeEl.classList.toggle('invite',k==='own'&&document.activeElement!==win);
  $('ht').hidden=true;
 }
@@ -573,6 +580,7 @@ const Ms=()=>[...document.querySelectorAll('#rl1 .mord,#rl2 .mord,#lm .lh .mord,
 const cmpM=()=>[...document.querySelectorAll('#cmp .cM .mord')].find(e=>e.textContent==='M');
 function hideM(){for(const m of Ms()){m.style.transition='none';m.style.opacity=0}}
 function flyM(r0){
+ setTimeout(()=>sfx('whoosh',1.1*K),120);
  const ms=Ms().filter(m=>m.getBoundingClientRect().width>0);for(const m of ms){m.style.transition='none';m.style.opacity=0}for(const m of Ms())if(!ms.includes(m))m.style.opacity='';
  if(RM||!ms.length||!r0.width){for(const m of ms)m.style.opacity='';return}
  const x0=r0.left+r0.width/2,y0=r0.top+r0.height/2,s0=r0.height/32*1.15;
@@ -767,7 +775,7 @@ async function play(w,rid,item){
  const I=st(p.init),tail={x:I.x-R-44,y:I.y};at(tok,tail.x,tail.y);
  {const sr=strip.getBoundingClientRect(),to=vp(tail.x,tail.y-17),f=document.createElement('span');f.className='gl';f.style.fontSize='26.45px';tex(f,tw(w));fx.append(f);
   const x0=w?sr.left+w.length*CW/2:tapeEl.getBoundingClientRect().left+tapeEl.clientWidth/2,y0=sr.top+sr.height/2;
-  if(!await tween(760,t=>{const u=ease(t);f.style.transform=`translate(${x0+(to.x-x0)*u}px,${y0+(to.y-y0)*u-Math.sin(u*Math.PI)*36}px) translate(-50%,-50%) scale(${u<.3?1:1-(1-17/32)*ease((u-.3)/.7)})`},rid)){f.remove();return null}
+  sfx('whoosh',.76*sp());if(!await tween(760,t=>{const u=ease(t);f.style.transform=`translate(${x0+(to.x-x0)*u}px,${y0+(to.y-y0)*u-Math.sin(u*Math.PI)*36}px) translate(-50%,-50%) scale(${u<.3?1:1-(1-17/32)*ease((u-.3)/.7)})`},rid)){f.remove();return null}
   const lbl=tok.lastChild;tok.style.opacity=1;tok.firstChild.style.opacity=0;lbl.style.opacity=0;
   if(!await tween(380,t=>{f.style.opacity=1-t;lbl.style.opacity=t;tok.firstChild.style.opacity=t},rid)){f.remove();return null}
   f.remove();}
@@ -873,7 +881,7 @@ async function verify(){
   if(!await pause(380,rid))return;
   {const a=it.getBoundingClientRect(),f=document.createElement('span');f.className='gl';f.style.fontSize='18.2px';tex(f,tw(w));fx.append(f);
    tapeIdle=false;buildTape(w);shiftTape(0,true);strip.style.opacity=0;head.style.opacity=0;const b=strip.getBoundingClientRect(),bx=w?b.left+w.length*CW/2:tapeEl.getBoundingClientRect().left+tapeEl.clientWidth/2,by=b.top+b.height/2;
-   if(!await tween(560,u=>{const k=ease(u);f.style.transform=`translate(${a.left+a.width/2+(bx-a.left-a.width/2)*k}px,${a.top+a.height/2+(by-a.top-a.height/2)*k}px) translate(-50%,-50%) scale(${1+(32/22-1)*k})`},rid)){f.remove();return}
+   sfx('whoosh',.56*sp());if(!await tween(560,u=>{const k=ease(u);f.style.transform=`translate(${a.left+a.width/2+(bx-a.left-a.width/2)*k}px,${a.top+a.height/2+(by-a.top-a.height/2)*k}px) translate(-50%,-50%) scale(${1+(32/22-1)*k})`},rid)){f.remove();return}
    f.remove();strip.style.opacity='';head.style.opacity=w?'':0;sfx('print',Math.max(1,w.length));}
   fast=base.has(w)?1.25:2.2;const r=await play(w,rid);fast=1.25;if(!r||rid!==RID)return;it.classList.add('done',r.acc?'ok':'no');
   const e=acc(D,w);verdict(w,r,e);if(w===ch.ce)ceR={...r,exp:e};await addRes(w,r.acc,e,w===ch.ce,r.pt);
@@ -904,7 +912,8 @@ function infinite(p){
  return U.some(q=>!col[q]&&dfs(q));
 }
 const slx=(a,b)=>a.length-b.length||(a<b?-1:a>b?1:0);
-async function flyTo(t,a,el,ms){
+async function flyTo(t,a,el,ms,q){
+ if(!q)sfx('whoosh',ms*K/1000);
  const b=el.getBoundingClientRect(),f=document.createElement('span');f.className='gl';f.style.fontSize='22px';tex(f,t);fx.append(f);
  const x0=a.left+a.width/2,y0=a.top+a.height/2,x1=b.left+b.width/2,y1=b.top+b.height/2;
  await animP(RM?0:ms,u=>{const k=ease(u);f.style.transform=`translate(${x0+(x1-x0)*k}px,${y0+(y1-y0)*k-Math.sin(k*Math.PI)*22}px) translate(-50%,-50%)`});f.remove();
@@ -934,7 +943,7 @@ async function addLM(w,from){
  if(isNew){x=lmEl(w);x.style.opacity=0;lmInsert(x)}
  const b=x.getBoundingClientRect(),f=document.createElement('span');f.className='gl';tex(f,td(w));fx.append(f);
  const s1=parseFloat(getComputedStyle($('lm')).fontSize)*1.21/32;
- await animP(620,u=>{const k=ease(u);f.style.transform=`translate(${from.x+(b.left+b.width/2-from.x)*k}px,${from.y+(b.top+b.height/2-from.y)*k-Math.sin(k*Math.PI)*24}px) translate(-50%,-50%) scale(${.58+(s1-.58)*k})`});
+ sfx('whoosh',.62*K);await animP(620,u=>{const k=ease(u);f.style.transform=`translate(${from.x+(b.left+b.width/2-from.x)*k}px,${from.y+(b.top+b.height/2-from.y)*k-Math.sin(k*Math.PI)*24}px) translate(-50%,-50%) scale(${.58+(s1-.58)*k})`});
  f.remove();x.style.opacity='';sfx('put',ls.children.length);
  if(!isNew){x.classList.remove('shk');void x.offsetWidth;x.classList.add('shk')}
 }
@@ -956,7 +965,7 @@ async function showL(rid,ch){const lang=$('lang'),lm=$('lm'),lc=$('lc'),D=lvl();
   const src=lang.querySelector('.katex'),fr=src.getBoundingClientRect(),to=lc.getBoundingClientRect(),cl=src.cloneNode(true);
   cl.style.cssText=`position:fixed;left:${fr.left}px;top:${fr.top}px;font-size:${getComputedStyle(src).fontSize};margin:0;transform-origin:0 0;z-index:9;pointer-events:none`;document.body.append(cl);
   const sc=to.width/fr.width;
-  await animP(900,u=>{const k=ease(u);cl.style.transform=`translate(${(to.left-fr.left)*k}px,${(to.top-fr.top)*k}px) scale(${1+(sc-1)*k})`});
+  sfx('whoosh',.9*K);await animP(900,u=>{const k=ease(u);cl.style.transform=`translate(${(to.left-fr.left)*k}px,${(to.top-fr.top)*k}px) scale(${1+(sc-1)*k})`});
   cl.remove();lc.style.opacity='';if(rid!==RID)return false;
   if(!await pause(450,rid))return false;
   const lcs=lc.querySelector('.lcs');lcs.style.transition='opacity .35s';lcs.style.opacity=0;
@@ -976,7 +985,7 @@ async function matchLM(ch,rid){
  const rL=srcL.getBoundingClientRect(),rM=(LM.querySelector('.mord')?[...LM.querySelectorAll('.mord')]:[LM]);
  const mR=LM.getBoundingClientRect(),mFirst=rM[0].getBoundingClientRect(),mLast=[...LM.querySelectorAll('.mclose')].pop()||rM[rM.length-1],mL=mLast.getBoundingClientRect(),rLM={left:mFirst.left,top:mR.top,width:mL.right-mFirst.left,height:mR.height};
  LM.classList.add('pf');LM.style.opacity=0;if(lcl)lcl.style.opacity=0;
- await Promise.all([flyTo('L',rL,cL,820),flyTo('L(M)',rLM,cM,820)]);if(rid!==RID)return;
+ await Promise.all([flyTo('L',rL,cL,820),flyTo('L(M)',rLM,cM,820,1)]);if(rid!==RID)return;
  LM.classList.add('gone');if(lcl)lcl.classList.add('gone');
  cL.style.opacity=cM.style.opacity=1;cr.style.opacity=1;sfx('ask');
  if(!await pause(620,rid))return;
