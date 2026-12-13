@@ -313,7 +313,7 @@ const learn=k=>{if(!S.learn[k]){S.learn[k]=1;save()}};
 const AU={c:null};
 const hz=m=>440*2**((m-69)/12);
 const CH=[[50,57,62,64,69],[47,54,59,62,66],[43,50,55,59,62,66],[45,52,57,61,64,69]],PEN=[62,64,66,69,71,74,76,78,81];
-const vol=()=>.42;
+const vol=()=>.42,CHM=[74,76,78,81,83,86,88,90];
 function aStart(){
  if(S.mute&&S.nofx)return;
  try{
@@ -338,7 +338,7 @@ function voice(f,t,a,hold,rel,g,type,det,dst){
 // --- musica: ambient luminoso in Re maggiore, accordi lenti e note sparse
 const BEAT=.8;
 const PROG=[{r:38,v:[57,61,64,66,69]},{r:43,v:[55,59,62,66,69]},{r:45,v:[57,59,61,64,69]},{r:42,v:[54,57,62,64,69]},{r:38,v:[57,62,64,66,71]},{r:40,v:[55,59,62,66,71]}];
-function ep(m,t,g,dur){const C=AU.c,f=hz(m),e=C.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.012);e.gain.exponentialRampToValueAtTime(.0001,t+dur);e.connect(AU.ep);
+function ep(m,t,g,dur,dst){const C=AU.c,f=hz(m),e=C.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.012);e.gain.exponentialRampToValueAtTime(.0001,t+dur);e.connect(dst||AU.ep);
  [[1,1],[2,.16],[3,.03]].forEach(([h,a])=>{const o=C.createOscillator(),og=C.createGain();o.type='sine';o.frequency.value=f*h;og.gain.value=a;o.connect(og);og.connect(e);o.start(t);o.stop(t+dur+.05)})}
 function pad(m,t,g,dur,det){const C=AU.c,e=C.createGain(),a=dur*.35,r=dur*.45;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+a);e.gain.setValueAtTime(g,t+dur-r);e.gain.linearRampToValueAtTime(0,t+dur);e.connect(AU.mus);
  [['triangle',-det],['sine',det]].forEach(([ty,d])=>{const o=C.createOscillator();o.type=ty;o.frequency.value=hz(m);o.detune.value=d;o.connect(e);o.start(t);o.stop(t+dur+.05)})}
@@ -351,12 +351,6 @@ function aTick(){
   ch.v.forEach((v,k)=>pad(v,T+k*.35,.0085,14,4+k));
   AU.bt++;AU.nt+=10;
  }
- if(AU.cur&&t+1.5>AU.nn){
-  const pcs=[...new Set(AU.cur.v.map(v=>v%12))],tn=[];for(let m=69;m<=88;m++)if(pcs.includes(m%12))tn.push(m);
-  const m=tn[Math.floor(Math.random()*tn.length)];ep(m,AU.nn,.016+Math.random()*.01,4.5);
-  if(Math.random()<.35){const m2=tn[Math.min(tn.length-1,tn.indexOf(m)+1+Math.floor(Math.random()*2))];ep(m2,AU.nn+.28+Math.random()*.2,.012,4)}
-  AU.nn+=1.8+Math.random()*3.4;
- }
 }
 function nz(t,d,f,q,g){const C=AU.c;if(!AU.nb2){const n=C.sampleRate*.5,b=C.createBuffer(1,n,C.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;AU.nb2=b}const src=C.createBufferSource();src.buffer=AU.nb2;const bp=C.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*(.92+Math.random()*.16);bp.Q.value=q;const e=C.createGain();e.gain.setValueAtTime(g,t);e.gain.exponentialRampToValueAtTime(.001,t+d);src.connect(bp);bp.connect(e);e.connect(AU.fx);src.start(t,Math.random()*.4);src.stop(t+d+.02)}
 function sfx(k,i){
@@ -364,11 +358,12 @@ function sfx(k,i){
  if(k==='step')voice(hz(PEN[(i*2)%PEN.length]),t,.006,0,.9,.085,'sine');
  if(k==='tick')voice(hz(93),t,.002,0,.06,.022,'sine');
  if(k==='key'){nz(t,.028,2600,1.1,.5);voice(110,t,.002,0,.09,.16,'sine');voice(220,t,.001,0,.03,.04,'triangle');nz(t+.055+Math.random()*.02,.018,4200,1.6,.18)}
- if(k==='make')voice(hz(81),t,.01,0,.5,.055,'sine');
+ if(k==='make'){AU.mk=((AU.mk||0)+1)%CHM.length;ep(CHM[AU.mk],t,.05,2.4,AU.fx)}
+ if(k==='chime'){ep(81,t,.045,2.8,AU.fx);ep(86,t+.14,.035,2.8,AU.fx)}
  if(k==='acc')[74,76,78,81,83,86].forEach((m,j)=>voice(hz(m),t+j*.075,.008,0,1.4,.07,'sine'));
  if(k==='no'){voice(hz(71),t,.006,.06,.22,.075,'sine');voice(hz(66),t+.17,.006,.08,.38,.075,'sine')}
  if(k==='print'){for(let j=0;j<i;j++)for(let d=0;d<4;d++)nz(t+j*.075+d*.016,.012,2100+d*260,4,.14);nz(t+i*.075+.04,.07,520,.8,.5);voice(260,t+i*.075+.04,.003,0,.12,.08,'sine')}
- if(k==='put')voice(hz(PEN[i%PEN.length]+12),t,.006,0,.7,.06,'sine');
+ if(k==='put')ep(CHM[Math.min(i,CHM.length-1)],t,.045,2.2,AU.fx);
  if(k==='ask'){voice(hz(74),t,.02,.6,1.2,.05,'sine');voice(hz(79),t+.12,.02,.5,1.2,.05,'sine')}
  if(k==='eq')[62,69,74,78,81,86].forEach((m,j)=>voice(hz(m),t+j*.04,.02,.8,2.2,.05,'sine'));
  if(k==='neq'){voice(hz(74),t,.01,.3,1.4,.07,'triangle');voice(hz(75),t+.02,.01,.3,1.4,.07,'triangle');voice(hz(50),t+.25,.01,0,1.6,.09,'triangle')}
@@ -503,7 +498,7 @@ function render(){
  for(const g of[...gE.children])if(!g.classList.contains('gone')&&!he.has(g.dataset.k))kill(g);
  const I=p.init!=null&&st(p.init);
  ia.style.display=I?'':'none';if(I)ia.setAttribute('d',`M${I.x-R-44},${I.y} L${I.x-R},${I.y}`);
- const has=p.st.length>0;root.classList.toggle('pre',TUT()&&!has);$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has);
+ const has=p.st.length>0,wasPre=root.classList.contains('pre');root.classList.toggle('pre',TUT()&&!has);if(wasPre&&has){setTimeout(()=>sfx('chime'),RM?0:350);setTimeout(()=>sfx('put',3),RM?0:1100)}$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has);
  formal();place();guide();save();
 }
 function formal(){
@@ -570,7 +565,7 @@ function moveGo(){
  gx=gy=0;
 }
 function vbtn(){const v=$('verify'),go=won&&canNext();$('rc').classList.toggle('can',!go&&canNext());v.innerHTML=running&&fast>1?STOP:PLAY;$('nx').innerHTML=NEXT;$('rc').classList.toggle('go',go)}
-function goNext(){const n=S.lv+1;if(n>=LV.length)return;document.body.classList.add('swap');setTimeout(()=>{goLevel(n);document.body.classList.remove('swap')},RM?0:540)}
+function goNext(){const n=S.lv+1;if(n>=LV.length)return;document.body.classList.add('swap');setTimeout(()=>{goLevel(n);document.body.classList.remove('swap');setTimeout(()=>sfx('chime'),300)},RM?0:540)}
 function clearRun(){if(won){won=false;vbtn()}if(running)stop();clearCur();vd.classList.remove('on');last=null;if(res.some(r=>!r.old)){res.forEach(r=>r.old=1);drawRes()}if($('lm').firstChild)initLM();else initCmp();for(const t of $('tl').children)t.classList.remove('in');idleTape()}
 const Ms=()=>[...document.querySelectorAll('#rl1 .mord,#rl2 .mord,#lm .lh .mord,#cmp .cM .mord')].filter(e=>e.textContent==='M');
 const cmpM=()=>[...document.querySelectorAll('#cmp .cM .mord')].find(e=>e.textContent==='M');
