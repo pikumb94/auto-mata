@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-14T00:30 next-inverted">
+<meta name="build" content="2026-12-14T00:40 no-tooltips">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: gioco minimale di costruzione di automi a stati finiti deterministici (DFA) su un foglio completamente bianco di giorno o nero di notte, con musica ambient rilassante che di notte diventa ovattata. Il giocatore legge un linguaggio in notazione matematica, disegna stati e transizioni con gesti guidati e guarda i simboli scorrere dal nastro lungo l'automa. La verifica controlla l'equivalenza esatta e mostra il controesempio più corto. Puzzle educativo di linguaggi formali in stile LaTeX, font Computer Modern.">
@@ -250,25 +250,25 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Dettagli">
   <nav id="nav" aria-label="Esercizi"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-14 · 00:30 · next-inverted</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-14 · 00:40 · no-tooltips</p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
  </aside>
 </main>
 <footer id="foot">
  <div id="fl">
-  <button id="step" title="un simbolo alla volta">passo</button>
-  <button id="spd" title="velocità">1×</button>
-  <button id="und" title="annulla (Ctrl+Z)">annulla</button>
-  <button id="clr" title="cancella l'automa">pulisci</button>
-  <button id="b169" title="anteprima 1920×1080 (9)">16:9</button>
+  <button id="step">passo</button>
+  <button id="spd">1×</button>
+  <button id="und">annulla</button>
+  <button id="clr">pulisci</button>
+  <button id="b169">16:9</button>
  </div>
  <div id="fc"></div>
  <div id="fr">
-  <button id="sfx" class="ic on" title="effetti sonori (S)" aria-label="effetti sonori" aria-pressed="true"><svg width="22" height="18" viewBox="0 0 22 18"><path d="M2 6.5h3.2L9.5 3v12L5.2 11.5H2z" fill="currentColor"/><path class="wv" d="M12.5 6.3a3.8 3.8 0 0 1 0 5.4M15.3 3.8a7.3 7.3 0 0 1 0 10.4" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round"/></svg></button>
-  <button id="snd" class="ic on" title="musica (M)" aria-label="musica" aria-pressed="true"><svg width="20" height="18" viewBox="0 0 20 18"><rect class="bar" x="1" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="6.3" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="11.6" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="17" y="2" width="2" height="15" fill="currentColor"/></svg></button>
-  <button id="fsb" class="ic" title="schermo intero" aria-label="schermo intero"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 6V1.5H6M12 1.5h4.5V6M16.5 12v4.5H12M6 16.5H1.5V12"/></svg></button>
-  <button id="mode" class="ic" title="giorno / notte (N)" aria-label="giorno o notte"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 2 A8 8 0 0 1 10 18 Z" fill="currentColor"/></svg></button>
+  <button id="sfx" class="ic on" aria-label="effetti sonori" aria-pressed="true"><svg width="22" height="18" viewBox="0 0 22 18"><path d="M2 6.5h3.2L9.5 3v12L5.2 11.5H2z" fill="currentColor"/><path class="wv" d="M12.5 6.3a3.8 3.8 0 0 1 0 5.4M15.3 3.8a7.3 7.3 0 0 1 0 10.4" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+  <button id="snd" class="ic on" aria-label="musica" aria-pressed="true"><svg width="20" height="18" viewBox="0 0 20 18"><rect class="bar" x="1" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="6.3" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="11.6" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="17" y="2" width="2" height="15" fill="currentColor"/></svg></button>
+  <button id="fsb" class="ic" aria-label="schermo intero"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 6V1.5H6M12 1.5h4.5V6M16.5 12v4.5H12M6 16.5H1.5V12"/></svg></button>
+  <button id="mode" class="ic" aria-label="giorno o notte"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 2 A8 8 0 0 1 10 18 Z" fill="currentColor"/></svg></button>
  </div>
 </footer>
 <div id="fx"></div>
@@ -520,13 +520,13 @@ const icX='<svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 2L12 12M1
 function place(){
  const s=sel!=null&&!running&&st(sel);tools.hidden=!s;
  if(s){
-  tools.innerHTML=`<button data-t="i" aria-pressed="${P().init===s.i}" title="stato iniziale (I)" aria-label="stato iniziale">${icI}</button><button data-t="f" aria-pressed="${!!s.f}" title="stato finale (F)" aria-label="stato finale">${icF}</button><button data-t="x" title="elimina (Canc)" aria-label="elimina stato">${icX}</button>`;
+  tools.innerHTML=`<button data-t="i" aria-pressed="${P().init===s.i}" aria-label="stato iniziale">${icI}</button><button data-t="f" aria-pressed="${!!s.f}" aria-label="stato finale">${icF}</button><button data-t="x" aria-label="elimina stato">${icX}</button>`;
   tools.style.left=Math.max(90,Math.min(board.clientWidth-90,s.x))+'px';tools.style.top=(s.y-R-66<0?s.y+R+12:s.y-R-66)+'px';
  }
  const e=popK&&!running&&SIG().length>1&&P().ed.find(e=>ekey(e)===popK);pop.hidden=!e;
  if(e){
   const sig=SIG();
-  pop.innerHTML=`<span class="pt">${qh(e.a)} → ${qh(e.b)}</span>${sig.map(c=>{const on=e.s.includes(c),used=false;return`<button class="sy" data-c="${c}" aria-pressed="${on}"${used?' disabled':''}>${c}</button>`}).join('')}<button data-c="" title="elimina transizione" aria-label="elimina transizione">${icX}</button>`;
+  pop.innerHTML=`<span class="pt">${qh(e.a)} → ${qh(e.b)}</span>${sig.map(c=>{const on=e.s.includes(c),used=false;return`<button class="sy" data-c="${c}" aria-pressed="${on}"${used?' disabled':''}>${c}</button>`}).join('')}<button data-c="" aria-label="elimina transizione">${icX}</button>`;
   const G=geo(e);pop.style.left=Math.max(100,Math.min(board.clientWidth-100,G.lx))+'px';pop.style.top=(G.ly+82>board.clientHeight?G.ly-72:G.ly+16)+'px';
  }
 }
@@ -654,7 +654,7 @@ function clickState(s,p){
 }
 function delAsk(k){
  const e=P().ed.find(e=>ekey(e)===k);if(!e)return;const G=geo(e);
- pop.innerHTML=`<button data-c="" data-k="${k}" title="elimina transizione" aria-label="elimina transizione">${icX}</button>`;
+ pop.innerHTML=`<button data-c="" data-k="${k}" aria-label="elimina transizione">${icX}</button>`;
  pop.style.left=G.lx+'px';pop.style.top=(G.ly+14)+'px';pop.hidden=false;
 }
 function edgeMenu(k){sel=null;fresh=false;if(SIG().length>1){popK=k;render()}else{popK=null;render();delAsk(k)}}
@@ -860,7 +860,7 @@ $('snd').onclick=()=>setMute(!S.mute);$('sfx').onclick=()=>setFx(!S.nofx);
 /* ---------- tabella delle stringhe ---------- */
 let res=[];
 const animP=(ms,f)=>new Promise(r=>anim(ms,t=>{f(t);if(t>=1)r()}));
-function chip(r){const c=document.createElement('span');c.className='ch'+(r.old?' old':'');c.dataset.w=r.w;c.title=`${r.w||'ε'} ${r.exp?'∈':'∉'} L`;tex(c,tw(r.w));return c}
+function chip(r){const c=document.createElement('span');c.className='ch'+(r.old?' old':'');c.dataset.w=r.w;tex(c,tw(r.w));return c}
 function drawRes(){const a=$('rin'),b=$('rout');a.innerHTML='';b.innerHTML='';for(const r of res)(r.acc?a:b).append(chip(r))}
 async function addRes(w,ac,exp,ce,from){
  res=res.filter(x=>x.w!==w);res.push({w,acc:ac,exp,ce});drawRes();
@@ -1034,7 +1034,7 @@ function fit169(){const o=document.getElementById('f169');if(!o)return;const sc=
 function open169(){
  if(INNER||document.getElementById('f169'))return;try{localStorage.setItem('automi-169','1')}catch(e){}
  noSave=true;if(AU.c)AU.c.suspend();
- const o=document.createElement('div');o.id='f169';o.innerHTML=`<iframe src="${location.pathname}?f169" allow="fullscreen; autoplay" title="auto-mata 1920×1080"></iframe><button id="x169" class="ic" aria-label="esci da 16:9" title="esci da 16:9 (9)">×</button>`;
+ const o=document.createElement('div');o.id='f169';o.innerHTML=`<iframe src="${location.pathname}?f169" allow="fullscreen; autoplay"></iframe><button id="x169" class="ic" aria-label="esci da 16:9">×</button>`;
  document.documentElement.append(o);fit169();o.querySelector('#x169').onclick=close169;
 }
 function close169(){try{localStorage.removeItem('automi-169')}catch(e){}location.reload()}
