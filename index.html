@@ -214,6 +214,9 @@ html.det #det{opacity:1;visibility:visible;transform:none}
 .swap #top,.swap #board{opacity:0}
 @media(max-width:899px){#rows{width:auto}#lm,#cmp{font-size:18px}#rc{position:relative;top:auto;right:auto;margin:4px auto 90px;justify-content:center;width:max-content}#cmp{min-height:40px}#tl{top:124px;left:16px}.ti .c{font-size:18px;width:13px}}
 @media(max-width:600px){#res{padding-inline:16px}.rr{grid-template-columns:auto minmax(0,1fr);gap:10px}.rl{font-size:13px;white-space:nowrap}.rs{font-size:16px}#foot{grid-template-columns:minmax(0,1fr) auto}#fc{justify-self:start}#fl{grid-column:1/-1;order:3;justify-content:center;display:none}html.det #fl{display:flex}#top{padding-top:18px}#lang .katex-display>.katex{font-size:1.3em}#sub{font-size:16px}#det{max-height:36%;background:var(--bg)}}
+#f169{position:fixed;inset:0;z-index:100;background:#1c1c1c}
+#f169 iframe{position:absolute;left:50%;top:50%;width:1920px;height:1080px;border:0;transform-origin:center;background:#fff}
+#x169{position:absolute;top:8px;right:8px;z-index:2;color:#bbb;border-color:#555;background:#1c1c1c}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -253,11 +256,13 @@ html.det #det{opacity:1;visibility:visible;transform:none}
   <button id="spd" title="velocità">1×</button>
   <button id="und" title="annulla (Ctrl+Z)">annulla</button>
   <button id="clr" title="cancella l'automa">pulisci</button>
+  <button id="b169" title="anteprima 1920×1080 (9)">16:9</button>
  </div>
  <div id="fc"></div>
  <div id="fr">
   <button id="sfx" class="ic on" title="effetti sonori (S)" aria-label="effetti sonori" aria-pressed="true"><svg width="22" height="18" viewBox="0 0 22 18"><path d="M2 6.5h3.2L9.5 3v12L5.2 11.5H2z" fill="currentColor"/><path class="wv" d="M12.5 6.3a3.8 3.8 0 0 1 0 5.4M15.3 3.8a7.3 7.3 0 0 1 0 10.4" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round"/></svg></button>
   <button id="snd" class="ic on" title="musica (M)" aria-label="musica" aria-pressed="true"><svg width="20" height="18" viewBox="0 0 20 18"><rect class="bar" x="1" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="6.3" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="11.6" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="17" y="2" width="2" height="15" fill="currentColor"/></svg></button>
+  <button id="fsb" class="ic" title="schermo intero" aria-label="schermo intero"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 6V1.5H6M12 1.5h4.5V6M16.5 12v4.5H12M6 16.5H1.5V12"/></svg></button>
   <button id="mode" class="ic" title="giorno / notte (N)" aria-label="giorno o notte"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 2 A8 8 0 0 1 10 18 Z" fill="currentColor"/></svg></button>
  </div>
 </footer>
@@ -403,7 +408,8 @@ function minN(D){
 }
 
 /* ---------- stato ---------- */
-function save(){try{localStorage.setItem('automi-v4',JSON.stringify(S))}catch(e){}}
+let noSave=false;
+function save(){if(noSave)return;try{localStorage.setItem('automi-v4',JSON.stringify(S))}catch(e){}}
 function commit(){undo.push(JSON.stringify(P()));if(undo.length>120)undo.shift();redo=[]}
 function doUndo(){if(!undo.length||TUT())return;stop();redo.push(JSON.stringify(P()));S.p[S.lv]=JSON.parse(undo.pop());sel=null;popK=null;clearRun();render()}
 function doRedo(){if(!redo.length||TUT())return;stop();undo.push(JSON.stringify(P()));S.p[S.lv]=JSON.parse(redo.pop());sel=null;popK=null;clearRun();render()}
@@ -714,6 +720,7 @@ document.addEventListener('keydown',ev=>{
  if(k==='n'){setNight(!S.night);return}
  if(k==='m'){setMute(!S.mute);return}
  if(k==='s'){setFx(!S.nofx);return}
+ if(k==='9'){toggle169();return}
  if(k==='v'){verify();return}
  if(running)return;
  if(popK){if(SIG().includes(k)){togSym(k);return}if(ev.key==='Delete'||ev.key==='Backspace'){ev.preventDefault();delEdge(popK);return}if(ev.key==='Enter'){popK=null;render()}return}
@@ -1008,7 +1015,22 @@ function start(data){
  goLevel(1);
 }
 window.claude?.hot?.snapshot?.(()=>S);
+const INNER=new URLSearchParams(location.search).has('f169');
+function toggleFS(){if(INNER){parent.postMessage('fs169','*');return}try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+function fit169(){const o=document.getElementById('f169');if(!o)return;const sc=Math.min(innerWidth/1920,innerHeight/1080);o.querySelector('iframe').style.transform=`translate(-50%,-50%) scale(${sc})`}
+function open169(){
+ if(INNER||document.getElementById('f169'))return;try{localStorage.setItem('automi-169','1')}catch(e){}
+ noSave=true;if(AU.c)AU.c.suspend();
+ const o=document.createElement('div');o.id='f169';o.innerHTML=`<iframe src="${location.pathname}?f169" allow="fullscreen; autoplay" title="auto-mata 1920×1080"></iframe><button id="x169" class="ic" aria-label="esci da 16:9" title="esci da 16:9 (9)">×</button>`;
+ document.documentElement.append(o);fit169();o.querySelector('#x169').onclick=close169;
+}
+function close169(){try{localStorage.removeItem('automi-169')}catch(e){}location.reload()}
+function toggle169(){INNER?parent.postMessage('exit169','*'):open169()}
+addEventListener('resize',fit169);
+addEventListener('message',e=>{if(e.data==='exit169')close169();if(e.data==='fs169')toggleFS()});
+$('fsb').onclick=toggleFS;$('b169').onclick=toggle169;
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+try{if(!INNER&&localStorage.getItem('automi-169'))open169()}catch(e){}
 }
 </script>
 </body>
