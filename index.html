@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-14T00:40 no-tooltips">
+<meta name="build" content="2026-12-14T00:50 backspace">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: gioco minimale di costruzione di automi a stati finiti deterministici (DFA) su un foglio completamente bianco di giorno o nero di notte, con musica ambient rilassante che di notte diventa ovattata. Il giocatore legge un linguaggio in notazione matematica, disegna stati e transizioni con gesti guidati e guarda i simboli scorrere dal nastro lungo l'automa. La verifica controlla l'equivalenza esatta e mostra il controesempio più corto. Puzzle educativo di linguaggi formali in stile LaTeX, font Computer Modern.">
@@ -37,7 +37,7 @@ button:disabled{opacity:.25;cursor:default}
 .gm{font:italic 22px KaTeX_Math,serif;fill:var(--mu);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 #win{position:absolute;inset:0;opacity:0;font-size:16px;border:0;width:100%;cursor:text}
 #strip{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;pointer-events:none;will-change:transform}
-#strip .c{width:30px;text-align:center;font:italic 32px/1 KaTeX_Math,serif;transition:opacity .25s}
+#strip .c{width:21px;text-align:center;font:italic 32px/1 KaTeX_Math,serif;transition:opacity .25s}
 #strip .c.used{opacity:.18}#strip .c.e{opacity:.3}
 #head{position:absolute;bottom:10px;height:1.5px;background:var(--ink);pointer-events:none}
 #tape.typing #head{animation:blink 1.1s steps(2,start) infinite}
@@ -250,7 +250,7 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Dettagli">
   <nav id="nav" aria-label="Esercizi"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-14 · 00:40 · no-tooltips</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-14 · 00:50 · backspace</p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
  </aside>
@@ -275,7 +275,7 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script>
 {
-const NS='http://www.w3.org/2000/svg',R=24,CW=30,A1=['a'],A2=['a','b'];
+const NS='http://www.w3.org/2000/svg',R=24,CW=21,A1=['a'],A2=['a','b'];
 const LV=[
  {sig:[],s:'\\{\\;\\}',d:[[]],F:[],ex:[''],show:0,max:1},
  {sig:A1,s:'\\{\\, a \\,\\}',d:[[1],[2],[2]],F:[1],ex:['a','','aa'],show:0},
@@ -360,6 +360,7 @@ function sfx(k,i){
  const C=AU.c;if(!C||S.nofx||C.state!=='running')return;const t=C.currentTime+.01;
  if(k==='step')voice(hz(PEN[(i*2)%PEN.length]),t,.006,0,.9,.085,'sine');
  if(k==='tick')voice(hz(93),t,.002,0,.06,.022,'sine');
+ if(k==='keylow'){nz(t,.032,1500,1.1,.5);voice(70,t,.002,0,.11,.18,'sine');voice(140,t,.001,0,.035,.04,'triangle');nz(t+.06+Math.random()*.02,.02,2400,1.6,.14)}
  if(k==='key'){nz(t,.028,2600,1.1,.5);voice(110,t,.002,0,.09,.16,'sine');voice(220,t,.001,0,.03,.04,'triangle');nz(t+.055+Math.random()*.02,.018,4200,1.6,.18)}
  if(k==='make'){AU.mk=((AU.mk||0)+1)%CHM.length;ep(CHM[AU.mk],t,.05,2.4,AU.fx)}
  if(k==='unmake'){AU.mk=((AU.mk||0)-1+CHM.length)%CHM.length;ep(CHM[AU.mk]-12,t,.05,2.2,AU.fx);ep(CHM[AU.mk]-17,t+.11,.035,2,AU.fx)}
@@ -751,7 +752,7 @@ function idleTape(){tapeIdle=true;const v=win.value;tapeEl.classList.remove('ph'
 function shiftTape(k,inst,ms){
  setWL(!strip.children.length);head.style.opacity=(!strip.children.length&&document.activeElement!==win)||tapeIdle?0:'';tk=k;const b=hx(),tr=inst||RM?'none':`left ${Math.round((ms||200)*sp())}ms cubic-bezier(.2,.8,.25,1)`;
  strip.style.transition=inst||RM?'none':`transform ${Math.round((ms||200)*sp())}ms cubic-bezier(.2,.8,.25,1)`;strip.style.transform=`translateX(${b}px)`;
- $('wl').style.left=(strip.children.length?b:tapeEl.clientWidth/2)+'px';head.style.transition=tr;head.style.left=b+k*CW+5+'px';head.style.width=CW-10+'px';
+ $('wl').style.left=(strip.children.length?b:tapeEl.clientWidth/2)+'px';head.style.transition=tr;head.style.left=b+k*CW+3+'px';head.style.width=CW-6+'px';
 }
 function cellXY(c){const r=c.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}}
 const so=()=>{const r=svg.getBoundingClientRect();return{x:r.left,y:r.top}};
@@ -760,9 +761,10 @@ function clearCur(){setCur(-1)}
 function ring(i){const s=st(i),c=mk('circle','pr');c.setAttribute('cx',s.x);c.setAttribute('cy',s.y);gH.append(c);anim(800,t=>{const u=1-(1-t)**3;c.setAttribute('r',R+u*22);c.style.opacity=1-t;if(t>=1)c.remove()})}
 function fireF(i){const g=gS.querySelector(`.st[data-i="${i}"]:not(.gone)`);if(!g)return;g.classList.add('fire');setTimeout(()=>g.classList.remove('fire'),RM?0:600*K)}
 function shake(i){const s=st(i),g=gS.querySelector(`.st[data-i="${i}"]:not(.gone)`);if(!g)return;anim(380,t=>{g.setAttribute('transform',`translate(${s.x+Math.sin(t*Math.PI*6)*(1-t)*4},${s.y})`)})}
-win.addEventListener('focus',()=>{if(running)return;tapeIdle=false;tapeEl.classList.add('typing');tapeEl.classList.remove('ph');clearCur();vd.classList.remove('on');strip.innerHTML=cells(win.value);shiftTape(win.value.length,false,260);guide()});
+win.addEventListener('focus',()=>{wPrev=win.value.length;if(running)return;tapeIdle=false;tapeEl.classList.add('typing');tapeEl.classList.remove('ph');clearCur();vd.classList.remove('on');strip.innerHTML=cells(win.value);shiftTape(win.value.length,false,260);guide()});
 win.addEventListener('blur',()=>{tapeEl.classList.remove('typing');if(running)return;const v=win.value;tapeIdle=!v;strip.innerHTML=cells(v);shiftTape(v.length,true);guide()});
-win.addEventListener('input',()=>{const v=[...win.value].filter(c=>SIG().includes(c)).join('');if(v!==win.value)win.value=v;if(running)return;strip.innerHTML=cells(v);shiftTape(v.length);sfx('key')});
+let wPrev=0;
+win.addEventListener('input',()=>{const v=[...win.value].filter(c=>SIG().includes(c)).join('');if(v!==win.value)win.value=v;if(running)return;const del=v.length<wPrev;wPrev=v.length;strip.innerHTML=cells(v);shiftTape(v.length);sfx(del?'keylow':'key')});
 win.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();win.blur();go(false)}});
 const cellW=it=>it.querySelector('.c').getBoundingClientRect().width;
 function vp(x,y){const r=svg.getBoundingClientRect();return{x:r.left+x,y:r.top+y}}
