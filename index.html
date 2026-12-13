@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-14T00:05 double-tap">
+<meta name="build" content="2026-12-14T00:15 unmake">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: gioco minimale di costruzione di automi a stati finiti deterministici (DFA) su un foglio completamente bianco di giorno o nero di notte, con musica ambient rilassante che di notte diventa ovattata. Il giocatore legge un linguaggio in notazione matematica, disegna stati e transizioni con gesti guidati e guarda i simboli scorrere dal nastro lungo l'automa. La verifica controlla l'equivalenza esatta e mostra il controesempio più corto. Puzzle educativo di linguaggi formali in stile LaTeX, font Computer Modern.">
@@ -250,7 +250,7 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Dettagli">
   <nav id="nav" aria-label="Esercizi"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-14 · 00:05 · double-tap</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-14 · 00:15 · unmake</p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
  </aside>
@@ -362,6 +362,7 @@ function sfx(k,i){
  if(k==='tick')voice(hz(93),t,.002,0,.06,.022,'sine');
  if(k==='key'){nz(t,.028,2600,1.1,.5);voice(110,t,.002,0,.09,.16,'sine');voice(220,t,.001,0,.03,.04,'triangle');nz(t+.055+Math.random()*.02,.018,4200,1.6,.18)}
  if(k==='make'){AU.mk=((AU.mk||0)+1)%CHM.length;ep(CHM[AU.mk],t,.05,2.4,AU.fx)}
+ if(k==='unmake'){AU.mk=((AU.mk||0)-1+CHM.length)%CHM.length;ep(CHM[AU.mk]-12,t,.05,2.2,AU.fx);ep(CHM[AU.mk]-17,t+.11,.035,2,AU.fx)}
  if(k==='whoosh'){whoosh(t,i||.9)}
  if(k==='hint')ep(81,t,.032,1.8,AU.fx);
  if(k==='chime'){ep(81,t,.045,2.8,AU.fx);ep(86,t+.14,.035,2.8,AU.fx)}
@@ -606,20 +607,20 @@ function togSym(c){
  const p=P(),e=p.ed.find(e=>ekey(e)===popK);if(!e)return;learn('sym');
  if(fresh&&fresh!==c&&e.s.length===1&&e.s[0]===fresh){commit();e.s=[c];fresh=false;clearRun();render();return}
  fresh=false;
- if(!e.s.includes(c)){commit();e.s.push(c)}
- else{commit();e.s=e.s.filter(x=>x!==c);if(!e.s.length){p.ed=p.ed.filter(x=>x!==e);popK=null}}
+ if(!e.s.includes(c)){commit();e.s.push(c);sfx('make')}
+ else{commit();sfx('unmake');e.s=e.s.filter(x=>x!==c);if(!e.s.length){p.ed=p.ed.filter(x=>x!==e);popK=null}}
  clearRun();render();
 }
-function delEdge(k){const p=P();commit();p.ed=p.ed.filter(e=>ekey(e)!==k);popK=null;pop.hidden=true;clearRun();render()}
+function delEdge(k){const p=P();commit();sfx('unmake');p.ed=p.ed.filter(e=>ekey(e)!==k);popK=null;pop.hidden=true;clearRun();render()}
 function setD(a,c,b){
  const p=P();commit();for(const e of p.ed)if(e.a===a)e.s=e.s.filter(x=>x!==c);p.ed=p.ed.filter(e=>e.s.length);
  if(b!=null){let e=p.ed.find(e=>e.a===a&&e.b===b);if(!e){e={a,b,s:[]};p.ed.push(e)}e.s.push(c)}
  popK=null;clearRun();render();
 }
 function setInit(i){commit();P().init=i;clearRun();render()}
-function togFin(i){commit();const s=st(i);s.f=!s.f;learn('final');sfx('make');clearRun();render()}
+function togFin(i){commit();const s=st(i);s.f=!s.f;learn('final');sfx(s.f?'make':'unmake');clearRun();render()}
 function delState(i){
- const p=P();commit();p.st=p.st.filter(s=>s.i!==i);p.ed=p.ed.filter(e=>e.a!==i&&e.b!==i);
+ const p=P();commit();sfx('unmake');p.st=p.st.filter(s=>s.i!==i);p.ed=p.ed.filter(e=>e.a!==i&&e.b!==i);
  if(p.init===i)p.init=null;sel=null;if(popK&&!p.ed.some(e=>ekey(e)===popK))popK=null;clearRun();render();
 }
 let sayT=0;
