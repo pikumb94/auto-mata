@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-13T23:45 whoosh">
+<meta name="build" content="2026-12-14T00:05 double-tap">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: gioco minimale di costruzione di automi a stati finiti deterministici (DFA) su un foglio completamente bianco di giorno o nero di notte, con musica ambient rilassante che di notte diventa ovattata. Il giocatore legge un linguaggio in notazione matematica, disegna stati e transizioni con gesti guidati e guarda i simboli scorrere dal nastro lungo l'automa. La verifica controlla l'equivalenza esatta e mostra il controesempio più corto. Puzzle educativo di linguaggi formali in stile LaTeX, font Computer Modern.">
@@ -250,7 +250,7 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Dettagli">
   <nav id="nav" aria-label="Esercizi"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-13 · 23:45 · whoosh</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-14 · 00:05 · double-tap</p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
  </aside>
@@ -532,10 +532,10 @@ function place(){
 
 /* ---------- guida gestuale ---------- */
 let gp=null,gt=null,graf=0,hintSnd=null;
-setInterval(()=>{if(!hintSnd||!AU.c||running)return;let ph,per,off;
- if(hintSnd.k==='new'){per=2000;off=1120;ph=(performance.now()-hintSnd.t0)%per}else{per=2800;off=1750;ph=(svg.getCurrentTime()*1000)%per}
+setInterval(()=>{if(!hintSnd||!AU.c||running)return;let ph,per,offs;
+ if(hintSnd.k==='new'){per=2000;offs=[1120];ph=(performance.now()-hintSnd.t0)%per}else if(hintSnd.k==='verify'){per=1800;offs=[940];ph=(performance.now()-hintSnd.t0)%per}else if(hintSnd.k==='final'){per=2600;offs=[110,530];ph=(svg.getCurrentTime()*1000)%per}else{per=2800;offs=[1750];ph=(svg.getCurrentTime()*1000)%per}
  const pv=hintSnd.ph;hintSnd.ph=ph;if(pv==null)return;
- if(pv<=ph?(pv<off&&ph>=off):(pv<off||ph>=off))sfx('hint')},40);
+ for(const off of offs)if(pv<=ph?(pv<off&&ph>=off):(pv<off||ph>=off))sfx('hint')},40);
 function gfollow(){graf=0;if(!gp||!gt)return;gp.x+=(gt.x-gp.x)*.055;gp.y+=(gt.y-gp.y)*.055;const w=$('gw');if(w)w.setAttribute('transform',`translate(${gp.x},${gp.y})`);if(Math.hypot(gt.x-gp.x,gt.y-gp.y)>.3)graf=requestAnimationFrame(gfollow)}
 function gaim(x,y,now){if(!gp)return;const b=lim();gt={x:Math.max(b.x[0],Math.min(b.x[1],x)),y:Math.max(b.y[0],Math.min(b.y[1],y))};if(now||RM){gp.x=gt.x;gp.y=gt.y;const w=$('gw');if(w)w.setAttribute('transform',`translate(${gp.x},${gp.y})`);return}if(!graf)graf=requestAnimationFrame(gfollow)}
 let gSig='',gpos=null,hk=null,hs=null;const TUT=()=>S.lv<=1&&!S.done[S.lv];const canNext=()=>(won||S.done[S.lv]!=null)&&!running&&S.lv<LV.length-1;
@@ -559,7 +559,7 @@ function guide(){
   g=tapAt(x1,y,4,D,.02)+`<path class="gp" d="${d}" opacity="0">${A('opacity','0;0;.9;.9;0','0;.12;.3;.85;1',D)}</path><circle class="gc" cx="${x2}" cy="${y}" r="${R}" opacity="0">${A('opacity','0;0;.8;.8;0','0;.6;.7;.88;1',D)}</circle><circle class="gd" r="5" opacity="0"><animateMotion dur="${D}" repeatCount="indefinite" path="${d}" keyPoints="0;0;1;1" keyTimes="0;.14;.62;1" calcMode="linear"/>${A('opacity','0;1;1;0;0','0;.04;.62;.72;1',D)}</circle>`}
  if(k==='final'&&s){const D='2.6s',t=finAng(s.i),c=Math.cos(t),n=Math.sin(t),d=`M${s.x+R*c},${s.y+R*n} L${s.x+(R+34)*c},${s.y+(R+34)*n}`;
   g=tapAt(s.x,s.y,R,D,.04)+tapAt(s.x,s.y,R,D,.2)+`<path class="gfa" style="stroke-dasharray:34" d="${d}" marker-end="url(#arg)" opacity="0">${A('stroke-dashoffset','34;34;0;0','0;.38;.58;1',D)}${A('opacity','0;0;1;1;0','0;.36;.4;.88;1',D)}</path>`}
- const gs=k==='new'?'new'+tut:k+g;if(gs!==gSig){gSig=gs;hintSnd=k==='new'&&tut?{k:'new',t0:performance.now()}:k==='link'?{k:'link'}:null;gG.innerHTML=g?`<g class="hw">${g}</g>`:''}
+ const gs=k==='new'?'new'+tut:k+g;if(gs!==gSig){gSig=gs;hintSnd=k==='new'&&tut?{k:'new',t0:performance.now()}:k==='link'?{k:'link'}:k==='verify'?{k:'verify',t0:performance.now()}:k==='final'?{k:'final'}:null;gG.innerHTML=g?`<g class="hw">${g}</g>`:''}
  hk=k;hs=s?s.i:null;for(const g of gS.children)g.classList.toggle('dtap',k==='final'&&!!s&&+g.dataset.i===s.i);$('verify').classList.toggle('nudge',k==='verify');$('tn').hidden=true;tapeEl.classList.toggle('invite',k==='own'&&document.activeElement!==win);
  $('ht').hidden=true;
 }
