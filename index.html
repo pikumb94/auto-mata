@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-14T12:00 playtest-1">
+<meta name="build" content="2026-12-14T13:00 20-levels-en">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
-<meta name="claude:search" content="auto-mata: gioco minimale di costruzione di automi a stati finiti deterministici (DFA) su un foglio completamente bianco di giorno o nero di notte, con musica ambient rilassante che di notte diventa ovattata. Il giocatore legge un linguaggio in notazione matematica, disegna stati e transizioni con gesti guidati e guarda i simboli scorrere dal nastro lungo l'automa. La verifica controlla l'equivalenza esatta e mostra il controesempio più corto. Puzzle educativo di linguaggi formali in stile LaTeX, font Computer Modern.">
+<meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
 html{--bg:#fff;--ink:#111;--mu:#9b9b9b;--ln:#e6e6e6;color-scheme:light;background:var(--bg);height:100%}
@@ -23,7 +23,7 @@ button:disabled{opacity:.25;cursor:default}
 .nudge{animation:nudge 1.8s cubic-bezier(.3,.7,.3,1) infinite;border-color:var(--ink)}
 @keyframes nudge{0%,45%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--ink) 45%,transparent)}52%{transform:scale(.86);background:color-mix(in srgb,var(--ink) 14%,transparent)}62%{transform:scale(1.04)}70%{transform:scale(1)}100%{transform:scale(1);box-shadow:0 0 0 18px color-mix(in srgb,var(--ink) 0%,transparent)}}
 #top{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 32px;padding:26px 16px 0;transition:opacity .35s}
-#lang{overflow-x:auto;overflow-y:hidden}
+#lang{overflow-x:auto;overflow-y:hidden;display:grid;justify-items:center;align-items:center}#lang>div{grid-area:1/1;transition:opacity .35s,filter .35s}#lang>.lxp{opacity:0;filter:blur(3px)}#top.tip #lang>.lxp:not(:empty){opacity:1;filter:none;transition-delay:.2s}#top.tip #lang>.lxp:not(:empty)~.lf,#top.tip #lang:has(>.lxp:not(:empty))>.lf{opacity:0;filter:blur(3px)}
 #lang .katex-display{margin:0}
 #lang .katex-display>.katex{font-size:1.55em}
 #sub{color:var(--mu);font-size:19px}
@@ -244,29 +244,29 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
 #ltip{position:absolute;top:100%;left:50%;transform:translate(-50%,-4px);margin:0;width:max-content;max-width:min(560px,90vw);text-align:center;font-style:italic;font-size:17px;color:var(--mu);opacity:0;pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.25,1);z-index:5}
 #top.tip #ltip{opacity:1;transform:translate(-50%,2px);transition-delay:.25s}
 #lang.has{cursor:help}
-#ltip .tx{display:block;font-style:normal;color:var(--ink);font-size:19px;margin-bottom:2px}#ltip .tt{display:block}
+#ltip .tt{display:block}
 #tipf{position:fixed;z-index:30;max-width:340px;font-style:italic;font-size:16px;color:var(--mu);background:var(--bg);padding:2px 8px;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.25,1)}#tipf.on{opacity:1;transform:none}
 [data-tip]{cursor:help}
 </style>
 </head>
 <body>
 <header id="hd">
-<section id="top" aria-label="Esercizio">
+<section id="top" aria-label="Level">
  <div id="lang"></div>
  <p id="ltip" aria-hidden="true"></p>
  <div id="sub"></div>
 </section>
 <div id="trow" class="off">
- <div id="tape"><input id="win" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="stringa w"><div id="wl"></div><div id="strip"></div><div id="head"></div></div>
+ <div id="tape"><input id="win" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="string w"><div id="wl"></div><div id="strip"></div><div id="head"></div></div>
  <p id="tn" hidden></p>
- <button id="verify" class="ic off" aria-label="verifica che L(M) = L"></button>
+ <button id="verify" class="ic off" aria-label="check whether L(M) = L"></button>
 </div>
 <div id="tl" aria-live="polite"><div id="tlr"></div></div>
-<div id="rc"><div id="ccol"><div id="cmp" data-tip="Goal: build a machine M that accepts exactly the strings of L."></div></div><span id="clink"></span><button id="nx" class="ic" aria-label="livello successivo"></button><div id="lines"><div id="lm" data-tip="L(M): the strings your machine M accepts."></div><div id="lc"></div></div></div>
+<div id="rc"><div id="ccol"><div id="cmp" data-tip="Goal: build a machine M that accepts exactly the strings of L."></div></div><span id="clink"></span><button id="nx" class="ic" aria-label="next level"></button><div id="lines"><div id="lm" data-tip="L(M): the strings your machine M accepts."></div><div id="lc"></div></div></div>
 <div id="res"><div id="rows"><div class="rr"><span class="rl" id="rl1"></span><span class="rs" id="rin"></span></div><div class="rr"><span class="rl" id="rl2"></span><span class="rs" id="rout"></span></div></div></div>
 </header>
 <main id="board">
- <svg id="svg" aria-label="Automa">
+ <svg id="svg" aria-label="Automaton">
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="ah" d="M0,1.2 L10,5 L0,8.8 L2.6,5 Z"/></marker><marker id="arg" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="ahg" d="M0,1.2 L10,5 L0,8.8 L2.6,5 Z"/></marker></defs>
   <g id="gG"></g><g id="gE"></g><path id="ia" marker-end="url(#ar)"/><g id="gH"></g><path id="ghost" marker-end="url(#ar)" style="display:none"/><g id="gS"></g><g id="gT"></g>
  </svg>
@@ -274,9 +274,9 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
  <div id="tools" class="fl" hidden></div>
  <div id="pop" class="fl" hidden></div>
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
- <aside id="det" aria-label="Dettagli">
-  <nav id="nav" aria-label="Esercizi"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-14 · 12:00 · playtest-1</p>
+ <aside id="det" aria-label="Details">
+  <nav id="nav" aria-label="Levels"></nav>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-14 · 13:00 · 20-levels-en</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -284,19 +284,19 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
 </main>
 <footer id="foot">
  <div id="fl">
-  <button id="step">passo</button>
+  <button id="step">step</button>
   <button id="spd">1×</button>
-  <button id="und">annulla</button>
-  <button id="clr">pulisci</button>
+  <button id="und">undo</button>
+  <button id="clr">clear</button>
   <button id="b169">16:9</button>
  </div>
  <div id="fc"></div>
  <div id="fr"><button id="spg" class="off" aria-label="speed">1×</button><div id="menu">
  <div id="mp">
-  <button id="sfx" class="ic on" aria-label="effetti sonori" aria-pressed="true"><svg width="22" height="18" viewBox="0 0 22 18"><path d="M2 6.5h3.2L9.5 3v12L5.2 11.5H2z" fill="currentColor"/><path class="wv" d="M12.5 6.3a3.8 3.8 0 0 1 0 5.4M15.3 3.8a7.3 7.3 0 0 1 0 10.4" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round"/></svg></button>
-  <button id="snd" class="ic on" aria-label="musica" aria-pressed="true"><svg width="20" height="18" viewBox="0 0 20 18"><rect class="bar" x="1" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="6.3" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="11.6" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="17" y="2" width="2" height="15" fill="currentColor"/></svg></button>
-  <button id="fsb" class="ic" aria-label="schermo intero"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 6V1.5H6M12 1.5h4.5V6M16.5 12v4.5H12M6 16.5H1.5V12"/></svg></button>
-  <button id="mode" class="ic" aria-label="giorno o notte"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 2 A8 8 0 0 1 10 18 Z" fill="currentColor"/></svg></button>
+  <button id="sfx" class="ic on" aria-label="sound effects" aria-pressed="true"><svg width="22" height="18" viewBox="0 0 22 18"><path d="M2 6.5h3.2L9.5 3v12L5.2 11.5H2z" fill="currentColor"/><path class="wv" d="M12.5 6.3a3.8 3.8 0 0 1 0 5.4M15.3 3.8a7.3 7.3 0 0 1 0 10.4" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+  <button id="snd" class="ic on" aria-label="music" aria-pressed="true"><svg width="20" height="18" viewBox="0 0 20 18"><rect class="bar" x="1" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="6.3" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="11.6" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="17" y="2" width="2" height="15" fill="currentColor"/></svg></button>
+  <button id="fsb" class="ic" aria-label="fullscreen"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 6V1.5H6M12 1.5h4.5V6M16.5 12v4.5H12M6 16.5H1.5V12"/></svg></button>
+  <button id="mode" class="ic" aria-label="day or night"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 2 A8 8 0 0 1 10 18 Z" fill="currentColor"/></svg></button>
  </div>
  <button id="mb" class="ic" aria-label="options" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path class="l1" d="M3 5.5h14"/><path class="l2" d="M3 10h14"/><path class="l3" d="M3 14.5h14"/></svg></button>
  </div> </div>
@@ -307,27 +307,30 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
 {
 const NS='http://www.w3.org/2000/svg',R=24,CW=21,A1=['a'],A2=['a','b'];
 const LV=[
- {sig:[],s:'\\{\\;\\}',d:[[]],F:[],ex:[''],show:0,max:1},
  {sig:A1,s:'\\{\\, a \\,\\}',d:[[1],[2],[2]],F:[1],ex:['a','','aa'],show:0},
  {sig:A1,s:'\\{\\, aa \\,\\}',d:[[1],[2],[3],[3]],F:[2],ex:['aa','a','aaa',''],show:0},
  {sig:A1,s:'\\{\\, \\varepsilon,\\ aaa \\,\\}',d:[[1],[2],[3],[4],[4]],F:[0,3],ex:['','aaa','a','aa','aaaa'],show:0,noex:1,t:'ε is the empty string, with no letters at all: accept it and aaa, nothing else.'},
+ {sig:A1,s:'\\{\\, a^{n} \\mid n \\ge 0 \\,\\}',d:[[0]],F:[0],ex:['','a','aaa'],show:0,t:'Any number of a’s, zero included.'},
  {sig:A1,s:'\\{\\, a^{n} \\mid n \\ge 1 \\,\\}',d:[[1],[1]],F:[1],ex:['a','aaa',''],show:0,t:'One or more a’s.'},
  {sig:A1,s:'\\{\\, a^{2n} \\mid n \\ge 0 \\,\\}',d:[[1],[0]],F:[0],ex:['','aa','a','aaa','aaaa'],show:0,t:'An even number of a’s — zero counts too.'},
  {sig:A2,s:'\\{\\, ab \\,\\}',d:[[1,3],[3,2],[3,3],[3,3]],F:[2],ex:['ab','a','b','ba','abb','aba'],show:0},
  {sig:A2,s:'\\{\\, b^{n} \\mid n \\ge 0 \\,\\}',d:[[1,0],[1,1]],F:[0],ex:['','bbb','a','ba','ab'],show:0,t:'Only b’s, any number of them (even none) — never an a.'},
  {sig:A2,s:'\\{\\, u \\mid u \\in \\Sigma^{*} \\,\\}',d:[[0,0]],F:[0],ex:['','a','b','ab','ba','bba'],show:0,t:'Any string at all: every sequence of a’s and b’s, the empty one included.'},
+ {sig:A2,s:'\\{\\, a\\,u \\mid u \\in \\Sigma^{*} \\,\\}',d:[[1,2],[1,1],[2,2]],F:[1],ex:['a','ab','b','','ba','aab'],show:0,t:'Any string that starts with a.'},
  {sig:A2,s:'\\{\\, u\\,b \\mid u \\in \\Sigma^{*} \\,\\}',d:[[0,1],[0,1]],F:[1],ex:['b','ab','ba','bba','abab',''],show:0,t:'Any string that ends with b.'},
  {sig:A2,s:'\\{\\, (ab)^{n} \\mid n \\ge 0 \\,\\}',d:[[1,2],[2,0],[2,2]],F:[0],ex:['','ab','abab','aba','abb','ba','aab'],show:0,t:'ab repeated any number of times, including zero times.'},
  {sig:A2,s:'\\{\\, w \\in \\Sigma^{*} \\mid |w|_{a} \\equiv 0 \\pmod{2} \\,\\}',d:[[1,0],[0,1]],F:[0],ex:['','aa','bab','abba','aba','a'],show:0,t:'Any string with an even number of a’s; the b’s don’t matter.'},
  {sig:A2,s:'\\{\\, w \\in \\Sigma^{*} \\mid |w| \\equiv 0 \\pmod{3} \\,\\}',d:[[1,1],[2,2],[0,0]],F:[0],ex:['','aba','ab','bbbbbb','abba'],show:0,t:'Any string whose length is a multiple of 3.'},
  {sig:A2,s:'\\{\\, a^{n} b^{m} \\mid n, m \\ge 0 \\,\\}',d:[[0,1],[2,1],[2,2]],F:[0,1],ex:['','aab','bbb','ba','aba','abab'],show:0,t:'Zero or more a’s followed by zero or more b’s: no a’s after the b’s.'},
+ {sig:A2,s:'\\{\\, a^{n} b\\, a^{m} \\mid n, m \\ge 0 \\,\\}',d:[[0,1],[1,2],[2,2]],F:[1],ex:['b','aba','','a','bb','abab'],show:0,t:'Exactly one b, with any number of a’s around it.'},
+ {sig:A2,s:'\\{\\, u\\,ab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[2,2]],F:[2],ex:['ab','bab','aabb','','ba','bbaa'],show:0,t:'Any string that contains ab somewhere.'},
  {sig:A2,s:'\\{\\, u\\,aba\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[3,0],[3,3]],F:[3],ex:['aba','aabab','abba','babab','abab'],show:0,t:'Any string that contains aba somewhere.'},
  {sig:A2,s:'\\{\\, w \\mid |w|_{a} \\equiv 0,\\ |w|_{b} \\equiv 1 \\pmod{2} \\,\\}',d:[[2,1],[3,0],[0,3],[1,2]],F:[1],ex:['b','aab','aba','ab','bb',''],show:0,t:'An even number of a’s and an odd number of b’s.'},
  {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, u\\,ab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[2,2]],F:[0,1],ex:['bbaa','','ab','bab','a','ba'],show:0,t:'All strings except those that contain ab.'}
 ];
 const $=id=>document.getElementById(id),root=document.documentElement;
 const gT=document.getElementById('gT'),svg=$('svg'),gE=$('gE'),gS=$('gS'),gH=$('gH'),gG=$('gG'),ghost=$('ghost'),ia=$('ia'),board=$('board'),fx=$('fx'),strip=$('strip'),tapeEl=$('tape'),head=$('head'),win=$('win'),pop=$('pop'),tools=$('tools'),vd=$('vd');
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,TOUCH=matchMedia('(pointer: coarse)').matches,DC=TOUCH?'doppio tocco':'doppio clic';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,TOUCH=matchMedia('(pointer: coarse)').matches,DC=TOUCH?'double tap':'double click';
 function tex(el,s,disp){try{if(window.katex)katex.render(s,el,{throwOnError:false,displayMode:!!disp});else el.textContent=s}catch(e){el.textContent=s}}
 const tw=w=>w===''?'\\varepsilon':w;
 const mem=(w,b,X)=>`${tw(w)} ${b?'\\in':'\\notin'} ${X}`;
@@ -342,7 +345,7 @@ const dl=(a,c)=>{const e=P().ed.find(e=>e.a===a&&e.s.includes(c));return e?e.b:n
 const ekey=e=>e.a+'-'+e.b;
 const learn=k=>{if(!S.learn[k]){S.learn[k]=1;save()}};
 
-/* ---------- musica ---------- */
+/* ---------- music ---------- */
 const AU={c:null};
 const hz=m=>440*2**((m-69)/12);
 const CH=[[50,57,62,64,69],[47,54,59,62,66],[43,50,55,59,62,66],[45,52,57,61,64,69]],PEN=[62,64,66,69,71,74,76,78,81];
@@ -368,7 +371,7 @@ function voice(f,t,a,hold,rel,g,type,det,dst){
  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+a);e.gain.setValueAtTime(g,t+a+hold);e.gain.linearRampToValueAtTime(0,t+a+hold+rel);
  o.connect(e);e.connect(dst||AU.fx);o.start(t);o.stop(t+a+hold+rel+.05);
 }
-// --- musica: ambient luminoso in Re maggiore, accordi lenti e note sparse
+// --- music: bright ambient in D major, slow chords
 const BEAT=.8;
 const PROG=[{r:38,v:[57,61,64,66,69]},{r:43,v:[55,59,62,66,69]},{r:45,v:[57,59,61,64,69]},{r:42,v:[54,57,62,64,69]},{r:38,v:[57,62,64,66,71]},{r:40,v:[55,59,62,66,71]}];
 function ep(m,t,g,dur,dst){const C=AU.c,f=hz(m),e=C.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.012);e.gain.exponentialRampToValueAtTime(.0001,t+dur);e.connect(dst||AU.ep);
@@ -422,7 +425,7 @@ function setFx(off){
 document.addEventListener('pointerdown',aStart,{capture:true});
 document.addEventListener('keydown',aStart,{capture:true});
 
-/* ---------- teoria ---------- */
+/* ---------- theory ---------- */
 function check(p,D){
  if(p.init==null)return{noInit:true};
  const F=new Set(p.st.filter(s=>s.f).map(s=>s.i));
@@ -443,14 +446,14 @@ function minN(D){
  return new Set([...live].map(q=>cls[q])).size;
 }
 
-/* ---------- stato ---------- */
+/* ---------- state ---------- */
 let noSave=false;
 function save(){if(noSave)return;try{localStorage.setItem('automi-v4',JSON.stringify(S))}catch(e){}}
 function commit(){undo.push(JSON.stringify(P()));if(undo.length>120)undo.shift();redo=[]}
 function doUndo(){if(!undo.length||running)return;sfx('unmake');msel.clear();stop();redo.push(JSON.stringify(P()));S.p[S.lv]=JSON.parse(undo.pop());sel=null;popK=null;clearRun();render()}
 function doRedo(){if(!redo.length||running)return;sfx('make');msel.clear();stop();undo.push(JSON.stringify(P()));S.p[S.lv]=JSON.parse(redo.pop());sel=null;popK=null;clearRun();render()}
 
-/* ---------- geometria ---------- */
+/* ---------- geometry ---------- */
 function loopAng(i){
  const s=st(i),p=P(),used=[];
  for(const e of p.ed){if(e.a===e.b)continue;const o=e.a===i?st(e.b):e.b===i?st(e.a):null;if(o)used.push(Math.atan2(o.y-s.y,o.x-s.x))}
@@ -506,7 +509,7 @@ function fit(){
  }
 }
 
-/* ---------- disegno ---------- */
+/* ---------- drawing ---------- */
 function mk(tag,cls){const e=document.createElementNS(NS,tag);if(cls)e.setAttribute('class',cls);return e}
 function kill(g){g.classList.add('gone');setTimeout(()=>g.remove(),220)}
 function drawIn(g){
@@ -537,7 +540,7 @@ function render(){
  for(const g of[...gE.children])if(!g.classList.contains('gone')&&!he.has(g.dataset.k))kill(g);
  const I=p.init!=null&&st(p.init);
  ia.style.display=I?'':'none';if(I)ia.setAttribute('d',`M${I.x-R-44},${I.y} L${I.x-R},${I.y}`);
- const has=p.st.length>0,wasPre=root.classList.contains('pre');root.classList.toggle('pre',TUT()&&!has);if(wasPre&&has){setTimeout(()=>sfx('chime'),RM?0:350);setTimeout(()=>sfx('put',3),RM?0:1100)}$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has||(TUT()&&S.lv===1&&p.st.length<2));$('spg').classList.toggle('off',S.lv<2);
+ const has=p.st.length>0,wasPre=root.classList.contains('pre');root.classList.toggle('pre',TUT()&&!has);if(wasPre&&has){setTimeout(()=>sfx('chime'),RM?0:350);setTimeout(()=>sfx('put',3),RM?0:1100)}$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has||(TUT()&&p.st.length<2));$('spg').classList.toggle('off',S.lv<1);
  formal();place();guide();save();
 }
 function formal(){
@@ -545,7 +548,7 @@ function formal(){
  const set=a=>a.length?`\\{${a.map(i=>'q_{'+i+'}').join(', ')}\\}`:'\\varnothing';
  tex($('tuple'),`M=\\bigl(${set(ss.map(s=>s.i))},\\ \\Sigma,\\ \\delta,\\ ${p.init!=null?'q_{'+p.init+'}':'\\,?\\,'},\\ ${set(ss.filter(s=>s.f).map(s=>s.i))}\\bigr)`);
  const dt=$('dt');dt.style.display=ss.length?'':'none';
- dt.innerHTML=`<thead><tr><th><i>δ</i></th>${sig.map(c=>`<th><i>${c}</i></th>`).join('')}</tr></thead><tbody>${ss.map(s=>`<tr><th>${p.init===s.i?'→':''}${s.f?'∗':''}${qh(s.i)}</th>${sig.map(c=>{const tt=p.ed.filter(e=>e.a===s.i&&e.s.includes(c)).map(e=>e.b),t=tt.length===1?tt[0]:null;return`<td><span>${tt.length?tt.map(qh).join(', '):'—'}</span><select data-a="${s.i}" data-c="${c}" aria-label="delta di q${s.i} e ${c}"><option value="">—</option>${ss.map(o=>`<option value="${o.i}"${o.i===t?' selected':''}>q${o.i}</option>`).join('')}</select></td>`}).join('')}</tr>`).join('')}</tbody>`;
+ dt.innerHTML=`<thead><tr><th><i>δ</i></th>${sig.map(c=>`<th><i>${c}</i></th>`).join('')}</tr></thead><tbody>${ss.map(s=>`<tr><th>${p.init===s.i?'→':''}${s.f?'∗':''}${qh(s.i)}</th>${sig.map(c=>{const tt=p.ed.filter(e=>e.a===s.i&&e.s.includes(c)).map(e=>e.b),t=tt.length===1?tt[0]:null;return`<td><span>${tt.length?tt.map(qh).join(', '):'—'}</span><select data-a="${s.i}" data-c="${c}" aria-label="delta of q${s.i} and ${c}"><option value="">—</option>${ss.map(o=>`<option value="${o.i}"${o.i===t?' selected':''}>q${o.i}</option>`).join('')}</select></td>`}).join('')}</tr>`).join('')}</tbody>`;
 }
 const icI='<svg width="26" height="18" viewBox="0 0 26 18"><path d="M1 9h9" stroke="currentColor" fill="none" stroke-width="1.3"/><path d="M9 5.5l4.5 3.5-4.5 3.5z" fill="currentColor"/><circle cx="19.5" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
 const icF='<svg width="26" height="18" viewBox="0 0 26 18"><circle cx="6.5" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M12 9h9" stroke="currentColor" fill="none" stroke-width="1.3"/><path d="M20.5 5.5l4.5 3.5-4.5 3.5z" fill="currentColor"/></svg>';
@@ -553,18 +556,18 @@ const icX='<svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 2L12 12M1
 function place(){
  const s=sel!=null&&!running&&st(sel);tools.hidden=!s;
  if(s){
-  tools.innerHTML=`<button data-t="i" aria-pressed="${P().init===s.i}" aria-label="stato iniziale">${icI}</button><button data-t="f" aria-pressed="${!!s.f}" aria-label="stato finale">${icF}</button><button data-t="x" aria-label="elimina stato">${icX}</button>`;
+  tools.innerHTML=`<button data-t="i" aria-pressed="${P().init===s.i}" aria-label="initial state">${icI}</button><button data-t="f" aria-pressed="${!!s.f}" aria-label="final state">${icF}</button><button data-t="x" aria-label="delete state">${icX}</button>`;
   tools.style.left=Math.max(90,Math.min(board.clientWidth-90,s.x))+'px';tools.style.top=(s.y-R-66<0?s.y+R+12:s.y-R-66)+'px';
  }
  const e=popK&&!running&&SIG().length>1&&P().ed.find(e=>ekey(e)===popK);pop.hidden=!e;
  if(e){
   const sig=SIG();
-  pop.innerHTML=`<span class="pt">${qh(e.a)} → ${qh(e.b)}</span>${sig.map(c=>{const on=e.s.includes(c),used=false;return`<button class="sy" data-c="${c}" aria-pressed="${on}"${used?' disabled':''}>${c}</button>`}).join('')}<button data-c="" aria-label="elimina transizione">${icX}</button>`;
+  pop.innerHTML=`<span class="pt">${qh(e.a)} → ${qh(e.b)}</span>${sig.map(c=>{const on=e.s.includes(c),used=false;return`<button class="sy" data-c="${c}" aria-pressed="${on}"${used?' disabled':''}>${c}</button>`}).join('')}<button data-c="" aria-label="delete transition">${icX}</button>`;
   const G=geo(e);pop.style.left=Math.max(100,Math.min(board.clientWidth-100,G.lx))+'px';pop.style.top=(G.ly+82>board.clientHeight?G.ly-72:G.ly+16)+'px';
  }
 }
 
-/* ---------- guida gestuale ---------- */
+/* ---------- gesture hints ---------- */
 let gp=null,gt=null,graf=0,hintSnd=null;
 setInterval(()=>{if(!hintSnd||!AU.c||running)return;let ph,per,offs;
  if(hintSnd.k==='new'){per=2000;offs=[1120];ph=(performance.now()-hintSnd.t0)%per}else if(hintSnd.k==='verify'){per=1800;offs=[940];ph=(performance.now()-hintSnd.t0)%per}else if(hintSnd.k==='final'){per=2600;offs=[110,530];ph=(svg.getCurrentTime()*1000)%per}else{per=2800;offs=[1750];ph=(svg.getCurrentTime()*1000)%per}
@@ -572,12 +575,12 @@ setInterval(()=>{if(!hintSnd||!AU.c||running)return;let ph,per,offs;
  for(const off of offs)if(pv<=ph?(pv<off&&ph>=off):(pv<off||ph>=off))sfx('hint')},40);
 function gfollow(){graf=0;if(!gp||!gt)return;gp.x+=(gt.x-gp.x)*.055;gp.y+=(gt.y-gp.y)*.055;const w=$('gw');if(w)w.setAttribute('transform',`translate(${gp.x},${gp.y})`);if(Math.hypot(gt.x-gp.x,gt.y-gp.y)>.3)graf=requestAnimationFrame(gfollow)}
 function gaim(x,y,now){if(!gp)return;const b=lim();gt={x:Math.max(b.x[0],Math.min(b.x[1],x)),y:Math.max(b.y[0],Math.min(b.y[1],y))};if(now||RM){gp.x=gt.x;gp.y=gt.y;const w=$('gw');if(w)w.setAttribute('transform',`translate(${gp.x},${gp.y})`);return}if(!graf)graf=requestAnimationFrame(gfollow)}
-let gSig='',gpos=null,hk=null,hs=null;const TUT=()=>S.lv<=1&&!S.done[S.lv];const canNext=()=>(won||S.done[S.lv]!=null)&&!running&&S.lv<LV.length-1;
+let gSig='',gpos=null,hk=null,hs=null;const TUT=()=>S.lv===0&&!S.done[S.lv];const canNext=()=>(won||S.done[S.lv]!=null)&&!running&&S.lv<LV.length-1;
 function guide(){
  const p=P(),L=S.learn,W=board.clientWidth,H=board.clientHeight,any=Object.keys(S.done).length>0,tut=TUT();let k=null,s=null,g='',tx=null;
  if(!running&&W){
   if(!p.st.length)k='new';
-  else if(S.lv>=2)k=null;
+  else if(S.lv>=1)k=null;
   else if(p.init==null)k='init';
   else if((tut?!p.ed.length:!L.link)&&lvl().F.length){k='link';s=st(p.init)}
   else if(last&&last.stuck&&(tut||!any)){k='link';s=st(last.stuck[0])}
@@ -598,7 +601,7 @@ function guide(){
  $('ht').hidden=true;
 }
 
-/* ---------- modifiche ---------- */
+/* ---------- edits ---------- */
 let won=false;
 const NEXT='<svg viewBox="0 0 16 16"><path d="M1.5 8h11" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M9 3.5L14.5 8 9 12.5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>';
 let gx=0,gy=0;
@@ -665,11 +668,11 @@ function say(t1,t2,t3,m){
 function busy(a,c){for(const e of P().ed){if(e.a!==a||(c&&!e.s.includes(c)))continue;const t=gE.querySelector(`.ed[data-k="${ekey(e)}"]:not(.gone) .el`),l=gE.querySelector(`.ed[data-k="${ekey(e)}"]:not(.gone) .ln`);if(t){t.classList.remove('busy');void t.getBBox();t.classList.add('busy')}if(l){l.classList.remove('busy');void l.getBBox();l.classList.add('busy')}}}
 function full(a,c){
  shake(a);sfx('rej');busy(a,c);
- say('',c?`\\delta(q_{${a}},${c})\\ \\text{è già definita}`:`\\delta(q_{${a}},\\sigma)\\ \\text{è già definita per ogni}\\ \\sigma\\in\\Sigma`);
+ say('',c?`\\delta(q_{${a}},${c})\\ \\text{is already defined}`:`\\delta(q_{${a}},\\sigma)\\ \\text{is already defined for every}\\ \\sigma\\in\\Sigma`);
  sayT=setTimeout(()=>vd.classList.remove('on'),2400);
 }
 
-/* ---------- puntatore ---------- */
+/* ---------- pointer ---------- */
 const pt=ev=>{const r=svg.getBoundingClientRect();return{x:ev.clientX-r.left,y:ev.clientY-r.top}};
 const stateAt=p=>{let b=null,bd=R+12;for(const s of P().st){const d=Math.hypot(p.x-s.x,p.y-s.y);if(d<bd){bd=d;b=s}}return b};
 function hover(p){
@@ -687,7 +690,7 @@ function clickState(s,p){
 }
 function delAsk(k){
  const e=P().ed.find(e=>ekey(e)===k);if(!e)return;const G=geo(e);
- pop.innerHTML=`<button data-c="" data-k="${k}" aria-label="elimina transizione">${icX}</button>`;
+ pop.innerHTML=`<button data-c="" data-k="${k}" aria-label="delete transition">${icX}</button>`;
  pop.style.left=G.lx+'px';pop.style.top=(G.ly+14)+'px';pop.hidden=false;
 }
 function edgeMenu(k){sel=null;fresh=false;if(SIG().length>1){popK=k;render()}else{popK=null;render();delAsk(k)}}
@@ -783,7 +786,7 @@ document.addEventListener('keydown',ev=>{
  if(ev.key==='Enter'){ev.preventDefault();verify()}
 });
 
-/* ---------- nastro ed esecuzione ---------- */
+/* ---------- tape and execution ---------- */
 let noSpd=false;const spd=()=>noSpd?1:speed;
 const K=1.5,sp=()=>K/(spd()*fast);
 const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
@@ -879,7 +882,7 @@ async function play(w,rid,item){
 }
 function verdict(w,r,exp){
  const det=root.classList.contains('det');
- const t1=r.noInit?'q_0\\ ?':r.stuck&&det?`\\delta(q_{${r.stuck[0]}},${r.stuck[1]})\\ \\text{non definita}`:'';
+ const t1=r.noInit?'q_0\\ ?':r.stuck&&det?`\\delta(q_{${r.stuck[0]}},${r.stuck[1]})\\ \\text{undefined}`:'';
  say(t1,mem(w,r.acc,'L(M)'),mem(w,exp,'L'),r.acc===exp?'✓':'✗');
 }
 function stop(){
@@ -917,7 +920,7 @@ $('snd').onclick=()=>setMute(!S.mute);$('sfx').onclick=()=>setFx(!S.nofx);
   tt=setTimeout(()=>{if(running||cur!==e)return;tf.textContent=e.dataset.tip;const r=e.getBoundingClientRect(),w=tf.offsetWidth;tf.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tf.style.top=(r.bottom+6)+'px';tf.classList.add('on')},350)});
  document.addEventListener('pointerdown',hide,true);}
 
-/* ---------- tabella delle stringhe ---------- */
+/* ---------- string table ---------- */
 let res=[];
 const animP=(ms,f)=>new Promise(r=>anim(ms,t=>{f(t);if(t>=1)r()}));
 function chip(r){const c=document.createElement('span');c.className='ch'+(r.old?' old':'');c.dataset.w=r.w;tex(c,tw(r.w));return c}
@@ -936,7 +939,7 @@ const tutRan={};const lockStop=()=>TUT()&&!tutRan[S.lv];
 function nope(){const v=$('verify');v.classList.remove('nope');void v.offsetWidth;v.classList.add('nope');sfx('no')}
 async function verify(){
  if(running&&fast>1){if(lockStop()){nope();return}stop();return}
- stop();const rid=++RID;running=true;fast=1.25;learn('verify');last=null;ui();res=[];drawRes();initLM();$('cmp').className='on';initCmp();win.blur();
+ stop();$('top').classList.remove('tip');const rid=++RID;running=true;fast=1.25;learn('verify');last=null;ui();res=[];drawRes();initLM();$('cmp').className='on';initCmp();win.blur();
  const D=lvl(),p=P(),ch=check(p,D);
  if(ch.noInit){say('','q_0\\ ?','','✗');running=false;fast=1;ui();return}
  const base=new Set(D.ex),ext=[...enumL(p,5)];if(ch.ce!=null)ext.push(ch.ce);const T=[...new Set([...baseT(D),...ext])].sort(slx);
@@ -1111,13 +1114,14 @@ async function matchLM0(ch,rid){
   else{const c=[...$('lc').querySelectorAll('.lx')].find(c=>c.dataset.w===ch.ce);const z=c||lm.firstChild;if(z){z.classList.remove('shk');void z.offsetWidth;z.classList.add('shk')}}
  }
 }
-/* ---------- livelli ---------- */
+/* ---------- levels ---------- */
 function nav(){
- $('nav').innerHTML=LV.map((_,i)=>`<button class="lv${i===S.lv?' on':''}${S.done[i]?' done':''}" data-l="${i}" aria-label="Esercizio ${i+1}${S.done[i]?', risolto':''}"${i===S.lv?' aria-current="true"':''}>${i+1}</button>`).join('');
+ $('nav').innerHTML=LV.map((_,i)=>`<button class="lv${i===S.lv?' on':''}${S.done[i]?' done':''}" data-l="${i}" aria-label="Level ${i+1}${S.done[i]?', solved':''}"${i===S.lv?' aria-current="true"':''}>${i+1}</button>`).join('');
 }
 $('nav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)goLevel(+b.dataset.l)});
 function spec(){
- const D=lvl();tex($('lang'),'L='+D.s,true);{const tp=$('ltip');tp.innerHTML='';if(D.t){if(!D.noex){const a=document.createElement('span');a.className='tx';const ws=enumRef(D,5),more=refInf(D)||enumRef(D,6).length>5;tex(a,'=\\{\\,'+ws.map(td).join(',\\ ')+(more?',\\ \\ldots':'')+'\\,\\}');tp.append(a)}const b=document.createElement('span');b.className='tt';b.textContent=D.t;tp.append(b)}}$('lang').classList.toggle('has',!!D.t);$('top').classList.remove('tip');tex($('rl1'),'w\\in L(M)');tex($('rl2'),'w\\notin L(M)');
+ const D=lvl(),lg=$('lang');lg.innerHTML='<div class="lf"></div><div class="lxp"></div>';tex(lg.firstChild,'L='+D.s,true);
+ {const tp=$('ltip');tp.innerHTML='';if(D.t){if(!D.noex){const ws=enumRef(D,5),more=refInf(D)||enumRef(D,6).length>5;tex(lg.lastChild,'L=\\{\\,'+ws.map(td).join(',\\ ')+(more?',\\ \\ldots':'')+'\\,\\}',true)}const b=document.createElement('span');b.className='tt';b.textContent=D.t;tp.append(b)}}$('lang').classList.toggle('has',!!D.t);$('top').classList.remove('tip');tex($('rl1'),'w\\in L(M)');tex($('rl2'),'w\\notin L(M)');
 tex($('minq'),`\\#Q_{\\min}=${Math.max(1,minN(D))}`);
  const parts=[`\\Sigma=\\{${D.sig.length?D.sig.join(','):'\\;'}\\}`];
  const sub=$('sub');sub.innerHTML=parts.map(()=>'<span></span>').join('');[...sub.children].forEach((s,i)=>tex(s,parts[i]));
@@ -1132,7 +1136,7 @@ window.__T={LV,acc,check,minN,pumpWit,infinite,P};
 function start(data){
  try{const s=data&&data.p?data:JSON.parse(localStorage.getItem('automi-v4')||'null');if(s){S.night=!!s.night;S.mute=!!s.mute;S.nofx=!!s.nofx}}catch(e){}
  root.classList.toggle('night',!!S.night);$('snd').classList.toggle('on',!S.mute);$('snd').setAttribute('aria-pressed',String(!S.mute));$('sfx').classList.toggle('on',!S.nofx);$('sfx').setAttribute('aria-pressed',String(!S.nofx));
- goLevel(1);
+ goLevel(0);
 }
 window.claude?.hot?.snapshot?.(()=>S);
 const INNER=new URLSearchParams(location.search).has('f169');
@@ -1141,7 +1145,7 @@ function fit169(){const o=document.getElementById('f169');if(!o)return;const sc=
 function open169(){
  if(INNER||document.getElementById('f169'))return;try{localStorage.setItem('automi-169','1')}catch(e){}
  noSave=true;if(AU.c)AU.c.suspend();
- const o=document.createElement('div');o.id='f169';o.innerHTML=`<iframe src="${location.pathname}?f169" allow="fullscreen; autoplay"></iframe><button id="x169" class="ic" aria-label="esci da 16:9">×</button>`;
+ const o=document.createElement('div');o.id='f169';o.innerHTML=`<iframe src="${location.pathname}?f169" allow="fullscreen; autoplay"></iframe><button id="x169" class="ic" aria-label="exit 16:9">×</button>`;
  document.documentElement.append(o);fit169();o.querySelector('#x169').onclick=close169;
 }
 function close169(){try{localStorage.removeItem('automi-169')}catch(e){}location.reload()}
