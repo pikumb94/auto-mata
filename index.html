@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-14T01:05 edge-click">
+<meta name="build" content="2026-12-14T09:40 menu-speed-tips">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: gioco minimale di costruzione di automi a stati finiti deterministici (DFA) su un foglio completamente bianco di giorno o nero di notte, con musica ambient rilassante che di notte diventa ovattata. Il giocatore legge un linguaggio in notazione matematica, disegna stati e transizioni con gesti guidati e guarda i simboli scorrere dal nastro lungo l'automa. La verifica controlla l'equivalenza esatta e mostra il controesempio più corto. Puzzle educativo di linguaggi formali in stile LaTeX, font Computer Modern.">
@@ -222,18 +222,36 @@ html.det #det{opacity:1;visibility:visible;transform:none}
 html:not(.pre) #top{transition-delay:.7s}
 html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#menu{position:relative;display:flex;justify-content:flex-end}
+#mp{position:absolute;bottom:100%;right:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding-bottom:4px;pointer-events:none}
+#mp>button{opacity:0;visibility:hidden;transform:translateY(10px) scale(.85);transition:opacity .22s,visibility .22s,transform .3s cubic-bezier(.2,.8,.25,1),background .2s,color .2s,border-color .2s}
+#menu.open #mp{pointer-events:auto}
+#menu.open #mp>button{opacity:1;visibility:visible;transform:none}
+#menu.open #mp>button:nth-last-child(1){transition-delay:0s}#menu.open #mp>button:nth-last-child(2){transition-delay:.04s}#menu.open #mp>button:nth-last-child(3){transition-delay:.08s}#menu.open #mp>button:nth-last-child(4){transition-delay:.12s}
+#mb path{transition:transform .3s cubic-bezier(.2,.8,.25,1),opacity .2s;transform-origin:10px 10px}
+#menu.open #mb .l1{transform:translateY(4.5px) rotate(45deg)}#menu.open #mb .l2{opacity:0}#menu.open #mb .l3{transform:translateY(-4.5px) rotate(-45deg)}
+#spg{position:absolute;bottom:6px;left:calc(50% + 44px);min-width:44px;padding:0 8px;color:var(--mu);font-size:17px;transition:opacity .5s,visibility .5s,transform .6s cubic-bezier(.2,.8,.25,1),color .2s,border-color .2s}
+#spg:hover{color:var(--ink)}#spg.x{color:var(--ink)}
+#spg.off{visibility:hidden;opacity:0;transform:translateY(10px)}
+#spg:not(.off){transition-delay:.45s,.45s,.45s,0s,0s}
+#top{position:relative}
+#ltip{position:absolute;top:100%;left:50%;transform:translate(-50%,-4px);margin:0;width:max-content;max-width:min(560px,90vw);text-align:center;font-style:italic;font-size:17px;color:var(--mu);opacity:0;pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.25,1);z-index:5}
+#top.tip #ltip{opacity:1;transform:translate(-50%,2px);transition-delay:.25s}
+#lang.has{cursor:help}
 </style>
 </head>
 <body>
 <header id="hd">
 <section id="top" aria-label="Esercizio">
  <div id="lang"></div>
+ <p id="ltip" aria-hidden="true"></p>
  <div id="sub"></div>
 </section>
 <div id="trow" class="off">
  <div id="tape"><input id="win" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="stringa w"><div id="wl"></div><div id="strip"></div><div id="head"></div></div>
  <p id="tn" hidden></p>
  <button id="verify" class="ic off" aria-label="verifica che L(M) = L"></button>
+ <button id="spg" class="off" aria-label="speed">1×</button>
 </div>
 <div id="tl" aria-live="polite"></div>
 <div id="rc"><div id="ccol"><div id="cmp"></div></div><span id="clink"></span><button id="nx" class="ic" aria-label="livello successivo"></button><div id="lines"><div id="lm"></div><div id="lc"></div></div></div>
@@ -250,7 +268,7 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Dettagli">
   <nav id="nav" aria-label="Esercizi"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-14 · 01:05 · edge-click</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-14 · 09:40 · menu-speed-tips</p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
  </aside>
@@ -264,12 +282,15 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
   <button id="b169">16:9</button>
  </div>
  <div id="fc"></div>
- <div id="fr">
+ <div id="fr"><div id="menu">
+ <div id="mp">
   <button id="sfx" class="ic on" aria-label="effetti sonori" aria-pressed="true"><svg width="22" height="18" viewBox="0 0 22 18"><path d="M2 6.5h3.2L9.5 3v12L5.2 11.5H2z" fill="currentColor"/><path class="wv" d="M12.5 6.3a3.8 3.8 0 0 1 0 5.4M15.3 3.8a7.3 7.3 0 0 1 0 10.4" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round"/></svg></button>
   <button id="snd" class="ic on" aria-label="musica" aria-pressed="true"><svg width="20" height="18" viewBox="0 0 20 18"><rect class="bar" x="1" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="6.3" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="11.6" y="2" width="2" height="15" fill="currentColor"/><rect class="bar" x="17" y="2" width="2" height="15" fill="currentColor"/></svg></button>
   <button id="fsb" class="ic" aria-label="schermo intero"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 6V1.5H6M12 1.5h4.5V6M16.5 12v4.5H12M6 16.5H1.5V12"/></svg></button>
   <button id="mode" class="ic" aria-label="giorno o notte"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 2 A8 8 0 0 1 10 18 Z" fill="currentColor"/></svg></button>
  </div>
+ <button id="mb" class="ic" aria-label="options" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path class="l1" d="M3 5.5h14"/><path class="l2" d="M3 10h14"/><path class="l3" d="M3 14.5h14"/></svg></button>
+ </div> </div>
 </footer>
 <div id="fx"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -281,18 +302,18 @@ const LV=[
  {sig:A1,s:'\\{\\, a \\,\\}',d:[[1],[2],[2]],F:[1],ex:['a','','aa'],show:0},
  {sig:A1,s:'\\{\\, aa \\,\\}',d:[[1],[2],[3],[3]],F:[2],ex:['aa','a','aaa',''],show:0},
  {sig:A1,s:'\\{\\, \\varepsilon,\\ aaa \\,\\}',d:[[1],[2],[3],[4],[4]],F:[0,3],ex:['','aaa','a','aa','aaaa'],show:0},
- {sig:A1,s:'\\{\\, a^{n} \\mid n \\ge 1 \\,\\}',d:[[1],[1]],F:[1],ex:['a','aaa',''],show:0},
- {sig:A1,s:'\\{\\, a^{2n} \\mid n \\ge 0 \\,\\}',d:[[1],[0]],F:[0],ex:['','aa','a','aaa','aaaa'],show:0},
+ {sig:A1,s:'\\{\\, a^{n} \\mid n \\ge 1 \\,\\}',d:[[1],[1]],F:[1],ex:['a','aaa',''],show:0,t:'One or more a’s.'},
+ {sig:A1,s:'\\{\\, a^{2n} \\mid n \\ge 0 \\,\\}',d:[[1],[0]],F:[0],ex:['','aa','a','aaa','aaaa'],show:0,t:'An even number of a’s — zero counts too.'},
  {sig:A2,s:'\\{\\, ab \\,\\}',d:[[1,3],[3,2],[3,3],[3,3]],F:[2],ex:['ab','a','b','ba','abb','aba'],show:0},
- {sig:A2,s:'\\{\\, a^{n} \\mid n \\ge 0 \\,\\}',d:[[0,1],[1,1]],F:[0],ex:['','aaa','b','ab','ba'],show:0},
- {sig:A2,s:'\\{\\, u\\,b \\mid u \\in \\Sigma^{*} \\,\\}',d:[[0,1],[0,1]],F:[1],ex:['b','ab','ba','bba','abab',''],show:0},
- {sig:A2,s:'\\{\\, (ab)^{n} \\mid n \\ge 0 \\,\\}',d:[[1,2],[2,0],[2,2]],F:[0],ex:['','ab','abab','aba','abb','ba','aab'],show:0},
- {sig:A2,s:'\\{\\, w \\in \\Sigma^{*} \\mid |w|_{a} \\equiv 0 \\pmod{2} \\,\\}',d:[[1,0],[0,1]],F:[0],ex:['','aa','bab','abba','aba','a'],show:0},
- {sig:A2,s:'\\{\\, w \\in \\Sigma^{*} \\mid |w| \\equiv 0 \\pmod{3} \\,\\}',d:[[1,1],[2,2],[0,0]],F:[0],ex:['','aba','ab','bbbbbb','abba'],show:0},
- {sig:A2,s:'\\{\\, a^{n} b^{m} \\mid n, m \\ge 0 \\,\\}',d:[[0,1],[2,1],[2,2]],F:[0,1],ex:['','aab','bbb','ba','aba','abab'],show:0},
- {sig:A2,s:'\\{\\, u\\,aba\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[3,0],[3,3]],F:[3],ex:['aba','aabab','abba','babab','abab'],show:0},
- {sig:A2,s:'\\{\\, w \\mid |w|_{a} \\equiv 0,\\ |w|_{b} \\equiv 1 \\pmod{2} \\,\\}',d:[[2,1],[3,0],[0,3],[1,2]],F:[1],ex:['b','aab','aba','ab','bb',''],show:0},
- {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, u\\,ab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[2,2]],F:[0,1],ex:['bbaa','','ab','bab','a','ba'],show:0}
+ {sig:A2,s:'\\{\\, a^{n} \\mid n \\ge 0 \\,\\}',d:[[0,1],[1,1]],F:[0],ex:['','aaa','b','ab','ba'],show:0,t:'Only a’s, any number of them (even none) — never a b.'},
+ {sig:A2,s:'\\{\\, u\\,b \\mid u \\in \\Sigma^{*} \\,\\}',d:[[0,1],[0,1]],F:[1],ex:['b','ab','ba','bba','abab',''],show:0,t:'Any string that ends with b.'},
+ {sig:A2,s:'\\{\\, (ab)^{n} \\mid n \\ge 0 \\,\\}',d:[[1,2],[2,0],[2,2]],F:[0],ex:['','ab','abab','aba','abb','ba','aab'],show:0,t:'ab repeated any number of times, including zero times.'},
+ {sig:A2,s:'\\{\\, w \\in \\Sigma^{*} \\mid |w|_{a} \\equiv 0 \\pmod{2} \\,\\}',d:[[1,0],[0,1]],F:[0],ex:['','aa','bab','abba','aba','a'],show:0,t:'Any string with an even number of a’s; the b’s don’t matter.'},
+ {sig:A2,s:'\\{\\, w \\in \\Sigma^{*} \\mid |w| \\equiv 0 \\pmod{3} \\,\\}',d:[[1,1],[2,2],[0,0]],F:[0],ex:['','aba','ab','bbbbbb','abba'],show:0,t:'Any string whose length is a multiple of 3.'},
+ {sig:A2,s:'\\{\\, a^{n} b^{m} \\mid n, m \\ge 0 \\,\\}',d:[[0,1],[2,1],[2,2]],F:[0,1],ex:['','aab','bbb','ba','aba','abab'],show:0,t:'Some a’s followed by some b’s (either part may be empty): no a ever comes after a b.'},
+ {sig:A2,s:'\\{\\, u\\,aba\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[3,0],[3,3]],F:[3],ex:['aba','aabab','abba','babab','abab'],show:0,t:'Any string that contains aba somewhere.'},
+ {sig:A2,s:'\\{\\, w \\mid |w|_{a} \\equiv 0,\\ |w|_{b} \\equiv 1 \\pmod{2} \\,\\}',d:[[2,1],[3,0],[0,3],[1,2]],F:[1],ex:['b','aab','aba','ab','bb',''],show:0,t:'An even number of a’s and an odd number of b’s.'},
+ {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, u\\,ab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[2,2]],F:[0,1],ex:['bbaa','','ab','bab','a','ba'],show:0,t:'Any string that never contains ab — no a is ever directly followed by b.'}
 ];
 const $=id=>document.getElementById(id),root=document.documentElement;
 const gT=document.getElementById('gT'),svg=$('svg'),gE=$('gE'),gS=$('gS'),gH=$('gH'),gG=$('gG'),ghost=$('ghost'),ia=$('ia'),board=$('board'),fx=$('fx'),strip=$('strip'),tapeEl=$('tape'),head=$('head'),win=$('win'),pop=$('pop'),tools=$('tools'),vd=$('vd');
@@ -505,7 +526,7 @@ function render(){
  for(const g of[...gE.children])if(!g.classList.contains('gone')&&!he.has(g.dataset.k))kill(g);
  const I=p.init!=null&&st(p.init);
  ia.style.display=I?'':'none';if(I)ia.setAttribute('d',`M${I.x-R-44},${I.y} L${I.x-R},${I.y}`);
- const has=p.st.length>0,wasPre=root.classList.contains('pre');root.classList.toggle('pre',TUT()&&!has);if(wasPre&&has){setTimeout(()=>sfx('chime'),RM?0:350);setTimeout(()=>sfx('put',3),RM?0:1100)}$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has);
+ const has=p.st.length>0,wasPre=root.classList.contains('pre');root.classList.toggle('pre',TUT()&&!has);if(wasPre&&has){setTimeout(()=>sfx('chime'),RM?0:350);setTimeout(()=>sfx('put',3),RM?0:1100)}$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has);$('spg').classList.toggle('off',!has||S.lv<2);
  formal();place();guide();save();
 }
 function formal(){
@@ -853,10 +874,17 @@ async function go(step){
  if(rid!==RID)return;const exp=acc(lvl(),w);if(r){verdict(w,r,exp);last={...r,exp};await addRes(w,r.acc,exp,false,r.pt)}running=false;stepping=false;ui();
 }
 $('step').onclick=()=>{if(running&&stepping){if(stepRes)stepRes()}else if(running&&fast===1){stepping=true}else if(!running)go(true)};
-$('spd').onclick=()=>{speed=speed===1?2:speed===2?4:1;$('spd').textContent=speed+'×'};
+function setSpeed(n){speed=n;$('spd').textContent=$('spg').textContent=n+'×';$('spg').classList.toggle('x',n>1)}
+$('spd').onclick=()=>setSpeed(speed===1?2:speed===2?4:1);
+$('spg').onclick=()=>{setSpeed(speed===1?2:speed===2?4:1);sfx('key')};
 $('und').onclick=doUndo;
 $('clr').onclick=()=>{if(!P().st.length)return;commit();S.p[S.lv]={st:[],init:null,ed:[]};sel=null;popK=null;clearRun();render()};
 $('mode').onclick=()=>setNight(!S.night);
+const menu=$('menu');function setMenu(o){if(menu.classList.contains('open')===o)return;menu.classList.toggle('open',o);$('mb').setAttribute('aria-expanded',o);sfx(o?'put':'keylow',1)}
+$('mb').onclick=()=>setMenu(!menu.classList.contains('open'));
+document.addEventListener('pointerdown',ev=>{if(menu.classList.contains('open')&&!menu.contains(ev.target))setMenu(false)},true);
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')setMenu(false)},true);
+const top_=$('top'),lang_=$('lang');lang_.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse'&&lang_.classList.contains('has'))top_.classList.add('tip')});lang_.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse')top_.classList.remove('tip')});lang_.addEventListener('click',()=>{if(TOUCH&&lang_.classList.contains('has'))top_.classList.toggle('tip')});
 $('snd').onclick=()=>setMute(!S.mute);$('sfx').onclick=()=>setFx(!S.nofx);
 
 /* ---------- tabella delle stringhe ---------- */
@@ -1013,7 +1041,7 @@ function nav(){
 }
 $('nav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)goLevel(+b.dataset.l)});
 function spec(){
- const D=lvl();tex($('lang'),'L='+D.s,true);tex($('rl1'),'w\\in L(M)');tex($('rl2'),'w\\notin L(M)');
+ const D=lvl();tex($('lang'),'L='+D.s,true);$('ltip').textContent=D.t||'';$('lang').classList.toggle('has',!!D.t);$('top').classList.remove('tip');tex($('rl1'),'w\\in L(M)');tex($('rl2'),'w\\notin L(M)');
  const parts=[`\\Sigma=\\{${D.sig.length?D.sig.join(','):'\\;'}\\}`];
  const sub=$('sub');sub.innerHTML=parts.map(()=>'<span></span>').join('');[...sub.children].forEach((s,i)=>tex(s,parts[i]));
 }
