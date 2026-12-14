@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-14T14:30 new-layout">
+<meta name="build" content="2026-12-14T15:00 bump">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -276,7 +276,7 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-14 · 14:30 · new-layout</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-14 · 15:00 · bump</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -1103,7 +1103,20 @@ async function matchLM0(ch,rid){
  alignLabels();if(!await wait(450))return;
  const lcl=lc.querySelector('.lcl'),lhk=lm.querySelector('.lh .katex')||lm.querySelector('.lh'),dy=lm.getBoundingClientRect().top-lc.getBoundingClientRect().top,dx=-(lhk.getBoundingClientRect().width+8);
  const T=RM?0:2.4,ez='cubic-bezier(.45,0,.15,1)';
- sfx('ask');lc.style.transition=`transform ${T}s ${ez}`;lc.style.transform=`translateY(${dy}px)`;if(lcl){lcl.style.transition=`transform ${T}s ${ez},max-width .7s`;lcl.style.transform=`translateX(${dx}px)`}
+ sfx('ask');
+ if(!ch.ok){
+  const k=.58,T1=RM?0:1.7,ei='cubic-bezier(.55,0,.9,.6)';
+  lc.style.transition=`transform ${T1}s ${ei}`;lc.style.transform=`translateY(${dy*k}px)`;if(lcl){lcl.style.transition=`transform ${T1}s ${ei},max-width .7s`;lcl.style.transform=`translateX(${dx*k}px)`}
+  if(!await wait(T1*1000))return;
+  const bo='cubic-bezier(.2,1.7,.45,1)';lc.style.transition=`transform ${RM?0:.5}s ${bo}`;lc.style.transform=`translateY(${dy*.12}px)`;if(lcl){lcl.style.transition=`transform ${RM?0:.5}s ${bo}`;lcl.style.transform=`translateX(${dx*.12}px)`}
+  $('lxm').classList.add('on');sfx('neq');for(const w of[lm.firstChild,lc.firstChild])if(w){w.classList.remove('shk');void w.offsetWidth;w.classList.add('shk')}
+  if(!await wait(650))return;
+  lc.style.transition=`transform ${RM?0:.7}s ${ez}`;lc.style.transform='';if(lcl){lcl.style.transition=`transform ${RM?0:.7}s ${ez}`;lcl.style.transform=''}
+  if(!await wait(750))return;
+  for(const x of[...lm.querySelectorAll('.lx'),...lc.querySelectorAll('.lx')])if(x.dataset.w===ch.ce){x.classList.remove('shk');void x.offsetWidth;x.classList.add('shk')}
+  return;
+ }
+ lc.style.transition=`transform ${T}s ${ez}`;lc.style.transform=`translateY(${dy}px)`;if(lcl){lcl.style.transition=`transform ${T}s ${ez},max-width .7s`;lcl.style.transform=`translateX(${dx}px)`}
  if(!await wait(T*1000+250))return;
  const pulse=e=>{e.classList.remove('glow');void e.offsetWidth;e.classList.add('glow')};
  if(ch.ok){
