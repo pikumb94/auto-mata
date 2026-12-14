@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-14T13:00 20-levels-en">
+<meta name="build" content="2026-12-14T13:30 more-tests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -43,8 +43,8 @@ button:disabled{opacity:.25;cursor:default}
 #tape.typing #head{animation:blink 1.1s steps(2,start) infinite}
 @keyframes blink{50%{opacity:0}}
 #res{position:relative;width:100%;margin:6px 0 0;padding:0 24px;visibility:hidden;opacity:0}
-#tl{position:absolute;left:28px;top:0;padding:20px 12px 60px 0;max-height:calc(100vh - 150px);overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 60px),transparent);mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 60px),transparent)}
-#tlr{display:flex;flex-direction:column;gap:4px;will-change:transform}
+#tl{position:absolute;left:28px;top:20px}
+#tlr{display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:4px 40px;max-height:calc(100vh - 200px)}
 .ti{position:relative;display:flex;align-items:center;min-height:30px;padding-bottom:4px;opacity:0;transform:translateX(-10px);transition:opacity .45s,transform .45s,color .5s}
 .ti.in{opacity:.5;transform:none}.ti.in.cur{opacity:1;transform:translateX(6px)}.ti.in.ok{opacity:1}.ti.in.no{opacity:.22}
 .ti.add{animation:tiadd .5s cubic-bezier(.2,.8,.25,1)}@keyframes tiadd{from{max-height:0;min-height:0;opacity:0;transform:translateX(-14px)}to{max-height:40px}}
@@ -276,7 +276,7 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-14 · 13:00 · 20-levels-en</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-14 · 13:30 · more-tests</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -992,11 +992,19 @@ function alignLM(){}
 
 function initCmp(){const c=$('cmp');c.innerHTML='<span class="lw"><span class="cL"></span><span class="cr"></span><span class="cM"></span></span>';const[a,b,d]=c.firstChild.children;tex(a,'L');tex(b,won?'=':'\\stackrel{?}{=}');tex(d,'L(M)')}
 let listShown=false;
-const baseT=D=>[...new Set([...D.ex,...enumRef(D,5)])].sort(slx);
+function baseT(D){if(D._bt)return D._bt;const lv=LV.indexOf(D),set=new Set(D.ex);
+ if(lv<3)return D._bt=[...set].sort(slx);
+ const N=Math.min(18,Math.round(6+lv*.6+Math.max(1,minN(D)))),isA=w=>acc(D,w),cnt=()=>{let a=0;for(const w of set)if(isA(w))a++;return[a,set.size-a]};
+ const all=[];let layer=[''];for(let n=0;n<=6;n++){all.push(...layer);layer=layer.flatMap(w=>D.sig.map(c=>w+c))}
+ const A=all.filter(isA),Rj=all.filter(w=>!isA(w));let ia=0,ir=0;
+ while(set.size<Math.round(N*.6)&&(ia<A.length||ir<Rj.length)){const[a,r]=cnt();if((a<=r||ir>=Rj.length)&&ia<A.length)set.add(A[ia++]);else set.add(Rj[ir++])}
+ let seed=lv*7919+17;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let g=0;set.size<N&&g<600;g++){const L=4+Math.floor(rnd()*4);let w='';for(let i=0;i<L;i++)w+=D.sig[Math.floor(rnd()*D.sig.length)];if(set.has(w))continue;const[a,r]=cnt();if(!A.length||!Rj.length||(isA(w)?a<=r+1:r<=a+1))set.add(w)}
+ return D._bt=[...set].sort(slx)}
 const revealed={};const listVis=()=>!(TUT()&&!revealed[S.lv]);
 function tiEl(w,show){const d=document.createElement('div');d.className='ti'+(show?' in':'');d.dataset.w=w;if(!w)d.dataset.tip='ε: the empty string';d.innerHTML=w?[...w].map(c=>`<span class="c">${c}</span>`).join(''):'<span class="c e">ε</span>';return d}
 function buildList(T){const r=$('tlr'),v=listVis();r.innerHTML='';for(const w of T)r.append(tiEl(w,v));roll(0,true)}
-function roll(ix,inst){const r=$('tlr'),it=r.children[Math.max(0,ix-2)];const off=it?it.offsetTop-r.children[0].offsetTop:0;r.style.transition=inst||RM?'none':`transform ${Math.round(460*sp())}ms cubic-bezier(.3,.7,.2,1)`;r.style.transform=`translateY(${-off}px)`}
+function roll(){}
 function resetList(){const r=$('tlr'),b=new Set(baseT(lvl()));let ch=false;for(const t of[...r.children]){if(!b.has(t.dataset.w)){t.remove();continue}if(t.classList.contains('done')||t.classList.contains('cur')){t.classList.remove('done','ok','no','cur');ch=true}}if(ch||r.style.transform)roll(0)}
 async function syncList(T,rid){const r=$('tlr'),v=listVis();let n=0;
  for(const t of[...r.children])t.classList.remove('done','ok','no','cur');
@@ -1132,7 +1140,7 @@ function goLevel(i){
  buildList(baseT(LV[i]));fit();spec();nav();win.value='';idleTape();vd.classList.remove('on');render();
 }
 const ro=new ResizeObserver(()=>{fit();render();shiftTape(tk,true);if($('lm').firstChild){$('lm').style.left='';alignLM()}if(won)moveGo()});ro.observe(board);
-window.__T={LV,acc,check,minN,pumpWit,infinite,P};
+window.__T={LV,acc,check,minN,pumpWit,infinite,P,baseT};
 function start(data){
  try{const s=data&&data.p?data:JSON.parse(localStorage.getItem('automi-v4')||'null');if(s){S.night=!!s.night;S.mute=!!s.mute;S.nofx=!!s.nofx}}catch(e){}
  root.classList.toggle('night',!!S.night);$('snd').classList.toggle('on',!S.mute);$('snd').setAttribute('aria-pressed',String(!S.mute));$('sfx').classList.toggle('on',!S.nofx);$('sfx').setAttribute('aria-pressed',String(!S.nofx));
