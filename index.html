@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-15T10:20 bump-sounds">
+<meta name="build" content="2026-12-15T11:00 32-levels">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -249,6 +249,7 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
 #ltip{position:absolute;top:100%;left:50%;transform:translate(-50%,-4px);margin:0;width:max-content;max-width:min(560px,90vw);text-align:center;font-style:italic;font-size:17px;color:var(--mu);opacity:0;pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.25,1);z-index:5}
 #top.tip #ltip{opacity:1;transform:translate(-50%,2px);transition-delay:.25s}
 #lang.has{cursor:help}
+html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop .sy{font-family:KaTeX_Main,serif;font-style:normal}html.dig .ti .c{font-size:21px}
 #ltip .tt{display:block}
 #tipf{position:fixed;z-index:30;max-width:340px;font-style:italic;font-size:16px;color:var(--mu);background:var(--bg);padding:2px 8px;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.25,1)}#tipf.on{opacity:1;transform:none}
 [data-tip]{cursor:help}
@@ -277,7 +278,7 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-15 · 10:20 · bump-sounds</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-15 · 11:00 · 32-levels</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -309,7 +310,7 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script>
 {
-const NS='http://www.w3.org/2000/svg',R=24,CW=25,A1=['a'],A2=['a','b'];
+const NS='http://www.w3.org/2000/svg',R=24,CW=25,A1=['a'],A2=['a','b'],A01=['0','1'];
 const LV=[
  {sig:A1,s:'\\{\\, a \\,\\}',d:[[1],[2],[2]],F:[1],ex:['a','','aa'],show:0},
  {sig:A1,s:'\\{\\, aa \\,\\}',d:[[1],[2],[3],[3]],F:[2],ex:['aa','a','aaa',''],show:0},
@@ -322,15 +323,27 @@ const LV=[
  {sig:A2,s:'\\{\\, u \\mid u \\in \\Sigma^{*} \\,\\}',d:[[0,0]],F:[0],ex:['','a','b','ab','ba','bba'],show:0,t:'Any string at all: every sequence of a’s and b’s, the empty one included.'},
  {sig:A2,s:'\\{\\, a\\,u \\mid u \\in \\Sigma^{*} \\,\\}',d:[[1,2],[1,1],[2,2]],F:[1],ex:['a','ab','b','','ba','aab'],show:0,t:'Any string that starts with a.'},
  {sig:A2,s:'\\{\\, u\\,b \\mid u \\in \\Sigma^{*} \\,\\}',d:[[0,1],[0,1]],F:[1],ex:['b','ab','ba','bba','abab',''],show:0,t:'Any string that ends with b.'},
+ {sig:A2,s:'\\{\\, a\\,u\\,b \\mid u \\in \\Sigma^{*} \\,\\}',d:[[1,3],[1,2],[1,2],[3,3]],F:[2],ex:['ab','aab','abab','a','b','ba','aba'],show:0,t:'Starts with a and ends with b.'},
  {sig:A2,s:'\\{\\, (ab)^{n} \\mid n \\ge 0 \\,\\}',d:[[1,2],[2,0],[2,2]],F:[0],ex:['','ab','abab','aba','abb','ba','aab'],show:0,t:'ab repeated any number of times, including zero times.'},
+ {sig:A2,s:'\\{\\, w \\mid w_{1}=w_{3}=w_{5}=\\cdots=a \\,\\}',d:[[1,2],[0,0],[2,2]],F:[0,1],ex:['','a','ab','aba','b','ba','abb'],show:0,t:'Every letter in an odd position (1st, 3rd, 5th, …) is an a; the others can be anything.'},
  {sig:A2,s:'\\{\\, w \\in \\Sigma^{*} \\mid |w|_{a} \\equiv 0 \\pmod{2} \\,\\}',d:[[1,0],[0,1]],F:[0],ex:['','aa','bab','abba','aba','a'],show:0,t:'Any string with an even number of a’s; the b’s don’t matter.'},
  {sig:A2,s:'\\{\\, w \\in \\Sigma^{*} \\mid |w| \\equiv 0 \\pmod{3} \\,\\}',d:[[1,1],[2,2],[0,0]],F:[0],ex:['','aba','ab','bbbbbb','abba'],show:0,t:'Any string whose length is a multiple of 3.'},
+ {sig:A2,s:'\\{\\, w \\mid |w|_{b} \\ge 3 \\,\\}',d:[[0,1],[1,2],[2,3],[3,3]],F:[3],ex:['bbb','babab','bb','abba','bbbb'],show:0,t:'At least three b’s.'},
  {sig:A2,s:'\\{\\, a^{n} b^{m} \\mid n, m \\ge 0 \\,\\}',d:[[0,1],[2,1],[2,2]],F:[0,1],ex:['','aab','bbb','ba','aba','abab'],show:0,t:'Zero or more a’s followed by zero or more b’s: no a’s after the b’s.'},
  {sig:A2,s:'\\{\\, a^{n} b\\, a^{m} \\mid n, m \\ge 0 \\,\\}',d:[[0,1],[1,2],[2,2]],F:[1],ex:['b','aba','','a','bb','abab'],show:0,t:'Exactly one b, with any number of a’s around it.'},
+ {sig:A2,s:'\\{\\, w \\mid |w|_{a} \\ge 2,\\ |w|_{b} \\le 1 \\,\\}',d:[[1,3],[2,4],[2,5],[4,6],[5,6],[5,6],[6,6]],F:[2,5],ex:['aa','aba','baa','aab','a','ab','abb','bab'],show:0,t:'At least two a’s and at most one b.'},
  {sig:A2,s:'\\{\\, u\\,ab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[2,2]],F:[2],ex:['ab','bab','aabb','','ba','bbaa'],show:0,t:'Any string that contains ab somewhere.'},
  {sig:A2,s:'\\{\\, u\\,aba\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[3,0],[3,3]],F:[3],ex:['aba','aabab','abba','babab','abab'],show:0,t:'Any string that contains aba somewhere.'},
+ {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, u\\,aab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[2,0],[2,3],[3,3]],F:[0,1,2],ex:['','ab','aba','baab','aab','aaab','bbaa'],show:0,t:'All strings except those that contain aab.'},
+ {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, aa,\\ aaa \\,\\}',d:[[1,4],[2,4],[3,4],[4,4],[4,4]],F:[0,1,4],ex:['','a','aa','aaa','aaaa','b','aab'],show:0,t:'Every string except aa and aaa.'},
  {sig:A2,s:'\\{\\, w \\mid |w|_{a} \\equiv 0,\\ |w|_{b} \\equiv 1 \\pmod{2} \\,\\}',d:[[2,1],[3,0],[0,3],[1,2]],F:[1],ex:['b','aab','aba','ab','bb',''],show:0,t:'An even number of a’s and an odd number of b’s.'},
- {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, u\\,ab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[2,2]],F:[0,1],ex:['bbaa','','ab','bab','a','ba'],show:0,t:'All strings except those that contain ab.'}
+ {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, u\\,ab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[2,2]],F:[0,1],ex:['bbaa','','ab','bab','a','ba'],show:0,t:'All strings except those that contain ab.'},
+ {sig:A2,s:'\\{\\, a\\,u \\mid |u| \\text{ even} \\,\\} \\cup \\{\\, b\\,u \\mid |u| \\text{ odd} \\,\\}',d:[[1,3],[2,2],[1,1],[4,4],[3,3]],F:[1,4],ex:['a','aba','ba','bb','ab','b','','abab','bab'],show:0,t:'Starts with a and has odd length, or starts with b and has even length.'},
+ {sig:A2,s:'\\{\\, w \\mid |w|_{a} \\text{ even} \\,\\} \\cup \\{\\, w \\mid |w|_{b} = 2 \\,\\}',d:[[1,2],[0,3],[3,4],[2,5],[5,6],[4,7],[7,6],[6,7]],F:[0,2,4,5,6],ex:['','aa','bab','abb','a','ab','abbb','aabbb'],show:0,t:'An even number of a’s, or exactly two b’s (or both).'},
+ {sig:A2,s:'\\{\\, w \\mid |w|_{ab} = |w|_{ba} \\,\\}',d:[[1,3],[1,2],[1,2],[4,3],[4,3]],F:[0,1,3],ex:['','a','aba','abba','ab','ba','bab','abab'],show:0,t:'As many ab’s as ba’s inside the string.'},
+ {sig:A2,s:'\\{\\, w \\mid \\bigl||v|_{a}-|v|_{b}\\bigr| \\le 2 \\text{ for every prefix } v \\text{ of } w \\,\\}',d:[[1,3],[2,0],[5,1],[0,4],[3,5],[5,5]],F:[0,1,2,3,4],ex:['','aab','abab','bbaa','aaa','bbb','aabba','abaaa'],show:0,t:'Reading left to right, the counts of a’s and b’s never drift more than 2 apart.'},
+ {sig:A01,s:'\\{\\, w \\in \\{0,1\\}^{*} \\mid (w)_{2} \\equiv 0 \\pmod{3} \\,\\}',d:[[0,1],[2,0],[1,2]],F:[0],ex:['','0','11','110','1001','1','10','111'],show:0,t:'Binary numbers divisible by 3 (the empty string counts as 0).'},
+ {sig:A01,s:'\\{\\, w \\in \\{0,1\\}^{*} \\mid (w)_{2} \\equiv 0 \\pmod{5} \\,\\}',d:[[0,1],[2,3],[4,0],[1,2],[3,4]],F:[0],ex:['','101','1010','1111','1','11','110','1110'],show:0,t:'Binary numbers divisible by 5 (the empty string counts as 0).'}
 ];
 const $=id=>document.getElementById(id),root=document.documentElement;
 const gT=document.getElementById('gT'),svg=$('svg'),gE=$('gE'),gS=$('gS'),gH=$('gH'),gG=$('gG'),ghost=$('ghost'),ia=$('ia'),board=$('board'),fx=$('fx'),strip=$('strip'),tapeEl=$('tape'),head=$('head'),win=$('win'),pop=$('pop'),tools=$('tools'),vd=$('vd');
@@ -1135,7 +1148,7 @@ function nav(){
 }
 $('nav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)goLevel(+b.dataset.l)});
 function spec(){
- const D=lvl(),lg=$('lang');lg.innerHTML='<div class="lf"></div><div class="lxp"></div>';tex(lg.firstChild,'L='+D.s,true);
+ const D=lvl(),lg=$('lang');root.classList.toggle('dig',D.sig.some(c=>/\d/.test(c)));lg.innerHTML='<div class="lf"></div><div class="lxp"></div>';tex(lg.firstChild,'L='+D.s,true);
  {const tp=$('ltip');tp.innerHTML='';if(D.t){if(!D.noex){const ws=enumRef(D,5),more=refInf(D)||enumRef(D,6).length>5;tex(lg.lastChild,'L=\\{\\,'+ws.map(td).join(',\\ ')+(more?',\\ \\ldots':'')+'\\,\\}',true)}const b=document.createElement('span');b.className='tt';b.textContent=D.t;tp.append(b)}}$('lang').classList.toggle('has',!!D.t);$('top').classList.remove('tip');tex($('rl1'),'w\\in L(M)');tex($('rl2'),'w\\notin L(M)');
 tex($('minq'),`\\#Q_{\\min}=${Math.max(1,minN(D))}`);
  const parts=[`\\Sigma=\\{${D.sig.length?D.sig.join(','):'\\;'}\\}`];
