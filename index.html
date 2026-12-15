@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-15T10:00 next-lock">
+<meta name="build" content="2026-12-15T10:20 bump-sounds">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -277,7 +277,7 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-15 · 10:00 · next-lock</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-15 · 10:20 · bump-sounds</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -412,6 +412,8 @@ function sfx(k,i){
  if(k==='ask'){voice(hz(74),t,.02,.6,1.2,.05,'sine');voice(hz(79),t+.12,.02,.5,1.2,.05,'sine')}
  if(k==='eq')[62,69,74,78,81,86].forEach((m,j)=>voice(hz(m),t+j*.04,.02,.8,2.2,.05,'sine'));
  if(k==='neq'){voice(hz(74),t,.01,.3,1.4,.07,'triangle');voice(hz(75),t+.02,.01,.3,1.4,.07,'triangle');voice(hz(50),t+.25,.01,0,1.6,.09,'triangle')}
+ if(k==='bump')voice(hz(50),t,.01,0,1.6,.09,'triangle');
+ if(k==='trin'){voice(hz(74),t,.01,.3,1.4,.07,'triangle');voice(hz(75),t+.02,.01,.3,1.4,.07,'triangle')}
  if(k==='rej')voice(hz(45),t,.01,0,1.1,.11,'triangle');
 }
 function setNight(n){
@@ -1104,10 +1106,11 @@ async function matchLM0(ch,rid){
   lc.style.transition=`transform ${T1}s ${ei}`;lc.style.transform=`translateY(${dy*k}px)`;if(lcl){lcl.style.transition=`transform ${T1}s ${ei},max-width .7s`;lcl.style.transform=`translateX(${dx*k}px)`}
   if(!await wait(T1*1000))return;
   const bo='cubic-bezier(.2,1.7,.45,1)';lc.style.transition=`transform ${RM?0:.5}s ${bo}`;lc.style.transform=`translateY(${dy*.12}px)`;if(lcl){lcl.style.transition=`transform ${RM?0:.5}s ${bo}`;lcl.style.transform=`translateX(${dx*.12}px)`}
-  nxBad=true;vbtn();{const n=$('nx');n.classList.remove('nope');void n.offsetWidth;n.classList.add('nope')}sfx('neq');for(const w of[lm.firstChild,lc.firstChild])if(w){w.classList.remove('shk');void w.offsetWidth;w.classList.add('shk')}
+  sfx('bump');for(const w of[lm.firstChild,lc.firstChild])if(w){w.classList.remove('shk');void w.offsetWidth;w.classList.add('shk')}
   if(!await wait(650))return;
   lc.style.transition=`transform ${RM?0:.7}s ${ez}`;lc.style.transform='';if(lcl){lcl.style.transition=`transform ${RM?0:.7}s ${ez}`;lcl.style.transform=''}
   if(!await wait(750))return;
+  sfx('trin');nxBad=true;vbtn();{const n=$('nx');n.classList.remove('nope');void n.offsetWidth;n.classList.add('nope')}
   for(const x of[...lm.querySelectorAll('.lx'),...lc.querySelectorAll('.lx')])if(x.dataset.w===ch.ce){x.classList.remove('shk');void x.offsetWidth;x.classList.add('shk')}
   return;
  }
