@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-15T11:40 reorder">
+<meta name="build" content="2026-12-15T11:50 speeds">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -278,7 +278,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-15 · 11:40 · reorder</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-15 · 11:50 · speeds</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -921,9 +921,10 @@ async function go(step){
  if(rid!==RID)return;const exp=acc(lvl(),w);if(r){verdict(w,r,exp);last={...r,exp};await addRes(w,r.acc,exp,false,r.pt)}running=false;stepping=false;ui();
 }
 $('step').onclick=()=>{if(running&&stepping){if(stepRes)stepRes()}else if(running&&fast===1){stepping=true}else if(!running)go(true)};
-function setSpeed(n){speed=n;$('spd').textContent=$('spg').textContent=n+'×';$('spg').classList.toggle('x',n>1)}
-$('spd').onclick=()=>setSpeed(speed===1?2:speed===2?4:1);
-$('spg').onclick=()=>{setSpeed(speed===1?2:speed===2?4:1);sfx('key')};
+const SPL={1:1,4:2,8:3},nextSpd=()=>speed===1?4:speed===4?8:1;
+function setSpeed(n){speed=n;$('spd').textContent=$('spg').textContent=SPL[n]+'×';$('spg').classList.toggle('x',n>1)}
+$('spd').onclick=()=>setSpeed(nextSpd());
+$('spg').onclick=()=>{setSpeed(nextSpd());sfx('key')};
 $('und').onclick=doUndo;
 $('clr').onclick=()=>{if(!P().st.length)return;commit();S.p[S.lv]={st:[],init:null,ed:[]};sel=null;popK=null;clearRun();render()};
 $('mode').onclick=()=>setNight(!S.night);
