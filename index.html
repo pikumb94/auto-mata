@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-15T12:00 30-levels">
+<meta name="build" content="2026-12-16T10:00 tutorial3-views">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -23,7 +23,8 @@ button:disabled{opacity:.25;cursor:default}
 .nudge{animation:nudge 1.8s cubic-bezier(.3,.7,.3,1) infinite;border-color:var(--ink)}
 @keyframes nudge{0%,45%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--ink) 45%,transparent)}52%{transform:scale(.86);background:color-mix(in srgb,var(--ink) 14%,transparent)}62%{transform:scale(1.04)}70%{transform:scale(1)}100%{transform:scale(1);box-shadow:0 0 0 18px color-mix(in srgb,var(--ink) 0%,transparent)}}
 #top{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 32px;padding:26px 16px 0;transition:opacity .35s}
-#lang{overflow-x:auto;overflow-y:hidden;display:grid;justify-items:center;align-items:center}#lang>div{grid-area:1/1;transition:opacity .35s,filter .35s}#lang>.lxp{opacity:0;filter:blur(3px)}#top.tip #lang>.lxp:not(:empty){opacity:1;filter:none;transition-delay:.2s}#top.tip #lang>.lxp:not(:empty)~.lf,#top.tip #lang:has(>.lxp:not(:empty))>.lf{opacity:0;filter:blur(3px)}
+#lang{overflow-x:auto;overflow-y:hidden;display:grid;justify-items:center;align-items:center}#lang>.vw{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}#lang>.vw.on{opacity:1;visibility:visible}
+.vw[data-v="n"]{display:flex;align-items:center;gap:12px}.vw .nt{font:italic 25px KaTeX_Main,serif;max-width:min(760px,60vw);text-align:left;line-height:1.25}
 #lang .katex-display{margin:0}
 #lang .katex-display>.katex{font-size:1.55em}
 #sub{color:var(--mu);font-size:19px}
@@ -119,12 +120,13 @@ html:not(.det) #rows{display:none}
 #mq{fill:color-mix(in srgb,var(--ink) 4%,transparent);stroke:var(--ink);stroke-width:1;stroke-dasharray:3 4;pointer-events:none}
 .lb{font:italic 20px KaTeX_Math,serif;fill:var(--ink);text-anchor:middle;pointer-events:none;opacity:0;transition:opacity .3s,fill .25s}
 .lb .sb{font:normal 13px KaTeX_Main,serif}
+.lb.gk{opacity:1;font-size:22px}.lb .pr{font:normal 18px KaTeX_Main,serif}
 html.det .lb{opacity:1}
 .st.cur .o{fill:var(--ink)}.st.cur .lb{fill:var(--bg)}.st.cur .in{stroke:var(--bg)}
 .st.new .bd{animation:pop .55s cubic-bezier(.3,1.5,.5,1)}
 .st.gone .bd{animation:out .2s forwards}
 .st.dtap .bd{animation:dtap 2.6s cubic-bezier(.3,.7,.3,1) infinite}
-@keyframes dtap{0%,2%{transform:none}5%{transform:scale(.84,.76)}10%{transform:scale(1.04,1.02)}14%,18%{transform:none}21%{transform:scale(.84,.76)}26%{transform:scale(1.04,1.02)}30%,100%{transform:none}}
+@keyframes dtap{0%,2.5%{transform:none}4.5%{transform:scale(.84,.76)}7.5%{transform:scale(1.03,1.02)}10%,11.5%{transform:none}13.5%{transform:scale(.84,.76)}17%{transform:scale(1.04,1.02)}21%,100%{transform:none}}
 @keyframes pop{from{transform:scale(.2);opacity:0}}
 @keyframes out{to{transform:scale(.4);opacity:0}}
 .ed .hit{fill:none;stroke:transparent;stroke-width:16;pointer-events:stroke;cursor:pointer}
@@ -250,7 +252,8 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
 #top.tip #ltip{opacity:1;transform:translate(-50%,2px);transition-delay:.25s}
 #lang.has{cursor:help}
 html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop .sy{font-family:KaTeX_Main,serif;font-style:normal}html.dig .ti .c{font-size:21px}
-#ltip .tt{display:block}
+#ltip .tt{display:block}#ltip .tx{display:block;font-style:normal;color:var(--ink);font-size:19px;margin-bottom:2px}
+#vsel{display:flex;gap:2px}#vsel button{min-height:30px;min-width:38px;padding:0 7px;font-size:14px;color:var(--mu);border-radius:15px}#vsel button.on{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 35%,transparent)}#vsel button:disabled{opacity:.25}#vsel .na{font:italic 16px KaTeX_Main,serif}
 #tipf{position:fixed;z-index:30;max-width:340px;font-style:italic;font-size:16px;color:var(--mu);background:var(--bg);padding:2px 8px;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.25,1)}#tipf.on{opacity:1;transform:none}
 [data-tip]{cursor:help}
 </style>
@@ -261,6 +264,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="lang"></div>
  <p id="ltip" aria-hidden="true"></p>
  <div id="sub"></div>
+ <div id="vsel" role="group" aria-label="how L is shown"><button data-v="m" aria-label="set-builder notation"></button><button data-v="e" aria-label="expanded"></button><button data-v="n" aria-label="in words"><span class="na">Aa</span></button></div>
 </section>
 <div id="prow"><button id="verify" class="ic off" aria-label="check whether L(M) = L"></button></div>
 <div id="tl" aria-live="polite"><div id="tlr"></div></div>
@@ -278,7 +282,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-15 · 12:00 · 30-levels</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-16 · 10:00 · tutorial3-views</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -291,6 +295,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
   <button id="und">undo</button>
   <button id="clr">clear</button>
   <button id="b169">16:9</button>
+  <button id="hnt">hints: off</button>
  </div>
  <div id="fc"><div id="trow" class="off">
  <div id="tape"><input id="win" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="string w"><div id="wl"></div><div id="strip"></div><div id="head"></div></div>
@@ -312,8 +317,9 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
 {
 const NS='http://www.w3.org/2000/svg',R=24,CW=25,A1=['a'],A2=['a','b'],A01=['0','1'];
 const LV=[
- {sig:A1,s:'\\{\\, a \\,\\}',d:[[1],[2],[2]],F:[1],ex:['a','','aa'],show:0},
- {sig:A1,s:'\\{\\, aa \\,\\}',d:[[1],[2],[3],[3]],F:[2],ex:['aa','a','aaa',''],show:0},
+ {sig:A1,s:'\\{\\, \\varepsilon \\,\\}',d:[[1],[1]],F:[0],ex:['','a','aa'],show:0,noex:1,t:'Only the empty string ε, the string with no letters.'},
+ {sig:A1,s:'\\{\\, a \\,\\}',d:[[1],[2],[2]],F:[1],ex:['a','','aa'],show:0,pre:2},
+ {sig:A1,s:'\\{\\, aa \\,\\}',d:[[1],[2],[3],[3]],F:[2],ex:['aa','a','aaa',''],show:0,pre:1},
  {sig:A1,s:'\\{\\, \\varepsilon,\\ aaa \\,\\}',d:[[1],[2],[3],[4],[4]],F:[0,3],ex:['','aaa','a','aa','aaaa'],show:0,noex:1,t:'ε is the empty string, with no letters at all: accept it and aaa, nothing else.'},
  {sig:A1,s:'\\{\\, a^{n} \\mid n \\ge 0 \\,\\}',d:[[0]],F:[0],ex:['','a','aaa'],show:0,t:'Any number of a’s, zero included.'},
  {sig:A1,s:'\\{\\, a^{n} \\mid n \\ge 1 \\,\\}',d:[[1],[1]],F:[1],ex:['a','aaa',''],show:0,t:'One or more a’s.'},
@@ -415,6 +421,7 @@ function sfx(k,i){
  if(k==='unmake'){AU.mk=((AU.mk||0)-1+CHM.length)%CHM.length;ep(CHM[AU.mk]-12,t,.05,2.2,AU.fx);ep(CHM[AU.mk]-17,t+.11,.035,2,AU.fx)}
  if(k==='whoosh'){whoosh(t,i||.9)}
  if(k==='hint')ep(81,t,.032,1.8,AU.fx);
+ if(k==='tap')ep(86,t,.03,.32,AU.fx);
  if(k==='chime'){ep(81,t,.045,2.8,AU.fx);ep(86,t+.14,.035,2.8,AU.fx)}
  if(k==='acc')[74,76,78,81,83,86].forEach((m,j)=>voice(hz(m),t+j*.075,.008,0,1.4,.07,'sine'));
  if(k==='no'){voice(hz(71),t,.006,.06,.22,.075,'sine');voice(hz(66),t+.17,.006,.08,.38,.075,'sine')}
@@ -542,6 +549,7 @@ function render(){
  for(const s of p.st){
   hs.add(s.i);let g=gS.querySelector(`.st[data-i="${s.i}"]:not(.gone)`);
   if(!g){g=mk('g','st new');g.dataset.i=s.i;g.innerHTML=`<g class="bd"><circle class="hit" r="${R+12}"/><circle class="ring" r="${R+6}"/><circle class="o" r="${R}"/><circle class="in" r="${R-4.5}"/><path class="fo" marker-end="url(#ar)"/><text class="lb" y="5"><tspan>q</tspan><tspan class="sb" dy="5">${s.i}</tspan></text></g>`;gS.append(g)}
+  {const lb=g.querySelector('.lb'),gk=s.g||0;if(lb.dataset.g!==String(gk)){lb.dataset.g=gk;if(gk){const n=gk-1;lb.innerHTML=`<tspan>${GKL[n/5|0]}</tspan><tspan class="pr">${GKP[n%5]}</tspan>`;lb.classList.add('gk')}else{lb.innerHTML=`<tspan>q</tspan><tspan class="sb" dy="5">${s.i}</tspan>`;lb.classList.remove('gk')}}}
   g.setAttribute('transform',`translate(${s.x},${s.y})`);g.classList.toggle('fin',!!s.f);g.classList.toggle('sel',sel===s.i);g.classList.toggle('ms',msel.has(s.i));
   {const t=finAng(s.i),c=Math.cos(t),n=Math.sin(t);g.querySelector('.fo').setAttribute('d',`M${R*c},${R*n} L${(R+34)*c},${(R+34)*n}`)}
  }
@@ -557,7 +565,7 @@ function render(){
  for(const g of[...gE.children])if(!g.classList.contains('gone')&&!he.has(g.dataset.k))kill(g);
  const I=p.init!=null&&st(p.init);
  ia.style.display=I?'':'none';if(I)ia.setAttribute('d',`M${I.x-R-44},${I.y} L${I.x-R},${I.y}`);
- const has=p.st.length>0,wasPre=root.classList.contains('pre');root.classList.toggle('pre',TUT()&&!has);if(wasPre&&has){setTimeout(()=>sfx('chime'),RM?0:350);setTimeout(()=>sfx('put',3),RM?0:1100)}$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has||(TUT()&&p.st.length<2));$('spg').classList.toggle('off',S.lv<1);
+ const has=p.st.length>0,wasPre=root.classList.contains('pre');root.classList.toggle('pre',TUT()&&!has);if(wasPre&&has){setTimeout(()=>sfx('chime'),RM?0:350);setTimeout(()=>sfx('put',3),RM?0:1100)}$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has);$('spg').classList.toggle('off',S.lv<3);
  formal();place();guide();save();
 }
 function formal(){
@@ -586,36 +594,37 @@ function place(){
 
 /* ---------- gesture hints ---------- */
 let gp=null,gt=null,graf=0,hintSnd=null;
-setInterval(()=>{if(!hintSnd||!AU.c||running)return;let ph,per,offs;
- if(hintSnd.k==='new'){per=2000;offs=[1120];ph=(performance.now()-hintSnd.t0)%per}else if(hintSnd.k==='verify'){per=1800;offs=[940];ph=(performance.now()-hintSnd.t0)%per}else if(hintSnd.k==='final'){per=2600;offs=[110,530];ph=(svg.getCurrentTime()*1000)%per}else{per=2800;offs=[1750];ph=(svg.getCurrentTime()*1000)%per}
+setInterval(()=>{if(!hintSnd||!AU.c||running)return;let ph,per,offs;if(hintSnd.k==='final'&&!gS.querySelector('.dtap'))return;
+ if(hintSnd.k==='new'){per=2000;offs=[1120];ph=(performance.now()-hintSnd.t0)%per}else if(hintSnd.k==='verify'){per=1800;offs=[940];ph=(performance.now()-hintSnd.t0)%per}else if(hintSnd.k==='final'){per=2600;offs=[117,351];ph=(performance.now()-hintSnd.t0)%per}else{per=2800;offs=[1750];ph=(svg.getCurrentTime()*1000)%per}
  const pv=hintSnd.ph;hintSnd.ph=ph;if(pv==null)return;
- for(const off of offs)if(pv<=ph?(pv<off&&ph>=off):(pv<off||ph>=off))sfx('hint')},40);
+ for(const off of offs)if(pv<=ph?(pv<off&&ph>=off):(pv<off||ph>=off))sfx(hintSnd.k==='final'?'tap':'hint')},40);
 function gfollow(){graf=0;if(!gp||!gt)return;gp.x+=(gt.x-gp.x)*.055;gp.y+=(gt.y-gp.y)*.055;const w=$('gw');if(w)w.setAttribute('transform',`translate(${gp.x},${gp.y})`);if(Math.hypot(gt.x-gp.x,gt.y-gp.y)>.3)graf=requestAnimationFrame(gfollow)}
 function gaim(x,y,now){if(!gp)return;const b=lim();gt={x:Math.max(b.x[0],Math.min(b.x[1],x)),y:Math.max(b.y[0],Math.min(b.y[1],y))};if(now||RM){gp.x=gt.x;gp.y=gt.y;const w=$('gw');if(w)w.setAttribute('transform',`translate(${gp.x},${gp.y})`);return}if(!graf)graf=requestAnimationFrame(gfollow)}
-let gSig='',gpos=null,hk=null,hs=null;const TUT=()=>S.lv===0&&!S.done[S.lv];const canNext=()=>(won||S.done[S.lv]!=null)&&!running&&S.lv<LV.length-1;
+let gSig='',gpos=null,hk=null,hs=null;const TUT=()=>S.lv<=2&&!S.done[S.lv],TG=()=>TUT()&&hk!=null;let hT=null;const canNext=()=>(won||S.done[S.lv]!=null)&&!running&&S.lv<LV.length-1;
 function guide(){
  const p=P(),L=S.learn,W=board.clientWidth,H=board.clientHeight,any=Object.keys(S.done).length>0,tut=TUT();let k=null,s=null,g='',tx=null;
  if(!running&&W){
+  hT=null;
   if(!p.st.length)k='new';
-  else if(S.lv>=1)k=null;
+  else if(!tut)k=null;
   else if(p.init==null)k='init';
-  else if((tut?!p.ed.length:!L.link)&&lvl().F.length){k='link';s=st(p.init)}
-  else if(last&&last.stuck&&(tut||!any)){k='link';s=st(last.stuck[0])}
-  else if(last&&!last.stuck&&!last.acc&&last.exp&&(tut||!L.final)&&st(last.q)){k='final';s=st(last.q)}
-  else if(!won&&!last&&(tut||!any))k='verify';
-  else if(any&&!L.own&&SIG().length)k='own';
+  else if(S.lv===0){if(last&&!last.acc&&last.exp&&st(last.q)&&!st(last.q).f){k='final';s=st(last.q)}else if(!won&&!last)k='verify'}
+  else if(S.lv===1){if(!p.ed.length&&p.st.length>=2){k='link';s=st(p.init);hT=p.st.find(x=>x.i!==p.init).i}}
+  else if(S.lv===2){if(p.st.length<2){k='link';s=st(p.init)}}
  }
  if(k==='new'){if(!gp)gp={x:W/2,y:H*.5};gpos=gp;g=`<g id="gw" transform="translate(${gp.x},${gp.y})">${tut?`<circle class="rip" r="${R}"/>`:''}<g class="${tut?'press':''}"><circle class="gc" r="${R}"/><text class="gm">M</text></g></g>`}else gpos=null;
  const A=(at,v,kt,D)=>`<animate attributeName="${at}" values="${v}" keyTimes="${kt}" dur="${D}" repeatCount="indefinite"/>`;
  const tapAt=(x,y,r0,D,t0)=>`<circle class="gr" cx="${x}" cy="${y}" r="${r0}" opacity="0">${A('r',`${r0};${r0};${r0+16};${r0+16}`,`0;${t0};${t0+.16};1`,D)}${A('opacity',`0;.9;0;0`,`0;${t0};${t0+.16};1`,D)}</circle>`;
  if(k==='init'){s=p.st[0];const D='2.4s',d=`M${s.x-R-46},${s.y} L${s.x-R-2},${s.y}`;g=tapAt(s.x,s.y,R,D,.05)+`<path class="gfa" d="${d}" marker-end="url(#arg)" opacity="0">${A('stroke-dashoffset','46;46;0;0','0;.3;.55;1',D)}${A('opacity','0;0;1;1;0','0;.28;.32;.85;1',D)}</path>`}
- if(k==='link'&&s){const D='2.8s',dir=s.x<W*.62?1:-1,x1=s.x+dir*R,x2=s.x+dir*(R+130),y=s.y,d=`M${x1},${y} L${x2},${y}`;
+ if(k==='link'&&s&&hT!=null&&st(hT)){const D='2.8s',T2=st(hT),l=Math.hypot(T2.x-s.x,T2.y-s.y)||1,ux=(T2.x-s.x)/l,uy=(T2.y-s.y)/l,x1=s.x+ux*R,y1=s.y+uy*R,x2=T2.x-ux*R,y2=T2.y-uy*R,d=`M${x1},${y1} L${x2},${y2}`;
+  g=tapAt(x1,y1,4,D,.02)+`<path class="gp" d="${d}" opacity="0">${A('opacity','0;0;.9;.9;0','0;.12;.3;.85;1',D)}</path>`+tapAt(T2.x,T2.y,R,D,.62)+`<circle class="gd" r="5" opacity="0"><animateMotion dur="${D}" repeatCount="indefinite" path="${d}" keyPoints="0;0;1;1" keyTimes="0;.14;.62;1" calcMode="linear"/>${A('opacity','0;1;1;0;0','0;.04;.62;.72;1',D)}</circle>`}
+ else if(k==='link'&&s){const D='2.8s',dir=s.x<W*.62?1:-1,x1=s.x+dir*R,x2=s.x+dir*(R+130),y=s.y,d=`M${x1},${y} L${x2},${y}`;
   g=tapAt(x1,y,4,D,.02)+`<path class="gp" d="${d}" opacity="0">${A('opacity','0;0;.9;.9;0','0;.12;.3;.85;1',D)}</path><circle class="gc" cx="${x2}" cy="${y}" r="${R}" opacity="0">${A('opacity','0;0;.8;.8;0','0;.6;.7;.88;1',D)}</circle><circle class="gd" r="5" opacity="0"><animateMotion dur="${D}" repeatCount="indefinite" path="${d}" keyPoints="0;0;1;1" keyTimes="0;.14;.62;1" calcMode="linear"/>${A('opacity','0;1;1;0;0','0;.04;.62;.72;1',D)}</circle>`}
  if(k==='final'&&s){const D='2.6s',t=finAng(s.i),c=Math.cos(t),n=Math.sin(t),d=`M${s.x+R*c},${s.y+R*n} L${s.x+(R+34)*c},${s.y+(R+34)*n}`;
-  g=tapAt(s.x,s.y,R,D,.04)+tapAt(s.x,s.y,R,D,.2)+`<path class="gfa" style="stroke-dasharray:34" d="${d}" marker-end="url(#arg)" opacity="0">${A('stroke-dashoffset','34;34;0;0','0;.38;.58;1',D)}${A('opacity','0;0;1;1;0','0;.36;.4;.88;1',D)}</path>`}
- const gs=k==='new'?'new'+tut:k+g;if(gs!==gSig){gSig=gs;hintSnd=k==='new'&&tut?{k:'new',t0:performance.now()}:k==='link'?{k:'link'}:k==='verify'?{k:'verify',t0:performance.now()}:k==='final'?{k:'final'}:null;gG.innerHTML=g?`<g class="hw">${g}</g>`:''}
+  g=tapAt(s.x,s.y,R,D,.045)+tapAt(s.x,s.y,R,D,.135)+`<path class="gfa" style="stroke-dasharray:34" d="${d}" marker-end="url(#arg)" opacity="0">${A('stroke-dashoffset','34;34;0;0','0;.38;.58;1',D)}${A('opacity','0;0;1;1;0','0;.36;.4;.88;1',D)}</path>`}
+ const gs=k==='new'?'new'+tut:k+g;if(gs!==gSig){gSig=gs;hintSnd=k==='new'&&tut?{k:'new',t0:performance.now()}:k==='link'?{k:'link'}:k==='verify'?{k:'verify',t0:performance.now()}:k==='final'?{k:'final',t0:performance.now()}:null;if(k==='final'){const bt=svg.getCurrentTime().toFixed(3)+'s';g=g.replace(/<animate(Motion)? /g,m=>m+`begin="${bt}" `)}gG.innerHTML=g?`<g class="hw">${g}</g>`:'';if(k==='final'){for(const x of gS.querySelectorAll('.dtap'))x.classList.remove('dtap');void gS.getBoundingClientRect()}}
  hk=k;hs=s?s.i:null;for(const g of gS.children)g.classList.toggle('dtap',k==='final'&&!!s&&+g.dataset.i===s.i);$('verify').classList.toggle('nudge',k==='verify');$('tn').hidden=true;tapeEl.classList.toggle('invite',k==='own'&&document.activeElement!==win);
- $('ht').hidden=true;
+ $('ht').hidden=true;vbtn();
 }
 
 /* ---------- edits ---------- */
@@ -627,7 +636,7 @@ function moveGo(){
  if(won&&c&&!running){const q=c.getBoundingClientRect();gx=Math.round(q.left+q.width/2-(bx+r.width/2));gy=Math.round(q.bottom+16-by)}else gx=gy=0;
  gx=gy=0;
 }
-function vbtn(){const v=$('verify'),go=won&&canNext();$('rc').classList.toggle('can',!go&&canNext());v.innerHTML=running&&fast>1?STOP:PLAY;v.classList.toggle('lock',running&&fast>1&&lockStop());$('nx').innerHTML=nxBad&&!go?icX:NEXT;$('nx').classList.toggle('bad',nxBad&&!go);$('rc').classList.toggle('go',go)}
+function vbtn(){const v=$('verify'),go=won&&canNext();$('rc').classList.toggle('can',!go&&canNext());v.innerHTML=running&&fast>1?STOP:PLAY;v.classList.toggle('lock',(running&&fast>1&&lockStop())||(!running&&TG()&&hk!=='verify'));$('nx').innerHTML=nxBad&&!go?icX:NEXT;$('nx').classList.toggle('bad',nxBad&&!go);$('rc').classList.toggle('go',go)}
 function goNext(){const n=S.lv+1;if(n>=LV.length)return;document.body.classList.add('swap');setTimeout(()=>{goLevel(n);document.body.classList.remove('swap');setTimeout(()=>sfx('chime'),300)},RM?0:540)}
 function clearRun(){if(won){won=false;vbtn()}if(nxBad){nxBad=false;vbtn()}if(running)stop();clearCur();vd.classList.remove('on');last=null;if(res.some(r=>!r.old)){res.forEach(r=>r.old=1);drawRes()}if($('lm').firstChild)initLM();else initCmp();resetList();idleTape()}
 const Ms=()=>[...document.querySelectorAll('#rl1 .mord,#rl2 .mord,#lm .lh .mord,#cmp .cM .mord')].filter(e=>e.textContent==='M');
@@ -701,7 +710,7 @@ function hover(p){
  svg.style.cursor=cur;
 }
 function clickState(s,p){
- const now=performance.now(),tu=TUT();
+ const now=performance.now(),tu=TG();
  if(tap&&tap.i===s.i&&now-tap.t<350){tap=null;sel=null;if(!tu||(hk==='final'&&hs===s.i))togFin(s.i);return}
  tap={t:now,i:s.i,x:p.x,y:p.y};sel=null;popK=null;render();
 }
@@ -712,11 +721,15 @@ function delAsk(k){
 }
 function edgeMenu(k){sel=null;fresh=false;if(SIG().length>1){popK=k;render()}else{popK=null;render();delAsk(k)}}
 let lp=0;const lpClear=()=>{clearTimeout(lp);lp=0};
+const GKL=['θ','λ','ξ','ψ'],GKP=['','′','″','‴','⁗'];let whAcc=0,whT=0;
+svg.addEventListener('wheel',ev=>{if(running)return;const s=stateAt(pt(ev));if(!s)return;ev.preventDefault();
+ const now=performance.now();if(now-whT>250)whAcc=0;whT=now;whAcc+=ev.deltaY;if(Math.abs(whAcc)<40)return;const d=Math.sign(whAcc);whAcc=0;
+ s.g=((s.g||0)+d+21)%21;sfx(d>0?'key':'keylow');render()},{passive:false});
 let msel=new Set(),mq=null;const mqEl=mk('rect');mqEl.id='mq';mqEl.style.display='none';svg.append(mqEl);
 function delSel(){const p=P(),ids=msel;if(!ids.size)return;commit();sfx('unmake');p.st=p.st.filter(s=>!ids.has(s.i));p.ed=p.ed.filter(e=>!ids.has(e.a)&&!ids.has(e.b));if(ids.has(p.init))p.init=null;msel=new Set();sel=null;popK=null;clearRun();render()}
 function emptyDown(p,ev,now){
  if(gpos){if(TUT()){if(Math.hypot(p.x-gp.x,p.y-gp.y)>R+12)return}else if(ev.pointerType!=='mouse')gaim(p.x,p.y,true);tap=null;addState(gp.x,gp.y)}
- else if(tap&&tap.i==null&&now-tap.t<350&&Math.hypot(p.x-tap.x,p.y-tap.y)<24){tap=null;if(!TUT()||hk==='new')addState(p.x,p.y)}
+ else if(tap&&tap.i==null&&now-tap.t<350&&Math.hypot(p.x-tap.x,p.y-tap.y)<24){tap=null;if(!TG()||hk==='new')addState(p.x,p.y)}
  else{tap={t:now,x:p.x,y:p.y,i:null};if(sel!=null||popK||!pop.hidden){sel=null;popK=null;render()}}
 }
 svg.addEventListener('contextmenu',e=>e.preventDefault());
@@ -724,7 +737,7 @@ svg.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()});
 svg.addEventListener('pointerdown',ev=>{
  if(running)return;
  const p=pt(ev),g=ev.target.closest('.st'),eg=ev.target.closest('.ed');
- if(ev.button===1||ev.button===2){ev.preventDefault();if(TUT())return;
+ if(ev.button===1||ev.button===2){ev.preventDefault();if(TG())return;
   if(ev.button===2){if(g)delState(+g.dataset.i);else if(eg)delEdge(eg.dataset.k);return}
   if(g){sel=+g.dataset.i;popK=null;render()}else if(eg)edgeMenu(eg.dataset.k);
   return}
@@ -733,12 +746,12 @@ svg.addEventListener('pointerdown',ev=>{
   drag={s,mode:d>th||ev.shiftKey?'link':'move',x0:p.x,y0:p.y,ox:s.x-p.x,oy:s.y-p.y,moved:false};
   if(msel.size>1&&msel.has(s.i)&&drag.mode==='move')drag.grp=[...msel].map(i=>st(i)).filter(Boolean).map(t=>({s:t,x:t.x,y:t.y}));else if(msel.size&&!msel.has(s.i)){msel=new Set();render()}
   svg.setPointerCapture(ev.pointerId);ev.preventDefault();if(drag.mode==='link'){g.classList.add('lk')}
-  if(ev.pointerType!=='mouse'&&!TUT()){const D=drag;lp=setTimeout(()=>{if(drag===D&&!D.moved){drag=null;ghost.style.display='none';sel=D.s.i;render()}},550)}
+  if(ev.pointerType!=='mouse'&&!TG()){const D=drag;lp=setTimeout(()=>{if(drag===D&&!D.moved){drag=null;ghost.style.display='none';sel=D.s.i;render()}},550)}
   return;
  }
- if(eg){if(TUT())return;if(ev.pointerType!=='mouse'){const k=eg.dataset.k;lp=setTimeout(()=>edgeMenu(k),550);return}const k=eg.dataset.k;if(SIG().length>1&&popK!==k){sel=null;fresh=false;popK=k;render()}else if(sel!=null||popK){sel=null;popK=null;render()}return}
+ if(eg){if(TG())return;if(ev.pointerType!=='mouse'){const k=eg.dataset.k;lp=setTimeout(()=>edgeMenu(k),550);return}const k=eg.dataset.k;if(SIG().length>1&&popK!==k){sel=null;fresh=false;popK=k;render()}else if(sel!=null||popK){sel=null;popK=null;render()}return}
  const now=performance.now();
- if(ev.pointerType==='mouse'&&!TUT()&&!gpos){if(msel.size){msel=new Set();render();tap=null;return}mq={x0:p.x,y0:p.y,t:now,ev:{pointerType:ev.pointerType},on:false};svg.setPointerCapture(ev.pointerId);return}
+ if(ev.pointerType==='mouse'&&!TG()&&!gpos){if(msel.size){msel=new Set();render();tap=null;return}mq={x0:p.x,y0:p.y,t:now,ev:{pointerType:ev.pointerType},on:false};svg.setPointerCapture(ev.pointerId);return}
  emptyDown(p,ev,now);
 });
 svg.addEventListener('pointermove',ev=>{
@@ -769,7 +782,7 @@ function endDrag(ev,cancel){
  if(D.mode==='move'){if(D.moved)save();else clickState(D.s,p);return}
  const t=stateAt(p);
  if(!D.moved){clickState(D.s,p);return}
- if(TUT()&&!(hk==='link'&&hs===D.s.i))return;
+ if(TG()&&!(hk==='link'&&hs===D.s.i&&(hT!=null?t&&t.i===hT:!t)))return;
  if(t){pv=null;noDraw=true;link(D.s.i,t.i);noDraw=false;bendKick();return}
  if(Math.hypot(p.x-D.s.x,p.y-D.s.y)>R*2.5){
   if(!SIG().length){shake(D.s.i);sfx('rej');return}
@@ -932,6 +945,9 @@ document.addEventListener('pointerdown',ev=>{if(menu.classList.contains('open')&
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')setMenu(false)},true);
 const top_=$('top'),lang_=$('lang');lang_.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse'&&lang_.classList.contains('has'))top_.classList.add('tip')});lang_.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse')top_.classList.remove('tip')});lang_.addEventListener('click',()=>{if(TOUCH&&lang_.classList.contains('has'))top_.classList.toggle('tip')});
 $('snd').onclick=()=>setMute(!S.mute);$('sfx').onclick=()=>setFx(!S.nofx);
+{const[bm,be]=$('vsel').children;tex(bm,'\\{x\\mid\\varphi\\}');tex(be,'\\{a,\\ldots\\}')}
+$('vsel').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;S.view=b.dataset.v;save();applyView();sfx('put',2)});
+$('hnt').onclick=()=>{S.hints=!S.hints;save();applyView()};
 {const tf=document.createElement('div');tf.id='tipf';document.body.append(tf);let cur=null,tt=0;
  const hide=()=>{cur=null;clearTimeout(tt);tf.classList.remove('on')};
  document.addEventListener('pointerover',ev=>{if(ev.pointerType!=='mouse')return;let e=ev.target.closest&&ev.target.closest('[data-tip]');if(e&&e.id==='lm'&&!e.classList.contains('on'))e=null;if(e&&e.closest('#lm')&&e.id!=='lm'&&e.dataset.tip==null)e=null;if(e===cur)return;hide();if(!e||running)return;cur=e;
@@ -957,6 +973,7 @@ const tutRan={};const lockStop=()=>TUT()&&!tutRan[S.lv];
 function nope(){const v=$('verify');v.classList.remove('nope');void v.offsetWidth;v.classList.add('nope');sfx('no')}
 async function verify(){
  if(running&&fast>1){if(lockStop()){nope();return}stop();return}
+ if(!running&&TG()&&hk!=='verify'){nope();return}
  stop();$('top').classList.remove('tip');const rid=++RID;running=true;fast=1.25;learn('verify');last=null;ui();res=[];drawRes();initLM();$('cmp').className='on';initCmp();win.blur();
  const D=lvl(),p=P(),ch=check(p,D);
  if(ch.noInit){say('','q_0\\ ?','','✗');running=false;fast=1;ui();return}
@@ -1011,7 +1028,7 @@ function alignLM(){}
 function initCmp(){const c=$('cmp');c.innerHTML='<span class="lw"><span class="cL"></span><span class="cr"></span><span class="cM"></span></span>';const[a,b,d]=c.firstChild.children;tex(a,'L');tex(b,won?'=':'\\stackrel{?}{=}');tex(d,'L(M)')}
 let listShown=false;
 function baseT(D){if(D._bt)return D._bt;const lv=LV.indexOf(D),set=new Set(D.ex);
- if(lv<3)return D._bt=[...set].sort(slx);
+ if(lv<4)return D._bt=[...set].sort(slx);
  const N=Math.min(18,Math.round(6+lv*.6+Math.max(1,minN(D)))),isA=w=>acc(D,w),cnt=()=>{let a=0;for(const w of set)if(isA(w))a++;return[a,set.size-a]};
  const all=[];let layer=[''];for(let n=0;n<=6;n++){all.push(...layer);layer=layer.flatMap(w=>D.sig.map(c=>w+c))}
  const A=all.filter(isA),Rj=all.filter(w=>!isA(w));let ia=0,ir=0;
@@ -1095,8 +1112,8 @@ async function completeLM(p,ch,rid){
 }
 async function showL(rid,ch){const lang=$('lang'),lm=$('lm'),lc=$('lc'),D=lvl();lc.innerHTML='<span class="lw"><span class="pf lcl"></span><span class="lcs"></span></span>';tex(lc.querySelector('.lcl'),'L=');tex(lc.querySelector('.lcs'),D.s);lc.style.opacity=0;lc.classList.add('on');alignLabels();
   const a=[...lc.querySelectorAll('.mrel')].find(e=>e.textContent==='='),b=lm.querySelector('.lh .mrel');
-  const src=lang.querySelector('.katex'),fr=src.getBoundingClientRect(),to=lc.getBoundingClientRect(),cl=src.cloneNode(true);
-  cl.style.cssText=`position:fixed;left:${fr.left}px;top:${fr.top}px;font-size:${getComputedStyle(src).fontSize};margin:0;transform-origin:0 0;z-index:9;pointer-events:none`;document.body.append(cl);
+  const on=lang.querySelector('.vw.on')||lang.firstChild,src=on.dataset.v==='n'?on:on.querySelector('.katex'),fr=src.getBoundingClientRect(),to=lc.getBoundingClientRect(),cl=src.cloneNode(true);
+  cl.style.cssText=`position:fixed;left:${fr.left}px;top:${fr.top}px;width:${fr.width}px;font-size:${getComputedStyle(src).fontSize};margin:0;transform-origin:0 0;z-index:9;pointer-events:none`;document.body.append(cl);
   const sc=to.width/fr.width;
   sfx('whoosh',.9*K/spd());await animP(900,u=>{const k=ease(u);cl.style.transform=`translate(${(to.left-fr.left)*k}px,${(to.top-fr.top)*k}px) scale(${1+(sc-1)*k})`});
   cl.remove();lc.style.opacity='';if(rid!==RID)return false;
@@ -1146,9 +1163,17 @@ function nav(){
  $('nav').innerHTML=LV.map((_,i)=>`<button class="lv${i===S.lv?' on':''}${S.done[i]?' done':''}" data-l="${i}" aria-label="Level ${i+1}${S.done[i]?', solved':''}"${i===S.lv?' aria-current="true"':''}>${i+1}</button>`).join('');
 }
 $('nav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)goLevel(+b.dataset.l)});
+function expL(D){const T=new Set(baseT(D)),ws=[...T].filter(w=>acc(D,w)).sort(slx),more=refInf(D)||enumRef(D,40).some(w=>!T.has(w));return 'L=\\{\\,'+ws.map(td).join(',\\ ')+(more?',\\ \\ldots':'')+'\\,\\}'}
+function applyView(){const D=lvl(),lg=$('lang'),av={m:1,e:!D.noex,n:!!D.t},want=S.view||'m',v=av[want]?want:'m';
+ for(const d of lg.children)d.classList.toggle('on',d.dataset.v===v);
+ for(const b of $('vsel').children){b.classList.toggle('on',b.dataset.v===want);b.disabled=!av[b.dataset.v];b.setAttribute('aria-pressed',b.dataset.v===want)}
+ const tp=$('ltip');tp.innerHTML='';
+ if(S.hints){for(const k of['m','e','n'])if(k!==v&&av[k]){const x=document.createElement('span');if(k==='n'){x.className='tt';x.textContent=D.t}else{x.className='tx';tex(x,k==='m'?'L='+D.s:expL(D))}tp.append(x)}}
+ lg.classList.toggle('has',!!tp.firstChild);$('hnt').textContent='hints: '+(S.hints?'on':'off')}
 function spec(){
- const D=lvl(),lg=$('lang');root.classList.toggle('dig',D.sig.some(c=>/\d/.test(c)));lg.innerHTML='<div class="lf"></div><div class="lxp"></div>';tex(lg.firstChild,'L='+D.s,true);
- {const tp=$('ltip');tp.innerHTML='';if(D.t){if(!D.noex){const ws=enumRef(D,5),more=refInf(D)||enumRef(D,6).length>5;tex(lg.lastChild,'L=\\{\\,'+ws.map(td).join(',\\ ')+(more?',\\ \\ldots':'')+'\\,\\}',true)}const b=document.createElement('span');b.className='tt';b.textContent=D.t;tp.append(b)}}$('lang').classList.toggle('has',!!D.t);$('top').classList.remove('tip');tex($('rl1'),'w\\in L(M)');tex($('rl2'),'w\\notin L(M)');
+ const D=lvl(),lg=$('lang');root.classList.toggle('dig',D.sig.some(c=>/\d/.test(c)));lg.innerHTML='<div class="vw" data-v="m"></div><div class="vw" data-v="e"></div><div class="vw" data-v="n"></div>';
+ const[vm,ve,vn]=lg.children;tex(vm,'L='+D.s,true);if(!D.noex)tex(ve,expL(D),true);if(D.t){vn.innerHTML='<span class="nk"></span><span class="nt"></span>';tex(vn.firstChild,'L=',true);vn.lastChild.textContent=D.t}
+ applyView();$('top').classList.remove('tip');tex($('rl1'),'w\\in L(M)');tex($('rl2'),'w\\notin L(M)');
 tex($('minq'),`\\#Q_{\\min}=${Math.max(1,minN(D))}`);
  const parts=[`\\Sigma=\\{${D.sig.length?D.sig.join(','):'\\;'}\\}`];
  const sub=$('sub');sub.innerHTML=parts.map(()=>'<span></span>').join('');[...sub.children].forEach((s,i)=>tex(s,parts[i]));
@@ -1156,12 +1181,14 @@ tex($('minq'),`\\#Q_{\\min}=${Math.max(1,minN(D))}`);
 function goLevel(i){
  listShown=false;nxBad=false;msel=new Set();$('lc').className='';$('lc').innerHTML='';$('lc').style.transform='';$('lxm').classList.remove('on');{const L=$('lines');L.classList.remove('moved');L.style.left=L.style.right=''}for(const k in BD)delete BD[k];const seed=!S.p[i];won=false;gp=null;gt=null;gSig='';stop();S.lv=i;undo=[];redo=[];sel=null;popK=null;last=null;gS.innerHTML='';gE.innerHTML='';res=[];drawRes();$('lm').className='';$('lm').innerHTML='';$('lm').style.left='';$('cmp').className='on';initCmp();
  
- buildList(baseT(LV[i]));fit();spec();nav();win.value='';idleTape();vd.classList.remove('on');render();
+ buildList(baseT(LV[i]));fit();
+ if(seed&&LV[i].pre){const W=board.clientWidth,H=board.clientHeight,p=P();p.st=LV[i].pre===2?[{i:0,x:W/2-130,y:H/2,f:false},{i:1,x:W/2+130,y:H/2,f:false}]:[{i:0,x:W/2-170,y:H/2,f:false}];p.init=0;p.ed=[]}
+ spec();nav();win.value='';idleTape();vd.classList.remove('on');render();
 }
 const ro=new ResizeObserver(()=>{fit();render();shiftTape(tk,true);if($('lm').firstChild){$('lm').style.left='';alignLM()}if(won)moveGo()});ro.observe(board);
 window.__T={LV,acc,check,minN,pumpWit,infinite,P,baseT};
 function start(data){
- try{const s=data&&data.p?data:JSON.parse(localStorage.getItem('automi-v4')||'null');if(s){S.night=!!s.night;S.mute=!!s.mute;S.nofx=!!s.nofx}}catch(e){}
+ try{const s=data&&data.p?data:JSON.parse(localStorage.getItem('automi-v4')||'null');if(s){S.night=!!s.night;S.mute=!!s.mute;S.nofx=!!s.nofx;S.view=s.view||'m';S.hints=!!s.hints}}catch(e){}
  root.classList.toggle('night',!!S.night);$('snd').classList.toggle('on',!S.mute);$('snd').setAttribute('aria-pressed',String(!S.mute));$('sfx').classList.toggle('on',!S.nofx);$('sfx').setAttribute('aria-pressed',String(!S.nofx));
  goLevel(0);
 }
