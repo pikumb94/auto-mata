@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-16T10:30 eps-sigma">
+<meta name="build" content="2026-12-16T10:50 aa-tutorial">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -63,7 +63,7 @@ button:disabled{opacity:.25;cursor:default}
 #lines.moved{align-items:center}
 #lm{position:static}
 #lc .lw{display:inline-flex;align-items:center}#lc .lcs{display:inline-flex;align-items:center}
-#lc .lbr{font-family:KaTeX_Main,serif;font-size:1.15em;padding:0 4px}#lc .ls{display:inline-flex;align-items:center;flex-wrap:wrap;max-width:560px;row-gap:4px}#lc .lx{display:inline-block;position:relative}#lc .lx:not(:first-child)::before{content:",";font:normal 1em KaTeX_Main,serif;margin:0 6px 0 1px}#lc .shk{animation:shk .5s}
+#lc .lbr{font-family:KaTeX_Main,serif;font-size:1.15em;padding:0 4px}#lc .ls{display:inline-flex;align-items:center;flex-wrap:wrap;max-width:560px;row-gap:4px}#lc .lx{display:inline-block;position:relative}#lc .lx:not(:last-child)::after{content:",";font:normal 1em KaTeX_Main,serif;margin:0 6px 0 1px}#lc .shk{animation:shk .5s}
 .pf{display:inline-block;overflow:hidden;max-width:220px;white-space:nowrap;transition:max-width .7s cubic-bezier(.3,.7,.2,1),opacity .3s}.pf.gone{max-width:0;opacity:0}
 #lc{position:static;font-size:22px;white-space:nowrap;opacity:0;transition:opacity .4s}#lc.on{opacity:1}
 #hd{position:relative;z-index:3}
@@ -86,7 +86,7 @@ button:disabled{opacity:.25;cursor:default}
 #lm .lbr{font-family:KaTeX_Main,serif;font-size:1.15em;padding:0 4px}
 #cmp .qed{font-size:.6em;margin-left:4px}
 #lm .lx{display:inline-block;position:relative;transition:opacity .4s}
-#lm .ls{display:inline-flex;align-items:center;flex-wrap:wrap;max-width:560px;row-gap:4px}#lm .lx:not(:first-child)::before{content:",";font:normal 1em KaTeX_Main,serif;margin:0 6px 0 1px}#lm .lx.old{opacity:.3}
+#lm .ls{display:inline-flex;align-items:center;flex-wrap:wrap;max-width:560px;row-gap:4px}#lm .lx:not(:last-child)::after{content:",";font:normal 1em KaTeX_Main,serif;margin:0 6px 0 1px}#lm .lx.old{opacity:.3}
 #lm .lx.x::after{content:"";position:absolute;left:-3px;right:-3px;top:55%;height:1.6px;background:currentColor;transform-origin:left;animation:strike .45s ease-out both}
 #lm .lx.gh{opacity:.6!important;border-bottom:1.5px dashed currentColor}
 #lm .shk{animation:shk .5s}
@@ -282,7 +282,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-16 · 10:30 · eps-sigma</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-16 · 10:50 · aa-tutorial</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -319,7 +319,7 @@ const NS='http://www.w3.org/2000/svg',R=24,CW=25,A1=['a'],A2=['a','b'],A01=['0',
 const LV=[
  {sig:[],s:'\\{\\, \\varepsilon \\,\\}',d:[[]],F:[0],ex:[''],show:0,noex:1,t:'Only the empty string ε, the string with no letters.'},
  {sig:A1,s:'\\{\\, a \\,\\}',d:[[1],[2],[2]],F:[1],ex:['a','','aa'],show:0,pre:2},
- {sig:A1,s:'\\{\\, aa \\,\\}',d:[[1],[2],[3],[3]],F:[2],ex:['aa','a','aaa',''],show:0,pre:1},
+ {sig:A1,s:'\\{\\, aa \\,\\}',d:[[1],[2],[3],[3]],F:[2],ex:['aa','a','aaa',''],show:0,pre:3},
  {sig:A1,s:'\\{\\, \\varepsilon,\\ aaa \\,\\}',d:[[1],[2],[3],[4],[4]],F:[0,3],ex:['','aaa','a','aa','aaaa'],show:0,noex:1,t:'ε is the empty string, with no letters at all: accept it and aaa, nothing else.'},
  {sig:A1,s:'\\{\\, a^{n} \\mid n \\ge 0 \\,\\}',d:[[0]],F:[0],ex:['','a','aaa'],show:0,t:'Any number of a’s, zero included.'},
  {sig:A1,s:'\\{\\, a^{n} \\mid n \\ge 1 \\,\\}',d:[[1],[1]],F:[1],ex:['a','aaa',''],show:0,t:'One or more a’s.'},
@@ -610,7 +610,7 @@ function guide(){
   else if(p.init==null)k='init';
   else if(S.lv===0){if(last&&!last.acc&&last.exp&&st(last.q)&&!st(last.q).f){k='final';s=st(last.q)}else if(!won&&!last)k='verify'}
   else if(S.lv===1){if(!p.ed.length&&p.st.length>=2){k='link';s=st(p.init);hT=p.st.find(x=>x.i!==p.init).i}}
-  else if(S.lv===2){if(p.st.length<2){k='link';s=st(p.init)}}
+  else if(S.lv===2){if(p.st.length<3){const e0=p.st.find(x=>!p.ed.some(e=>e.a===x.i))||st(p.init);k='link';s=e0}}
  }
  if(k==='new'){if(!gp)gp={x:W/2,y:H*.5};gpos=gp;g=`<g id="gw" transform="translate(${gp.x},${gp.y})">${tut?`<circle class="rip" r="${R}"/>`:''}<g class="${tut?'press':''}"><circle class="gc" r="${R}"/><text class="gm">M</text></g></g>`}else gpos=null;
  const A=(at,v,kt,D)=>`<animate attributeName="${at}" values="${v}" keyTimes="${kt}" dur="${D}" repeatCount="indefinite"/>`;
@@ -1182,7 +1182,7 @@ function goLevel(i){
  listShown=false;nxBad=false;msel=new Set();$('lc').className='';$('lc').innerHTML='';$('lc').style.transform='';$('lxm').classList.remove('on');{const L=$('lines');L.classList.remove('moved');L.style.left=L.style.right=''}for(const k in BD)delete BD[k];const seed=!S.p[i];won=false;gp=null;gt=null;gSig='';stop();S.lv=i;undo=[];redo=[];sel=null;popK=null;last=null;gS.innerHTML='';gE.innerHTML='';res=[];drawRes();$('lm').className='';$('lm').innerHTML='';$('lm').style.left='';$('cmp').className='on';initCmp();
  
  buildList(baseT(LV[i]));fit();
- if(seed&&LV[i].pre){const W=board.clientWidth,H=board.clientHeight,p=P();p.st=LV[i].pre===2?[{i:0,x:W/2-130,y:H/2,f:false},{i:1,x:W/2+130,y:H/2,f:false}]:[{i:0,x:W/2-170,y:H/2,f:false}];p.init=0;p.ed=[]}
+ if(seed&&LV[i].pre){const W=board.clientWidth,H=board.clientHeight,p=P();p.st=LV[i].pre===2?[{i:0,x:W/2-130,y:H/2,f:false},{i:1,x:W/2+130,y:H/2,f:false}]:LV[i].pre===3?[{i:0,x:W/2-260,y:H/2,f:false},{i:1,x:W/2-40,y:H/2,f:false}]:[{i:0,x:W/2-170,y:H/2,f:false}];p.init=0;p.ed=LV[i].pre===3?[{a:0,b:1,s:['a']}]:[]}
  spec();nav();win.value='';idleTape();vd.classList.remove('on');render();
 }
 const ro=new ResizeObserver(()=>{fit();render();shiftTape(tk,true);if($('lm').firstChild){$('lm').style.left='';alignLM()}if(won)moveGo()});ro.observe(board);
