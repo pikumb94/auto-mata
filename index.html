@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-16T10:00 tutorial3-views">
+<meta name="build" content="2026-12-16T10:30 eps-sigma">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -253,7 +253,7 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
 #lang.has{cursor:help}
 html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop .sy{font-family:KaTeX_Main,serif;font-style:normal}html.dig .ti .c{font-size:21px}
 #ltip .tt{display:block}#ltip .tx{display:block;font-style:normal;color:var(--ink);font-size:19px;margin-bottom:2px}
-#vsel{display:flex;gap:2px}#vsel button{min-height:30px;min-width:38px;padding:0 7px;font-size:14px;color:var(--mu);border-radius:15px}#vsel button.on{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 35%,transparent)}#vsel button:disabled{opacity:.25}#vsel .na{font:italic 16px KaTeX_Main,serif}
+#vsel{display:flex;gap:2px}#vsel.off{display:none}#vsel button{min-height:30px;min-width:38px;padding:0 7px;font-size:14px;color:var(--mu);border-radius:15px}#vsel button.on{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 35%,transparent)}#vsel button:disabled{opacity:.25}#vsel .na{font:italic 16px KaTeX_Main,serif}
 #tipf{position:fixed;z-index:30;max-width:340px;font-style:italic;font-size:16px;color:var(--mu);background:var(--bg);padding:2px 8px;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.25,1)}#tipf.on{opacity:1;transform:none}
 [data-tip]{cursor:help}
 </style>
@@ -282,7 +282,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-16 · 10:00 · tutorial3-views</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-16 · 10:30 · eps-sigma</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -317,7 +317,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
 {
 const NS='http://www.w3.org/2000/svg',R=24,CW=25,A1=['a'],A2=['a','b'],A01=['0','1'];
 const LV=[
- {sig:A1,s:'\\{\\, \\varepsilon \\,\\}',d:[[1],[1]],F:[0],ex:['','a','aa'],show:0,noex:1,t:'Only the empty string ε, the string with no letters.'},
+ {sig:[],s:'\\{\\, \\varepsilon \\,\\}',d:[[]],F:[0],ex:[''],show:0,noex:1,t:'Only the empty string ε, the string with no letters.'},
  {sig:A1,s:'\\{\\, a \\,\\}',d:[[1],[2],[2]],F:[1],ex:['a','','aa'],show:0,pre:2},
  {sig:A1,s:'\\{\\, aa \\,\\}',d:[[1],[2],[3],[3]],F:[2],ex:['aa','a','aaa',''],show:0,pre:1},
  {sig:A1,s:'\\{\\, \\varepsilon,\\ aaa \\,\\}',d:[[1],[2],[3],[4],[4]],F:[0,3],ex:['','aaa','a','aa','aaaa'],show:0,noex:1,t:'ε is the empty string, with no letters at all: accept it and aaa, nothing else.'},
@@ -1169,7 +1169,7 @@ function applyView(){const D=lvl(),lg=$('lang'),av={m:1,e:!D.noex,n:!!D.t},want=
  for(const b of $('vsel').children){b.classList.toggle('on',b.dataset.v===want);b.disabled=!av[b.dataset.v];b.setAttribute('aria-pressed',b.dataset.v===want)}
  const tp=$('ltip');tp.innerHTML='';
  if(S.hints){for(const k of['m','e','n'])if(k!==v&&av[k]){const x=document.createElement('span');if(k==='n'){x.className='tt';x.textContent=D.t}else{x.className='tx';tex(x,k==='m'?'L='+D.s:expL(D))}tp.append(x)}}
- lg.classList.toggle('has',!!tp.firstChild);$('hnt').textContent='hints: '+(S.hints?'on':'off')}
+ lg.classList.toggle('has',!!tp.firstChild);$('vsel').classList.toggle('off',!(D.t&&!D.noex));$('hnt').textContent='hints: '+(S.hints?'on':'off')}
 function spec(){
  const D=lvl(),lg=$('lang');root.classList.toggle('dig',D.sig.some(c=>/\d/.test(c)));lg.innerHTML='<div class="vw" data-v="m"></div><div class="vw" data-v="e"></div><div class="vw" data-v="n"></div>';
  const[vm,ve,vn]=lg.children;tex(vm,'L='+D.s,true);if(!D.noex)tex(ve,expL(D),true);if(D.t){vn.innerHTML='<span class="nk"></span><span class="nt"></span>';tex(vn.firstChild,'L=',true);vn.lastChild.textContent=D.t}
