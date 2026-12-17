@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17T20:00 pack-sfx">
+<meta name="build" content="2026-12-17T20:20 stop-at-ce">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -55,7 +55,7 @@ button:disabled{opacity:.25;cursor:default}
 #tl{position:fixed;left:32px;top:50%;transform:translateY(-50%)}
 #tlr{display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;gap:4px 40px;max-height:calc(100vh - 200px)}
 .ti{position:relative;display:flex;align-items:center;min-height:30px;padding-bottom:4px;opacity:0;transform:translateX(-10px);transition:opacity .45s,transform .45s,color .5s}
-.ti.in{opacity:.5;transform:none}.ti.in.cur{opacity:1;transform:translateX(6px)}.ti.in.ok{opacity:1}.ti.in.no{opacity:.3}
+.ti.in{opacity:.5;transform:none}.ti.in.cur{opacity:1;transform:translateX(6px)}.ti.in.ok{opacity:1}.ti.in.no{opacity:.3}.ti.in.ce{opacity:1;animation:shk .5s 2}.ti.ce::before{content:"";position:absolute;left:-14px;top:50%;width:6px;height:6px;margin-top:-5px;border-radius:50%;background:var(--ink)}
 .ti::after{content:"";position:absolute;left:-4px;right:-4px;top:42%;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.3,.7,.2,1)}.ti.no::after{transform:scaleX(1)}
 .ti.add{animation:tiadd .5s cubic-bezier(.2,.8,.25,1)}@keyframes tiadd{from{max-height:0;min-height:0;opacity:0;transform:translateX(-14px)}to{max-height:40px}}
 .ti .c{display:inline-block;width:16px;text-align:center;font:italic 22px/1 KaTeX_Math,serif;transition:opacity .9s}
@@ -289,7 +289,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">PREVIEW · build 2026-12-17 · 20:00 · pack-sfx</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">PREVIEW · build 2026-12-17 · 20:20 · stop-at-ce</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -1019,17 +1019,18 @@ async function verify(){
  const base=new Set(D.ex),ext=[...enumL(p,5)];if(ch.ce!=null)ext.push(ch.ce);const T=[...new Set([...baseT(D),...ext])].sort(slx);
  ch.T=T;if(!await showL(rid,ch))return;
  if(!await syncList(T,rid))return;
- let ceR=null;const tlr=$('tlr');
+ let ceR=null,stopped=false;const tlr=$('tlr');
  for(let ix=0;ix<T.length;ix++){const w=T[ix],it=[...tlr.children].find(t=>t.dataset.w===w);
   roll(ix);it.classList.add('in','cur');
   if(!await pause(380,rid))return;
   tapeIdle=false;
   fast=base.has(w)?1.25:2.2;const r=await play(w,rid,null,it.getBoundingClientRect());fast=1.25;if(!r||rid!==RID)return;it.classList.remove('cur');it.classList.add('done',r.acc?'ok':'no');
-  const e=acc(D,w);verdict(w,r,e);if(w===ch.ce)ceR={...r,exp:e};await addRes(w,r.acc,e,w===ch.ce,r.pt);
+  const e=acc(D,w);verdict(w,r,e);const bad=r.acc!==e;if(bad){ch.ce=w;ch.exp=e;ceR={...r,exp:e}}await addRes(w,r.acc,e,bad,r.pt);
+  if(bad){it.classList.add('ce');if(!await pause(700,rid))return;stopped=true;break}
   if(!await pause(420,rid))return;
  }
  listShown=true;revealed[S.lv]=1;clearCur();idleTape();roll(0);
- await completeLM(p,ch,rid);if(rid!==RID)return;openBox();
+ if(!stopped){await completeLM(p,ch,rid);if(rid!==RID)return}openBox();
  await matchLM(ch,rid);if(rid!==RID)return;
  if(ch.ok){
   won=true;const n=p.st.length,m=minN(D);S.done[S.lv]=Math.min(S.done[S.lv]||99,n);
