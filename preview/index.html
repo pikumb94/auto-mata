@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17T18:00 machine-box">
+<meta name="build" content="2026-12-17T19:00 center-M">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -22,14 +22,14 @@ button:disabled{opacity:.25;cursor:default}
 .ic{padding:0;display:inline-grid;place-items:center}
 .nudge{animation:nudge 1.8s cubic-bezier(.3,.7,.3,1) infinite;border-color:var(--ink)}
 @keyframes nudge{0%,45%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--ink) 45%,transparent)}52%{transform:scale(.86);background:color-mix(in srgb,var(--ink) 14%,transparent)}62%{transform:scale(1.04)}70%{transform:scale(1)}100%{transform:scale(1);box-shadow:0 0 0 18px color-mix(in srgb,var(--ink) 0%,transparent)}}
-#top{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 32px;padding:26px 16px 0;transition:opacity .35s}
+#top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:32px;padding:26px 16px 0;transition:opacity .35s}#lang{grid-column:2;grid-row:1}#sub{grid-column:3;grid-row:1;justify-self:start}
 #lang{overflow-x:auto;overflow-y:hidden;display:grid;justify-items:center;align-items:center}#lang>.vw{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}#lang>.vw.on{opacity:1;visibility:visible}
 .vw[data-v="n"]{display:flex;align-items:center;gap:12px}.vw .nt{font:italic 25px KaTeX_Main,serif;max-width:min(760px,60vw);text-align:left;line-height:1.25}
 #lang .katex-display{margin:0}
 #lang .katex-display>.katex{font-size:1.55em}
 #sub{color:var(--mu);font-size:19px}
 #trow{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 16px}
-#prow{display:flex;justify-content:center;padding:46px 16px 4px}
+#prow{display:flex;justify-content:center;padding:34px 16px 4px}
 #tape{position:relative;height:112px;width:min(1000px,66vw);overflow:hidden;cursor:text;border-radius:4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
 #wl{position:absolute;top:0;height:100%;display:flex;align-items:center;transform:translateX(-50%);font-size:31px;color:var(--mu);pointer-events:none;transition:opacity .3s,left .3s}
 #tape.ph #wl{opacity:0}
@@ -259,7 +259,7 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
 #lang.has{cursor:help}
 html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop .sy{font-family:KaTeX_Main,serif;font-style:normal}html.dig .ti .c{font-size:21px}
 #ltip .tt{display:block}#ltip .tx{display:block;font-style:normal;color:var(--ink);font-size:19px;margin-bottom:2px}
-#vsel{display:flex;gap:2px}#vsel.off{display:none}#vsel button{min-height:30px;min-width:38px;padding:0 7px;font-size:14px;color:var(--mu);border-radius:15px}#vsel button.on{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 35%,transparent)}#vsel button:disabled{opacity:.25}#vsel .na{font:italic 16px KaTeX_Main,serif}
+#vsel{display:flex;gap:6px;grid-column:2;grid-row:2;justify-self:center;margin-top:6px}#vsel.off{display:none}#vsel button{min-height:24px;min-width:30px;padding:0 6px;font-size:11px;color:var(--mu);border-radius:12px;border:1px dashed color-mix(in srgb,var(--ink) 30%,transparent)}#vsel button:hover:not(:disabled){border-color:var(--ink)}#vsel button.on{color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 55%,transparent)}#vsel .na{font-size:13px!important}#vsel button:disabled{opacity:.25}#vsel .na{font:italic 16px KaTeX_Main,serif}
 #tipf{position:fixed;z-index:30;max-width:340px;font-style:italic;font-size:16px;color:var(--mu);background:var(--bg);padding:2px 8px;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.25,1)}#tipf.on{opacity:1;transform:none}
 [data-tip]{cursor:help}
 </style>
@@ -288,7 +288,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">PREVIEW · build 2026-12-17 · 18:00 · machine-box</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">PREVIEW · build 2026-12-17 · 19:00 · center-M</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -846,7 +846,7 @@ function boxRect(C){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const add=r=>{if(!r.width&
  for(const g of gS.querySelectorAll('.st:not(.gone)'))if(C.has(+g.dataset.i))add(g.querySelector('.o').getBoundingClientRect()),add(g.querySelector('.fo').getBoundingClientRect());
  for(const g of gE.querySelectorAll('.ed:not(.gone)')){const[a,b]=g.dataset.k.split('-').map(Number);if(C.has(a)&&C.has(b))add(g.querySelector('.ln').getBoundingClientRect()),add(g.querySelector('.el').getBoundingClientRect())}
  add(ia.getBoundingClientRect());{const p=P(),I=p.init!=null&&st(p.init);if(I){const o=vp(I.x-R-44,I.y);add({left:o.x-48,right:o.x+48,top:o.y-34,bottom:o.y,width:96,height:34})}}const m=30;return{x:x0-m,y:y0-m-14,w:x1-x0+2*m,h:y1-y0+2*m+14}}
-let rodK=0,BX=null;
+let rodK=0,BX=null,MOV=null;
 function placeMach(){if(!BX)return;const b=$('mbox'),t=tapeEl.getBoundingClientRect(),cx=BX.x+BX.w/2;hX=Math.max(70,Math.min(t.width-70,cx-t.left));
  b.setAttribute('x',BX.x);b.setAttribute('y',BX.y);b.setAttribute('width',BX.w);b.setAttribute('height',BX.h);const m=$('mlab');m.setAttribute('x',BX.x+16);m.setAttribute('y',BX.y+32);
  const rx=t.left+hX,ry0=BX.y+BX.h,ry1=t.top+t.height/2-34-16,r=$('rod');r.setAttribute('x1',rx);r.setAttribute('x2',rx);r.setAttribute('y1',ry0);r.setAttribute('y2',ry0+(ry1-ry0)*rodK)}
@@ -854,12 +854,17 @@ async function closeBox(rid){const p=P();if(p.init==null||RM)return true;const C
  for(const g of gS.children)g.classList.toggle('out',!C.has(+g.dataset.i));for(const g of gE.children){const[a]=g.dataset.k.split('-').map(Number);g.classList.toggle('out',!C.has(a))}
  BX=boxRect(C);rodK=0;const sv=$('mach'),b=$('mbox');sv.style.display='';placeMach();shiftTape(tk,true);const L=b.getTotalLength();b.style.strokeDasharray=L;b.style.strokeDashoffset=L;$('mlab').style.opacity=0;
  sfx('whoosh',.6*sp());if(!await tween(700,t=>{const u=ease(t);b.style.strokeDashoffset=L*(1-u);$('mlab').style.opacity=Math.max(0,(t-.6)/.4)},rid))return false;
+ {const dx=Math.round(innerWidth/2-(BX.x+BX.w/2));if(Math.abs(dx)>4){MOV=[...C].map(i=>st(i)).filter(Boolean).map(t=>({s:t,x:t.x,y:t.y}));const bx0=BX.x;sfx('whoosh',.65*sp());
+  if(!await tween(650,t=>{const u=ease(t);for(const m of MOV)m.s.x=m.x+dx*u;BX.x=bx0+dx*u;render();placeMach()},rid))return false}}
+ placeMach();shiftTape(tk,true);
  if(!await tween(320,t=>{rodK=ease(t);placeMach()},rid))return false;rodK=1;boxOn=true;placeMach();head.style.opacity=1;sfx('latch');return true}
-async function openBox(inst){if(!BX&&!boxOn)return;boxOn=false;const b=$('mbox'),sv=$('mach'),done=()=>{sv.style.display='none';BX=null;hX=null;rodK=0;for(const g of document.querySelectorAll('.st.out,.ed.out'))g.classList.remove('out');shiftTape(tk,true)};
- if(inst||RM){done();return}const L=b.getTotalLength();head.style.opacity=0;
+async function openBox(inst){if(!BX&&!boxOn&&!MOV)return;boxOn=false;const b=$('mbox'),sv=$('mach'),M=MOV;MOV=null,
+ done=()=>{sv.style.display='none';BX=null;hX=null;rodK=0;for(const g of document.querySelectorAll('.st.out,.ed.out'))g.classList.remove('out');shiftTape(tk,true)};
+ if(inst||RM){if(M){for(const m of M)m.s.x=m.x;render()}done();return}const L=b.getTotalLength();head.style.opacity=0;
  await animP(260,t=>{rodK=1-ease(t);placeMach()});
  await animP(420,u=>{b.style.strokeDashoffset=-L*ease(u);$('mlab').style.opacity=1-u});
- if(!boxOn)done()}
+ if(!boxOn)done();
+ if(M){const c=M.map(m=>m.s.x);await animP(480,t=>{const u=ease(t);M.forEach((m,i)=>m.s.x=c[i]+(m.x-c[i])*u);render()})}}
 function cellXY(c){const r=c.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}}
 const so=()=>{const r=svg.getBoundingClientRect();return{x:r.left,y:r.top}};
 function setCur(i){for(const g of gS.children)g.classList.toggle('cur',+g.dataset.i===i)}
@@ -944,7 +949,7 @@ function verdict(w,r,exp){
  say(t1,mem(w,r.acc,'L(M)'),mem(w,exp,'L'),r.acc===exp?'✓':'✗');
 }
 function stop(){
- RID++;running=false;stepping=false;fast=1;noSpd=false;if(boxOn||BX)openBox(true);if(stepRes){const f=stepRes;stepRes=null;f()}
+ RID++;running=false;stepping=false;fast=1;noSpd=false;if(boxOn||BX||MOV)openBox(true);if(stepRes){const f=stepRes;stepRes=null;f()}
  fx.innerHTML='';gH.innerHTML='';gT.innerHTML='';clearCur();for(const e of document.querySelectorAll('.rd'))e.classList.remove('rd');
  for(const s of(S.p[S.lv]||{st:[]}).st){const g=gS.querySelector(`.st[data-i="${s.i}"]:not(.gone)`);if(g)g.setAttribute('transform',`translate(${s.x},${s.y})`)}
  ui();
@@ -1194,11 +1199,11 @@ function applyView(){const D=lvl(),lg=$('lang'),av={m:1,e:!D.noex,n:!!D.t},want=
  for(const d of lg.children)d.classList.toggle('on',d.dataset.v===v);
  for(const b of $('vsel').children){b.classList.toggle('on',b.dataset.v===want);b.disabled=!av[b.dataset.v];b.setAttribute('aria-pressed',b.dataset.v===want)}
  const tp=$('ltip');tp.innerHTML='';
- if(S.hints){for(const k of['m','e','n'])if(k!==v&&av[k]){const x=document.createElement('span');if(k==='n'){x.className='tt';x.textContent=D.t}else{x.className='tx';tex(x,k==='m'?'L='+D.s:expL(D))}tp.append(x)}}
+ if(S.hints){for(const k of['m','e','n'])if(k!==v&&av[k]){const x=document.createElement('span');if(k==='n'){x.className='tt';x.textContent='“'+D.t+'”'}else{x.className='tx';tex(x,k==='m'?'L='+D.s:expL(D))}tp.append(x)}}
  lg.classList.toggle('has',!!tp.firstChild);$('vsel').classList.toggle('off',!(D.t&&!D.noex));$('hnt').textContent='hints: '+(S.hints?'on':'off')}
 function spec(){
  const D=lvl(),lg=$('lang');root.classList.toggle('dig',D.sig.some(c=>/\d/.test(c)));lg.innerHTML='<div class="vw" data-v="m"></div><div class="vw" data-v="e"></div><div class="vw" data-v="n"></div>';
- const[vm,ve,vn]=lg.children;tex(vm,'L='+D.s,true);if(!D.noex)tex(ve,expL(D),true);if(D.t){vn.innerHTML='<span class="nk"></span><span class="nt"></span>';tex(vn.firstChild,'L=',true);vn.lastChild.textContent=D.t}
+ const[vm,ve,vn]=lg.children;tex(vm,'L='+D.s,true);if(!D.noex)tex(ve,expL(D),true);if(D.t){vn.innerHTML='<span class="nk"></span><span class="nt"></span>';tex(vn.firstChild,'L=',true);vn.lastChild.textContent='“'+D.t+'”'}
  applyView();$('top').classList.remove('tip');tex($('rl1'),'w\\in L(M)');tex($('rl2'),'w\\notin L(M)');
 tex($('minq'),`\\#Q_{\\min}=${Math.max(1,minN(D))}`);
  const parts=[`\\Sigma=\\{${D.sig.length?D.sig.join(','):'\\;'}\\}`];
