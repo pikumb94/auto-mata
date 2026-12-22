@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17T20:20 stop-at-ce">
+<meta name="build" content="2026-12-22T10:30 ce-reset">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -289,7 +289,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-17 · 20:20 · stop-at-ce</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-22 · 10:30 · ce-reset</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -1077,9 +1077,9 @@ const revealed={};const listVis=()=>!(TUT()&&!revealed[S.lv]);
 function tiEl(w,show){const d=document.createElement('div');d.className='ti'+(show?' in':'');d.dataset.w=w;if(!w)d.dataset.tip='ε: the empty string';d.innerHTML=w?[...w].map(c=>`<span class="c">${c}</span>`).join(''):'<span class="c e">ε</span>';return d}
 function buildList(T){const r=$('tlr'),v=listVis();r.innerHTML='';for(const w of T)r.append(tiEl(w,v));roll(0,true)}
 function roll(){}
-function resetList(){const r=$('tlr'),b=new Set(baseT(lvl()));let ch=false;for(const t of[...r.children]){if(!b.has(t.dataset.w)){t.remove();continue}if(t.classList.contains('done')||t.classList.contains('cur')){t.classList.remove('done','ok','no','cur');ch=true}}if(ch||r.style.transform)roll(0)}
+function resetList(){const r=$('tlr'),b=new Set(baseT(lvl()));let ch=false;for(const t of[...r.children]){if(!b.has(t.dataset.w)){t.remove();continue}if(t.classList.contains('done')||t.classList.contains('cur')){t.classList.remove('done','ok','no','cur','ce');ch=true}}if(ch||r.style.transform)roll(0)}
 async function syncList(T,rid){const r=$('tlr'),v=listVis();let n=0;
- for(const t of[...r.children])t.classList.remove('done','ok','no','cur');
+ for(const t of[...r.children])t.classList.remove('done','ok','no','cur','ce');
  for(const w of T){if([...r.children].some(t=>t.dataset.w===w))continue;const x=tiEl(w,v);if(v)x.classList.add('add');const nx=[...r.children].find(t=>slx(w,t.dataset.w)<0);r.insertBefore(x,nx||null);n++;if(v){sfx('put',Math.min(7,n));if(!await pause(120,rid))return false}}
  roll(0);if(n&&v)if(!await pause(300,rid))return false;return true}
 function alignLabels(){const a=$('lm').querySelector('.lh'),b=$('lc').querySelector('.lcl');if(!a)return;a.style.minWidth='';if(b)b.style.minWidth='';if(!b)return;const w=Math.max(a.offsetWidth,b.scrollWidth);a.style.minWidth=b.style.minWidth=w+'px'}
