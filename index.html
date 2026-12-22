@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-22T19:00 newcomers">
+<meta name="build" content="2026-12-22T19:30 newcomers-2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -166,6 +166,7 @@ html.det .lb{opacity:1}
 .st .fo{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:34;stroke-dashoffset:34;opacity:0;transition:stroke-dashoffset .6s cubic-bezier(.3,.7,.2,1),opacity .3s,stroke-width .25s;pointer-events:none}
 .st.fin .fo{stroke-dashoffset:0;opacity:1}
 .st.fire .fo{stroke-width:2.8}
+.st.err .o{stroke-width:2.2;stroke-dasharray:5 4.4}html.nolm #lm,html.nolm #lc{opacity:0!important}
 .st.erx .fo{stroke-width:2.6;stroke-dasharray:5 4;stroke-dashoffset:0;animation:erx .5s 3}@keyframes erx{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,-1px)}}
 .st .in{display:none}
 .gfo{fill:none;stroke:var(--mu);stroke-width:1.2;stroke-dasharray:3 4;pointer-events:none}
@@ -291,7 +292,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-22 · 19:00 · newcomers</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-22 · 19:30 · newcomers-2</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -579,7 +580,7 @@ function render(){
  for(const g of[...gE.children])if(!g.classList.contains('gone')&&!he.has(g.dataset.k))kill(g);
  const I=p.init!=null&&st(p.init);
  ia.style.display=I?'':'none';if(I)ia.setAttribute('d',`M${I.x-R-44},${I.y} L${I.x-R},${I.y}`);
- const has=p.st.length>0,wasPre=root.classList.contains('pre');root.classList.toggle('pre',TUT()&&!has);if(wasPre&&has){setTimeout(()=>sfx('chime'),RM?0:350);setTimeout(()=>sfx('put',3),RM?0:1100)}$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has);$('spg').classList.toggle('off',TUT()&&!has);
+ const has=p.st.length>0,wasPre=root.classList.contains('pre');root.classList.toggle('pre',TUT()&&!has);if(wasPre&&has){setTimeout(()=>sfx('chime'),RM?0:350);setTimeout(()=>sfx('put',3),RM?0:1100)}$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);root.classList.toggle('nolm',noLM());$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has);$('spg').classList.toggle('off',TUT()&&!has);
  formal();place();guide();save();
 }
 function formal(){
@@ -652,8 +653,8 @@ function moveGo(){
 }
 function vbtn(){const v=$('verify'),go=won&&canNext();$('rc').classList.toggle('can',!go&&canNext());v.innerHTML=running&&fast>1?STOP:PLAY;v.classList.toggle('lock',(running&&fast>1&&lockStop())||(!running&&TG()&&hk!=='verify'));$('nx').innerHTML=nxBad&&!go?icX:NEXT;$('nx').classList.toggle('bad',nxBad&&!go);$('rc').classList.toggle('go',go)}
 function goNext(){const n=S.lv+1;if(n>=LV.length)return;document.body.classList.add('swap');setTimeout(()=>{goLevel(n);document.body.classList.remove('swap');setTimeout(()=>sfx('chime'),300)},RM?0:540)}
-function clearErr(){for(const g of gS.querySelectorAll('.erx'))g.classList.remove('erx')}
-function markErr(r){if(!r||!r.acc)return;const g=gS.querySelector(`.st[data-i="${r.q}"]:not(.gone)`);if(!g)return;clearErr();void g.getBoundingClientRect();g.classList.add('erx');sfx('rej')}
+function clearErr(){for(const g of gS.querySelectorAll('.err,.erx'))g.classList.remove('err','erx')}
+function markErr(r){if(!r||r.q==null)return;const g=gS.querySelector(`.st[data-i="${r.q}"]:not(.gone)`);if(!g)return;clearErr();void g.getBoundingClientRect();g.classList.add(r.acc?'erx':'err');if(!r.acc)shake(r.q);sfx('rej')}
 function clearRun(){clearErr();if(won){won=false;vbtn()}if(nxBad){nxBad=false;vbtn()}if(running)stop();clearCur();vd.classList.remove('on');last=null;if(res.some(r=>!r.old)){res.forEach(r=>r.old=1);drawRes()}if($('lm').firstChild)initLM();else initCmp();resetList();idleTape()}
 const Ms=()=>[...document.querySelectorAll('#rl1 .mord,#rl2 .mord,#lm .lh .mord,#cmp .cM .mord')].filter(e=>e.textContent==='M');
 const cmpM=()=>[...document.querySelectorAll('#cmp .cM .mord')].find(e=>e.textContent==='M');
@@ -670,11 +671,12 @@ function flyM(r0){
   put(0);setTimeout(()=>animP(950,t=>put(ease(t))).then(()=>{requestAnimationFrame(()=>{m.style.opacity='';c.remove()})}),120+i*110);
  });
 }
+const noLM=()=>S.lv<=2&&!S.learn.lm;
 function addState(x,y,nc){
  const p=P();if(lvl().max&&p.st.length>=lvl().max){for(const t of p.st)shake(t.i);sfx('rej');return null}const gm=!p.st.length&&gG.querySelector('.gm'),r0=gm&&gm.getBoundingClientRect();if(!nc)commit();let i=0;while(p.st.some(s=>s.i===i))i++;
  p.st.push({i,x,y,f:false});if(p.init==null)p.init=i;if(!nc){sel=null;popK=null}
  if(lvl().kit&&TUT()&&p.st.length===1){p.st[0].x=x-115;p.st.push({i:1,x:x+115,y,f:false});p.ed=[{a:0,b:1,s:['a']}]}
- if(r0)hideM();sfx('make');clearRun();render();if(r0)flyM(r0);return i;
+ const fm=r0&&!noLM();if(fm)hideM();sfx('make');clearRun();render();if(fm)flyM(r0);return i;
 }
 function link(a,b,nc){
  const ex=P().ed.find(e=>e.a===a&&e.b===b),c=SIG().find(c=>dl(a,c)==null&&!(ex&&ex.s.includes(c)))??SIG().find(c=>!(ex&&ex.s.includes(c)));if(c==null){shake(a);sfx('rej');return}
@@ -1023,7 +1025,7 @@ async function verify(){
  clearErr();const rn=runsLv[S.lv]||0;runsLv[S.lv]=rn+1;qset(rn?2.4:1);
  if(!await closeBox(rid))return;
  const base=new Set(D.ex),ext=[...enumL(p,5)];if(ch.ce!=null)ext.push(ch.ce);const T=[...new Set([...baseT(D),...ext])].sort(slx);
- ch.T=T;if(!await showL(rid,ch,rn>0&&spi>0))return;
+ ch.T=T;if(!noLM()&&!await showL(rid,ch,rn>0&&spi>0))return;
  if(!await syncList(T,rid))return;
  let ceR=null,stopped=false;const tlr=$('tlr');
  for(let ix=0;ix<T.length;ix++){const w=T[ix],it=[...tlr.children].find(t=>t.dataset.w===w);
@@ -1038,7 +1040,8 @@ async function verify(){
  }
  qset(rn?2:1);listShown=true;revealed[S.lv]=1;clearCur();idleTape();roll(0);
  if(!stopped){await completeLM(p,ch,rid);if(rid!==RID)return}openBox();
- await matchLM(ch,rid);if(rid!==RID)return;if(!ch.ok)markErr(ceR);
+ if(!ch.ok&&noLM()){await new Promise(r=>setTimeout(r,RM?0:500));if(rid!==RID)return;sfx('trin');nxBad=true;vbtn();const n=$('nx');n.classList.remove('nope');void n.offsetWidth;n.classList.add('nope')}else{await matchLM(ch,rid);if(rid!==RID)return}
+ if(!ch.ok)markErr(ceR);
  if(ch.ok){
   won=true;const n=p.st.length,m=minN(D);S.done[S.lv]=Math.min(S.done[S.lv]||99,n);
   say('','L(M)=L',n>m?`|Q|=${n},\\ |Q|_{\\min}=${m}`:'','∎');
@@ -1105,6 +1108,7 @@ function lmInsert(x){
  const nx=w==null?null:it.find(e=>slx(w,e.dataset.w)<0)||ls.querySelector('[data-dots]');ls.insertBefore(x,nx||null);
 }
 async function addLM(w,from){
+ if(root.classList.contains('nolm')){learn('lm');root.classList.remove('nolm');sfx('chime');await new Promise(r=>setTimeout(r,RM?0:650))}
  const ls=$('lm').querySelector('.ls');if(!ls)return;
  if(ls.querySelector('.old'))ls.innerHTML='';
  let x=[...ls.children].find(e=>e.dataset.w===w);const isNew=!x;
