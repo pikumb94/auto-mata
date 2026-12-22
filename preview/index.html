@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17T20:20 stop-at-ce">
+<meta name="build" content="2026-12-22T10:00 yes-no-words">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -24,12 +24,12 @@ button:disabled{opacity:.25;cursor:default}
 @keyframes nudge{0%,45%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--ink) 45%,transparent)}52%{transform:scale(.86);background:color-mix(in srgb,var(--ink) 14%,transparent)}62%{transform:scale(1.04)}70%{transform:scale(1)}100%{transform:scale(1);box-shadow:0 0 0 18px color-mix(in srgb,var(--ink) 0%,transparent)}}
 #top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:32px;padding:26px 16px 0;transition:opacity .35s}#lang{grid-column:2;grid-row:1}#sub{grid-column:3;grid-row:1;justify-self:start}
 #lang{overflow-x:auto;overflow-y:hidden;display:grid;justify-items:center;align-items:center}#lang>.vw{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}#lang>.vw.on{opacity:1;visibility:visible}
-.vw[data-v="n"]{display:flex;align-items:center;gap:12px}.vw .nt{font:italic 25px KaTeX_Main,serif;max-width:min(760px,60vw);text-align:left;line-height:1.25}
+.vw[data-v="n"]{display:flex;align-items:center;gap:12px}.vw .nt{font:italic 25px KaTeX_Main,serif;max-width:min(760px,60vw);text-align:left;line-height:1.25;text-wrap:balance}
 #lang .katex-display{margin:0}
 #lang .katex-display>.katex{font-size:1.55em}
 #sub{color:var(--mu);font-size:19px}
 #trow{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 16px}
-#prow{display:flex;justify-content:center;padding:34px 16px 4px}
+#prow{display:flex;justify-content:center;padding:46px 16px 4px}
 #tape{position:relative;height:112px;width:min(1000px,66vw);overflow:hidden;cursor:text;border-radius:4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
 #wl{position:absolute;top:0;height:100%;display:flex;align-items:center;transform:translateX(-50%);font-size:31px;color:var(--mu);pointer-events:none;transition:opacity .3s,left .3s}
 #tape.ph #wl{opacity:0}
@@ -55,8 +55,10 @@ button:disabled{opacity:.25;cursor:default}
 #tl{position:fixed;left:32px;top:50%;transform:translateY(-50%)}
 #tlr{display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;gap:4px 40px;max-height:calc(100vh - 200px)}
 .ti{position:relative;display:flex;align-items:center;min-height:30px;padding-bottom:4px;opacity:0;transform:translateX(-10px);transition:opacity .45s,transform .45s,color .5s}
-.ti.in{opacity:.5;transform:none}.ti.in.cur{opacity:1;transform:translateX(6px)}.ti.in.ok{opacity:1}.ti.in.no{opacity:.3}.ti.in.ce{opacity:1;animation:shk .5s 2}.ti.ce::before{content:"";position:absolute;left:-14px;top:50%;width:6px;height:6px;margin-top:-5px;border-radius:50%;background:var(--ink)}
-.ti::after{content:"";position:absolute;left:-4px;right:-4px;top:42%;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.3,.7,.2,1)}.ti.no::after{transform:scaleX(1)}
+.ti.in{opacity:1;transform:none}.ti.in.cur{transform:translateX(6px)}.ti .w{position:relative;display:inline-flex;opacity:.6;transition:opacity .4s}.ti.cur .w,.ti.ok .w,.ti.ce .w{opacity:1}.ti.no:not(.ce) .w{opacity:.35}
+.ti .mk{flex:none;width:21px;height:21px;box-sizing:border-box;margin-right:11px;border:1.3px solid var(--ink);border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:background .35s,color .35s,transform .35s cubic-bezier(.3,1.6,.5,1)}.ti .mk svg{width:11px;height:11px}
+.ti.good .mk{background:var(--ink);color:var(--bg)}.ti.ce .mk{border-style:dashed;animation:shk .5s 3}.ti.ce .w{animation:shk .5s 2}
+.ti .w::after{content:"";position:absolute;left:-4px;right:-4px;top:42%;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.3,.7,.2,1)}.ti.no .w::after{transform:scaleX(1)}
 .ti.add{animation:tiadd .5s cubic-bezier(.2,.8,.25,1)}@keyframes tiadd{from{max-height:0;min-height:0;opacity:0;transform:translateX(-14px)}to{max-height:40px}}
 .ti .c{display:inline-block;width:16px;text-align:center;font:italic 22px/1 KaTeX_Math,serif;transition:opacity .9s}
 .ti .c.used{opacity:.22}.ti .c.hit{animation:strike .3s cubic-bezier(.3,.7,.3,1)}
@@ -256,6 +258,7 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
 #spg:not(.off){transition-delay:.45s,.45s,.45s,0s,0s}
 #top{position:relative}
 #ltip{position:absolute;top:100%;left:50%;transform:translate(-50%,-4px);margin:0;width:max-content;max-width:min(560px,90vw);text-align:center;font-style:italic;font-size:17px;color:var(--mu);opacity:0;pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.25,1);z-index:5}
+#top.cap #ltip{opacity:1;transform:translate(-50%,4px);transition:opacity .9s .5s,transform .9s .5s cubic-bezier(.2,.8,.25,1)}#lang>.vw{transition:opacity .8s,visibility .8s}
 #top.tip #ltip{opacity:1;transform:translate(-50%,2px);transition-delay:.25s}
 #lang.has{cursor:help}
 html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop .sy{font-family:KaTeX_Main,serif;font-style:normal}html.dig .ti .c{font-size:21px}
@@ -289,7 +292,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">PREVIEW · build 2026-12-17 · 20:20 · stop-at-ce</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">PREVIEW · build 2026-12-22 · 10:00 · yes-no-words</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -325,35 +328,35 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
 {
 const NS='http://www.w3.org/2000/svg',R=24,CW=52,A1=['a'],A2=['a','b'],A01=['0','1'];
 const LV=[
- {sig:[],s:'\\{\\, \\varepsilon \\,\\}',d:[[]],F:[0],ex:[''],show:0,noex:1,t:'Only the empty string ε, the string with no letters.'},
- {sig:A1,s:'\\{\\, a \\,\\}',d:[[1],[2],[2]],F:[1],ex:['a','','aa'],show:0,pre:2},
- {sig:A1,s:'\\{\\, aa \\,\\}',d:[[1],[2],[3],[3]],F:[2],ex:['aa','a','aaa',''],show:0,pre:3},
- {sig:A1,s:'\\{\\, \\varepsilon,\\ aaa \\,\\}',d:[[1],[2],[3],[4],[4]],F:[0,3],ex:['','aaa','a','aa','aaaa'],show:0,noex:1,t:'ε is the empty string, with no letters at all: accept it and aaa, nothing else.'},
+ {sig:A1,s:'\\{\\, a \\,\\}',d:[[1],[2],[2]],F:[1],ex:['a','aa'],show:0,kit:1,noex:1,t:'Only the word a.'},
+ {sig:A1,s:'\\{\\, a \\,\\}',d:[[1],[2],[2]],F:[1],ex:['a','aa'],show:0,pre:2,noex:1,t:'Only the word a.'},
+ {sig:A1,s:'\\{\\, aa \\,\\}',d:[[1],[2],[3],[3]],F:[2],ex:['aa','a','aaa'],show:0,pre:3,noex:1,t:'Only the word aa.'},
+ {sig:A1,s:'\\{\\, \\varepsilon,\\ aaa \\,\\}',d:[[1],[2],[3],[4],[4]],F:[0,3],ex:['','aaa','a','aa','aaaa'],show:0,noex:1,t:'Either nothing at all (written ε) or the word aaa.'},
  {sig:A1,s:'\\{\\, a^{n} \\mid n \\ge 0 \\,\\}',d:[[0]],F:[0],ex:['','a','aaa'],show:0,t:'Any number of a’s, zero included.'},
  {sig:A1,s:'\\{\\, a^{n} \\mid n \\ge 1 \\,\\}',d:[[1],[1]],F:[1],ex:['a','aaa',''],show:0,t:'One or more a’s.'},
  {sig:A1,s:'\\{\\, a^{2n} \\mid n \\ge 0 \\,\\}',d:[[1],[0]],F:[0],ex:['','aa','a','aaa','aaaa'],show:0,t:'An even number of a’s — zero counts too.'},
- {sig:A2,s:'\\{\\, ab \\,\\}',d:[[1,3],[3,2],[3,3],[3,3]],F:[2],ex:['ab','a','b','ba','abb','aba'],show:0},
+ {sig:A2,s:'\\{\\, ab \\,\\}',d:[[1,3],[3,2],[3,3],[3,3]],F:[2],ex:['ab','a','b','ba','abb','aba'],show:0,noex:1,t:'Only the word ab.'},
  {sig:A2,s:'\\{\\, b^{n} \\mid n \\ge 0 \\,\\}',d:[[1,0],[1,1]],F:[0],ex:['','bbb','a','ba','ab'],show:0,t:'Only b’s, any number of them (even none) — never an a.'},
- {sig:A2,s:'\\{\\, u \\mid u \\in \\Sigma^{*} \\,\\}',d:[[0,0]],F:[0],ex:['','a','b','ab','ba','bba'],show:0,t:'Any string at all: every sequence of a’s and b’s, the empty one included.'},
- {sig:A2,s:'\\{\\, a\\,u \\mid u \\in \\Sigma^{*} \\,\\}',d:[[1,2],[1,1],[2,2]],F:[1],ex:['a','ab','b','','ba','aab'],show:0,t:'Any string that starts with a.'},
- {sig:A2,s:'\\{\\, u\\,b \\mid u \\in \\Sigma^{*} \\,\\}',d:[[0,1],[0,1]],F:[1],ex:['b','ab','ba','bba','abab',''],show:0,t:'Any string that ends with b.'},
+ {sig:A2,s:'\\{\\, u \\mid u \\in \\Sigma^{*} \\,\\}',d:[[0,0]],F:[0],ex:['','a','b','ab','ba','bba'],show:0,t:'Any word at all: every sequence of a’s and b’s, the empty one included.'},
+ {sig:A2,s:'\\{\\, a\\,u \\mid u \\in \\Sigma^{*} \\,\\}',d:[[1,2],[1,1],[2,2]],F:[1],ex:['a','ab','b','','ba','aab'],show:0,t:'Any word that starts with a.'},
+ {sig:A2,s:'\\{\\, u\\,b \\mid u \\in \\Sigma^{*} \\,\\}',d:[[0,1],[0,1]],F:[1],ex:['b','ab','ba','bba','abab',''],show:0,t:'Any word that ends with b.'},
  {sig:A2,s:'\\{\\, a\\,u\\,b \\mid u \\in \\Sigma^{*} \\,\\}',d:[[1,3],[1,2],[1,2],[3,3]],F:[2],ex:['ab','aab','abab','a','b','ba','aba'],show:0,t:'Starts with a and ends with b.'},
  {sig:A2,s:'\\{\\, (ab)^{n} \\mid n \\ge 0 \\,\\}',d:[[1,2],[2,0],[2,2]],F:[0],ex:['','ab','abab','aba','abb','ba','aab'],show:0,t:'ab repeated any number of times, including zero times.'},
- {sig:A2,s:'\\{\\, w \\in \\Sigma^{*} \\mid |w|_{a} \\equiv 0 \\pmod{2} \\,\\}',d:[[1,0],[0,1]],F:[0],ex:['','aa','bab','abba','aba','a'],show:0,t:'Any string with an even number of a’s; the b’s don’t matter.'},
- {sig:A2,s:'\\{\\, w \\in \\Sigma^{*} \\mid |w| \\equiv 0 \\pmod{3} \\,\\}',d:[[1,1],[2,2],[0,0]],F:[0],ex:['','aba','ab','bbbbbb','abba'],show:0,t:'Any string whose length is a multiple of 3.'},
+ {sig:A2,s:'\\{\\, w \\in \\Sigma^{*} \\mid |w|_{a} \\equiv 0 \\pmod{2} \\,\\}',d:[[1,0],[0,1]],F:[0],ex:['','aa','bab','abba','aba','a'],show:0,t:'Any word with an even number of a’s; the b’s don’t matter.'},
+ {sig:A2,s:'\\{\\, w \\in \\Sigma^{*} \\mid |w| \\equiv 0 \\pmod{3} \\,\\}',d:[[1,1],[2,2],[0,0]],F:[0],ex:['','aba','ab','bbbbbb','abba'],show:0,t:'Any word whose length is a multiple of 3.'},
  {sig:A2,s:'\\{\\, a^{n} b^{m} \\mid n, m \\ge 0 \\,\\}',d:[[0,1],[2,1],[2,2]],F:[0,1],ex:['','aab','bbb','ba','aba','abab'],show:0,t:'Zero or more a’s followed by zero or more b’s: no a’s after the b’s.'},
  {sig:A2,s:'\\{\\, a^{n} b\\, a^{m} \\mid n, m \\ge 0 \\,\\}',d:[[0,1],[1,2],[2,2]],F:[1],ex:['b','aba','','a','bb','abab'],show:0,t:'Exactly one b, with any number of a’s around it.'},
- {sig:A2,s:'\\{\\, u\\,ab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[2,2]],F:[2],ex:['ab','bab','aabb','','ba','bbaa'],show:0,t:'Any string that contains ab somewhere.'},
- {sig:A2,s:'\\{\\, u\\,aba\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[3,0],[3,3]],F:[3],ex:['aba','aabab','abba','babab','abab'],show:0,t:'Any string that contains aba somewhere.'},
+ {sig:A2,s:'\\{\\, u\\,ab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[2,2]],F:[2],ex:['ab','bab','aabb','','ba','bbaa'],show:0,t:'Any word that contains ab somewhere.'},
+ {sig:A2,s:'\\{\\, u\\,aba\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[3,0],[3,3]],F:[3],ex:['aba','aabab','abba','babab','abab'],show:0,t:'Any word that contains aba somewhere.'},
  {sig:A2,s:'\\{\\, w \\mid |w|_{a} \\equiv 0,\\ |w|_{b} \\equiv 1 \\pmod{2} \\,\\}',d:[[2,1],[3,0],[0,3],[1,2]],F:[1],ex:['b','aab','aba','ab','bb',''],show:0,t:'An even number of a’s and an odd number of b’s.'},
  {sig:A2,s:'\\{\\, w \\mid |w|_{b} \\ge 3 \\,\\}',d:[[0,1],[1,2],[2,3],[3,3]],F:[3],ex:['bbb','babab','bb','abba','bbbb'],show:0,t:'At least three b’s.'},
  {sig:A2,s:'\\{\\, w \\mid w_{1}=w_{3}=w_{5}=\\cdots=a \\,\\}',d:[[1,2],[0,0],[2,2]],F:[0,1],ex:['','a','ab','aba','b','ba','abb'],show:0,t:'Every letter in an odd position (1st, 3rd, 5th, …) is an a; the others can be anything.'},
  {sig:A2,s:'\\{\\, w \\mid |w|_{a} \\ge 2,\\ |w|_{b} \\le 1 \\,\\}',d:[[1,3],[2,4],[2,5],[4,6],[5,6],[5,6],[6,6]],F:[2,5],ex:['aa','aba','baa','aab','a','ab','abb','bab'],show:0,t:'At least two a’s and at most one b.'},
- {sig:A2,s:'\\{\\, w \\mid |w|_{ab} = |w|_{ba} \\,\\}',d:[[1,3],[1,2],[1,2],[4,3],[4,3]],F:[0,1,3],ex:['','a','aba','abba','ab','ba','bab','abab'],show:0,t:'As many ab’s as ba’s inside the string.'},
+ {sig:A2,s:'\\{\\, w \\mid |w|_{ab} = |w|_{ba} \\,\\}',d:[[1,3],[1,2],[1,2],[4,3],[4,3]],F:[0,1,3],ex:['','a','aba','abba','ab','ba','bab','abab'],show:0,t:'As many ab’s as ba’s inside the word.'},
  {sig:A2,s:'\\{\\, w \\mid \\bigl||v|_{a}-|v|_{b}\\bigr| \\le 2 \\text{ for every prefix } v \\text{ of } w \\,\\}',d:[[1,3],[2,0],[5,1],[0,4],[3,5],[5,5]],F:[0,1,2,3,4],ex:['','aab','abab','bbaa','aaa','bbb','aabba','abaaa'],show:0,t:'Reading left to right, the counts of a’s and b’s never drift more than 2 apart.'},
- {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, aa,\\ aaa \\,\\}',d:[[1,4],[2,4],[3,4],[4,4],[4,4]],F:[0,1,4],ex:['','a','aa','aaa','aaaa','b','aab'],show:0,t:'Every string except aa and aaa.'},
- {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, u\\,ab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[2,2]],F:[0,1],ex:['bbaa','','ab','bab','a','ba'],show:0,t:'All strings except those that contain ab.'},
- {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, u\\,aab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[2,0],[2,3],[3,3]],F:[0,1,2],ex:['','ab','aba','baab','aab','aaab','bbaa'],show:0,t:'All strings except those that contain aab.'},
+ {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, aa,\\ aaa \\,\\}',d:[[1,4],[2,4],[3,4],[4,4],[4,4]],F:[0,1,4],ex:['','a','aa','aaa','aaaa','b','aab'],show:0,t:'Every word except aa and aaa.'},
+ {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, u\\,ab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[2,2]],F:[0,1],ex:['bbaa','','ab','bab','a','ba'],show:0,t:'All words except those that contain ab.'},
+ {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, u\\,aab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[2,0],[2,3],[3,3]],F:[0,1,2],ex:['','ab','aba','baab','aab','aaab','bbaa'],show:0,t:'All words except those that contain aab.'},
  {sig:A2,s:'\\{\\, a\\,u \\mid |u| \\text{ even} \\,\\} \\cup \\{\\, b\\,u \\mid |u| \\text{ odd} \\,\\}',d:[[1,3],[2,2],[1,1],[4,4],[3,3]],F:[1,4],ex:['a','aba','ba','bb','ab','b','','abab','bab'],show:0,t:'Starts with a and has odd length, or starts with b and has even length.'},
  {sig:A2,s:'\\{\\, w \\mid |w|_{a} \\text{ even} \\,\\} \\cup \\{\\, w \\mid |w|_{b} = 2 \\,\\}',d:[[1,2],[0,3],[3,4],[2,5],[5,6],[4,7],[7,6],[6,7]],F:[0,2,4,5,6],ex:['','aa','bab','abb','a','ab','abbb','aabbb'],show:0,t:'An even number of a’s, or exactly two b’s (or both).'}
 ];
@@ -484,7 +487,7 @@ function minN(D){
 
 /* ---------- state ---------- */
 let noSave=false;
-function save(){if(noSave)return;try{localStorage.setItem('automi-v4',JSON.stringify(S))}catch(e){}}
+function save(){if(noSave)return;try{localStorage.setItem('automi-v4-preview',JSON.stringify(S))}catch(e){}}
 function commit(){undo.push(JSON.stringify(P()));if(undo.length>120)undo.shift();redo=[]}
 function doUndo(){if(!undo.length||running)return;sfx('unmake');msel.clear();stop();redo.push(JSON.stringify(P()));S.p[S.lv]=JSON.parse(undo.pop());sel=null;popK=null;clearRun();render()}
 function doRedo(){if(!redo.length||running)return;sfx('make');msel.clear();stop();undo.push(JSON.stringify(P()));S.p[S.lv]=JSON.parse(redo.pop());sel=null;popK=null;clearRun();render()}
@@ -669,6 +672,7 @@ function flyM(r0){
 function addState(x,y,nc){
  const p=P();if(lvl().max&&p.st.length>=lvl().max){for(const t of p.st)shake(t.i);sfx('rej');return null}const gm=!p.st.length&&gG.querySelector('.gm'),r0=gm&&gm.getBoundingClientRect();if(!nc)commit();let i=0;while(p.st.some(s=>s.i===i))i++;
  p.st.push({i,x,y,f:false});if(p.init==null)p.init=i;if(!nc){sel=null;popK=null}
+ if(lvl().kit&&TUT()&&p.st.length===1){p.st[0].x=x-115;p.st.push({i:1,x:x+115,y,f:false});p.ed=[{a:0,b:1,s:['a']}]}
  if(r0)hideM();sfx('make');clearRun();render();if(r0)flyM(r0);return i;
 }
 function link(a,b,nc){
@@ -1024,8 +1028,9 @@ async function verify(){
   roll(ix);it.classList.add('in','cur');
   if(!await pause(380,rid))return;
   tapeIdle=false;
-  fast=base.has(w)?1.25:2.2;const r=await play(w,rid,null,it.getBoundingClientRect());fast=1.25;if(!r||rid!==RID)return;it.classList.remove('cur');it.classList.add('done',r.acc?'ok':'no');
+  fast=base.has(w)?1.25:2.2;const r=await play(w,rid,null,it.querySelector('.w').getBoundingClientRect());fast=1.25;if(!r||rid!==RID)return;it.classList.remove('cur');it.classList.add('done',r.acc?'ok':'no');
   const e=acc(D,w);verdict(w,r,e);const bad=r.acc!==e;if(bad){ch.ce=w;ch.exp=e;ceR={...r,exp:e}}await addRes(w,r.acc,e,bad,r.pt);
+  if(!bad)it.classList.add('good');
   if(bad){it.classList.add('ce');if(!await pause(700,rid))return;stopped=true;break}
   if(!await pause(420,rid))return;
  }
@@ -1035,6 +1040,7 @@ async function verify(){
  if(ch.ok){
   won=true;const n=p.st.length,m=minN(D);S.done[S.lv]=Math.min(S.done[S.lv]||99,n);
   say('','L(M)=L',n>m?`|Q|=${n},\\ |Q|_{\\min}=${m}`:'','∎');
+  setTimeout(()=>{if(won&&!S.view){applyView();sfx('put',4)}},RM?0:700);
   nav();for(const x of p.st)if(x.f)fireF(x.i);setTimeout(()=>{if(!running)clearCur()},900);
  }else{
   last=ceR;
@@ -1073,13 +1079,14 @@ function baseT(D){if(D._bt)return D._bt;const lv=LV.indexOf(D),set=new Set(D.ex)
  let seed=lv*7919+17;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  for(let g=0;set.size<N&&g<600;g++){const L=4+Math.floor(rnd()*4);let w='';for(let i=0;i<L;i++)w+=D.sig[Math.floor(rnd()*D.sig.length)];if(set.has(w))continue;const[a,r]=cnt();if(!A.length||!Rj.length||(isA(w)?a<=r+1:r<=a+1))set.add(w)}
  return D._bt=[...set].sort(slx)}
-const revealed={};const listVis=()=>!(TUT()&&!revealed[S.lv]);
-function tiEl(w,show){const d=document.createElement('div');d.className='ti'+(show?' in':'');d.dataset.w=w;if(!w)d.dataset.tip='ε: the empty string';d.innerHTML=w?[...w].map(c=>`<span class="c">${c}</span>`).join(''):'<span class="c e">ε</span>';return d}
+const revealed={};const listVis=()=>true;
+const MKY='<svg viewBox="0 0 12 12"><path d="M1.8 6.4L4.8 9.4 10.2 2.8" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',MKN='<svg viewBox="0 0 12 12"><path d="M2.4 2.4L9.6 9.6M9.6 2.4L2.4 9.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>';
+function tiEl(w,show){const d=document.createElement('div');d.className='ti'+(show?' in':'');d.dataset.w=w;if(!w)d.dataset.tip='ε: the empty string';const y=acc(lvl(),w);d.innerHTML=`<span class="mk" role="img" aria-label="${y?'should pass':'should be stopped'}">${y?MKY:MKN}</span><span class="w">${w?[...w].map(c=>`<span class="c">${c}</span>`).join(''):'<span class="c e">ε</span>'}</span>`;return d}
 function buildList(T){const r=$('tlr'),v=listVis();r.innerHTML='';for(const w of T)r.append(tiEl(w,v));roll(0,true)}
 function roll(){}
-function resetList(){const r=$('tlr'),b=new Set(baseT(lvl()));let ch=false;for(const t of[...r.children]){if(!b.has(t.dataset.w)){t.remove();continue}if(t.classList.contains('done')||t.classList.contains('cur')){t.classList.remove('done','ok','no','cur');ch=true}}if(ch||r.style.transform)roll(0)}
+function resetList(){const r=$('tlr'),b=new Set(baseT(lvl()));let ch=false;for(const t of[...r.children]){if(!b.has(t.dataset.w)){t.remove();continue}if(t.classList.contains('done')||t.classList.contains('cur')){t.classList.remove('done','ok','no','cur','ce','good');ch=true}}if(ch||r.style.transform)roll(0)}
 async function syncList(T,rid){const r=$('tlr'),v=listVis();let n=0;
- for(const t of[...r.children])t.classList.remove('done','ok','no','cur');
+ for(const t of[...r.children])t.classList.remove('done','ok','no','cur','ce','good');
  for(const w of T){if([...r.children].some(t=>t.dataset.w===w))continue;const x=tiEl(w,v);if(v)x.classList.add('add');const nx=[...r.children].find(t=>slx(w,t.dataset.w)<0);r.insertBefore(x,nx||null);n++;if(v){sfx('put',Math.min(7,n));if(!await pause(120,rid))return false}}
  roll(0);if(n&&v)if(!await pause(300,rid))return false;return true}
 function alignLabels(){const a=$('lm').querySelector('.lh'),b=$('lc').querySelector('.lcl');if(!a)return;a.style.minWidth='';if(b)b.style.minWidth='';if(!b)return;const w=Math.max(a.offsetWidth,b.scrollWidth);a.style.minWidth=b.style.minWidth=w+'px'}
@@ -1201,12 +1208,12 @@ function nav(){
 }
 $('nav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)goLevel(+b.dataset.l)});
 function expL(D){const T=new Set(baseT(D)),ws=[...T].filter(w=>acc(D,w)).sort(slx),more=refInf(D)||enumRef(D,40).some(w=>!T.has(w));return 'L=\\{\\,'+ws.map(td).join(',\\ ')+(more?',\\ \\ldots':'')+'\\,\\}'}
-function applyView(){const D=lvl(),lg=$('lang'),av={m:1,e:!D.noex,n:!!D.t},want=S.view||'m',v=av[want]?want:'m';
+function applyView(){const D=lvl(),lg=$('lang'),av={m:1,e:!D.noex,n:!!D.t},won_=S.done[S.lv]!=null,want=S.view||(won_?'m':'n'),v=av[want]?want:'m',cap=!S.view&&won_&&av.n;
  for(const d of lg.children)d.classList.toggle('on',d.dataset.v===v);
- for(const b of $('vsel').children){b.classList.toggle('on',b.dataset.v===want);b.disabled=!av[b.dataset.v];b.setAttribute('aria-pressed',b.dataset.v===want)}
+ for(const b of $('vsel').children){b.classList.toggle('on',b.dataset.v===v);b.disabled=!av[b.dataset.v];b.setAttribute('aria-pressed',b.dataset.v===v)}
  const tp=$('ltip');tp.innerHTML='';
- if(S.hints){for(const k of['m','e','n'])if(k!==v&&av[k]){const x=document.createElement('span');if(k==='n'){x.className='tt';x.textContent='“'+D.t+'”'}else{x.className='tx';tex(x,k==='m'?'L='+D.s:expL(D))}tp.append(x)}}
- lg.classList.toggle('has',!!tp.firstChild);$('vsel').classList.toggle('off',!(D.t&&!D.noex));$('hnt').textContent='hints: '+(S.hints?'on':'off')}
+ for(const k of['m','e','n'])if(k!==v&&av[k]&&(cap?k==='n':S.hints)){const x=document.createElement('span');if(k==='n'){x.className='tt';x.textContent='“'+D.t+'”'}else{x.className='tx';tex(x,k==='m'?'L='+D.s:expL(D))}tp.append(x)}
+ $('top').classList.toggle('cap',cap);lg.classList.toggle('has',!cap&&!!tp.firstChild);$('vsel').classList.toggle('off',!(D.t&&!D.noex));$('hnt').textContent='hints: '+(S.hints?'on':'off')}
 function spec(){
  const D=lvl(),lg=$('lang');root.classList.toggle('dig',D.sig.some(c=>/\d/.test(c)));lg.innerHTML='<div class="vw" data-v="m"></div><div class="vw" data-v="e"></div><div class="vw" data-v="n"></div>';
  const[vm,ve,vn]=lg.children;tex(vm,'L='+D.s,true);if(!D.noex)tex(ve,expL(D),true);if(D.t){vn.innerHTML='<span class="nk"></span><span class="nt"></span>';tex(vn.firstChild,'L=',true);vn.lastChild.textContent='“'+D.t+'”'}
@@ -1225,7 +1232,7 @@ function goLevel(i){
 const ro=new ResizeObserver(()=>{fit();render();if(BX){BX=boxRect(compOf(P()));placeMach()}shiftTape(tk,true);if($('lm').firstChild){$('lm').style.left='';alignLM()}if(won)moveGo()});ro.observe(board);
 window.__T={LV,acc,check,minN,pumpWit,infinite,P,baseT};
 function start(data){
- try{const s=data&&data.p?data:JSON.parse(localStorage.getItem('automi-v4')||'null');if(s){S.night=!!s.night;S.mute=!!s.mute;S.nofx=!!s.nofx;S.view=s.view||'m';S.hints=!!s.hints}}catch(e){}
+ try{const s=data&&data.p?data:JSON.parse(localStorage.getItem('automi-v4-preview')||'null');if(s){S.night=!!s.night;S.mute=!!s.mute;S.nofx=!!s.nofx;S.view=null;S.hints=!!s.hints}}catch(e){}
  root.classList.toggle('night',!!S.night);$('snd').classList.toggle('on',!S.mute);$('snd').setAttribute('aria-pressed',String(!S.mute));$('sfx').classList.toggle('on',!S.nofx);$('sfx').setAttribute('aria-pressed',String(!S.nofx));
  goLevel(0);
 }
