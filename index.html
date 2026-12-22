@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-22T10:30 ce-reset">
+<meta name="build" content="2026-12-22T19:00 newcomers">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -24,12 +24,12 @@ button:disabled{opacity:.25;cursor:default}
 @keyframes nudge{0%,45%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--ink) 45%,transparent)}52%{transform:scale(.86);background:color-mix(in srgb,var(--ink) 14%,transparent)}62%{transform:scale(1.04)}70%{transform:scale(1)}100%{transform:scale(1);box-shadow:0 0 0 18px color-mix(in srgb,var(--ink) 0%,transparent)}}
 #top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:32px;padding:26px 16px 0;transition:opacity .35s}#lang{grid-column:2;grid-row:1}#sub{grid-column:3;grid-row:1;justify-self:start}
 #lang{overflow-x:auto;overflow-y:hidden;display:grid;justify-items:center;align-items:center}#lang>.vw{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}#lang>.vw.on{opacity:1;visibility:visible}
-.vw[data-v="n"]{display:flex;align-items:center;gap:12px}.vw .nt{font:italic 25px KaTeX_Main,serif;max-width:min(760px,60vw);text-align:left;line-height:1.25}
+.vw[data-v="n"]{display:flex;align-items:center;gap:12px}.vw .nt{font:italic 25px KaTeX_Main,serif;white-space:nowrap;line-height:1.25}
 #lang .katex-display{margin:0}
 #lang .katex-display>.katex{font-size:1.55em}
 #sub{color:var(--mu);font-size:19px}
 #trow{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 16px}
-#prow{display:flex;justify-content:center;padding:34px 16px 4px}
+#prow{display:flex;justify-content:center;padding:46px 16px 4px}
 #tape{position:relative;height:112px;width:min(1000px,66vw);overflow:hidden;cursor:text;border-radius:4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
 #wl{position:absolute;top:0;height:100%;display:flex;align-items:center;transform:translateX(-50%);font-size:31px;color:var(--mu);pointer-events:none;transition:opacity .3s,left .3s}
 #tape.ph #wl{opacity:0}
@@ -166,6 +166,7 @@ html.det .lb{opacity:1}
 .st .fo{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:34;stroke-dashoffset:34;opacity:0;transition:stroke-dashoffset .6s cubic-bezier(.3,.7,.2,1),opacity .3s,stroke-width .25s;pointer-events:none}
 .st.fin .fo{stroke-dashoffset:0;opacity:1}
 .st.fire .fo{stroke-width:2.8}
+.st.erx .fo{stroke-width:2.6;stroke-dasharray:5 4;stroke-dashoffset:0;animation:erx .5s 3}@keyframes erx{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,-1px)}}
 .st .in{display:none}
 .gfo{fill:none;stroke:var(--mu);stroke-width:1.2;stroke-dasharray:3 4;pointer-events:none}
 .gr{fill:none;stroke:var(--ink);stroke-width:1.6;pointer-events:none}
@@ -256,6 +257,7 @@ html.pre #top,html.pre #rc,html.pre #tl{opacity:0;visibility:hidden}
 #spg:not(.off){transition-delay:.45s,.45s,.45s,0s,0s}
 #top{position:relative}
 #ltip{position:absolute;top:100%;left:50%;transform:translate(-50%,-4px);margin:0;width:max-content;max-width:min(560px,90vw);text-align:center;font-style:italic;font-size:17px;color:var(--mu);opacity:0;pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.25,1);z-index:5}
+#top.cap #ltip{opacity:1;max-width:92vw;white-space:nowrap;transform:translate(-50%,4px);transition:opacity .9s .5s,transform .9s .5s cubic-bezier(.2,.8,.25,1)}#lang>.vw{transition:opacity .8s,visibility .8s}
 #top.tip #ltip{opacity:1;transform:translate(-50%,2px);transition-delay:.25s}
 #lang.has{cursor:help}
 html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop .sy{font-family:KaTeX_Main,serif;font-style:normal}html.dig .ti .c{font-size:21px}
@@ -275,7 +277,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
 </section>
 <div id="prow"><button id="verify" class="ic off" aria-label="check whether L(M) = L"></button></div>
 <div id="tl" aria-live="polite"><div id="tlr"></div></div>
-<div id="rc"><div id="lines"><div id="lm" data-tip="L(M): the strings your machine M accepts."></div><div id="lc"></div><div id="lxm" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 4L22 22M22 4L4 22" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></div></div><button id="nx" class="ic" aria-label="next level"></button><div id="ccol"><div id="cmp"></div></div><span id="clink"></span></div>
+<div id="rc"><div id="lines"><div id="lm" data-tip="L(M): the words your machine M accepts."></div><div id="lc"></div><div id="lxm" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 4L22 22M22 4L4 22" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></div></div><button id="nx" class="ic" aria-label="next level"></button><div id="ccol"><div id="cmp"></div></div><span id="clink"></span></div>
 <div id="res"><div id="rows"><div class="rr"><span class="rl" id="rl1"></span><span class="rs" id="rin"></span></div><div class="rr"><span class="rl" id="rl2"></span><span class="rs" id="rout"></span></div></div></div>
 </header>
 <main id="board">
@@ -289,7 +291,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-22 · 10:30 · ce-reset</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-22 · 19:00 · newcomers</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -325,35 +327,35 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
 {
 const NS='http://www.w3.org/2000/svg',R=24,CW=52,A1=['a'],A2=['a','b'],A01=['0','1'];
 const LV=[
- {sig:[],s:'\\{\\, \\varepsilon \\,\\}',d:[[]],F:[0],ex:[''],show:0,noex:1,t:'Only the empty string ε, the string with no letters.'},
- {sig:A1,s:'\\{\\, a \\,\\}',d:[[1],[2],[2]],F:[1],ex:['a','','aa'],show:0,pre:2},
- {sig:A1,s:'\\{\\, aa \\,\\}',d:[[1],[2],[3],[3]],F:[2],ex:['aa','a','aaa',''],show:0,pre:3},
- {sig:A1,s:'\\{\\, \\varepsilon,\\ aaa \\,\\}',d:[[1],[2],[3],[4],[4]],F:[0,3],ex:['','aaa','a','aa','aaaa'],show:0,noex:1,t:'ε is the empty string, with no letters at all: accept it and aaa, nothing else.'},
- {sig:A1,s:'\\{\\, a^{n} \\mid n \\ge 0 \\,\\}',d:[[0]],F:[0],ex:['','a','aaa'],show:0,t:'Any number of a’s, zero included.'},
- {sig:A1,s:'\\{\\, a^{n} \\mid n \\ge 1 \\,\\}',d:[[1],[1]],F:[1],ex:['a','aaa',''],show:0,t:'One or more a’s.'},
- {sig:A1,s:'\\{\\, a^{2n} \\mid n \\ge 0 \\,\\}',d:[[1],[0]],F:[0],ex:['','aa','a','aaa','aaaa'],show:0,t:'An even number of a’s — zero counts too.'},
- {sig:A2,s:'\\{\\, ab \\,\\}',d:[[1,3],[3,2],[3,3],[3,3]],F:[2],ex:['ab','a','b','ba','abb','aba'],show:0},
+ {sig:A1,s:'\\{\\, a \\,\\}',d:[[1],[2],[2]],F:[1],ex:['a','aa'],show:0,kit:1,noex:1,t:'Only the word a.'},
+ {sig:A1,s:'\\{\\, a \\,\\}',d:[[1],[2],[2]],F:[1],ex:['a','aa'],show:0,pre:2,noex:1,t:'Only the word a.'},
+ {sig:A1,s:'\\{\\, aa \\,\\}',d:[[1],[2],[3],[3]],F:[2],ex:['aa','a','aaa'],show:0,pre:3,noex:1,t:'Only the word aa.'},
+ {sig:A1,s:'\\{\\, \\varepsilon,\\ aaa \\,\\}',d:[[1],[2],[3],[4],[4]],F:[0,3],ex:['','aaa','a','aa','aaaa'],show:0,noex:1,t:'Either nothing at all (written ε) or the word aaa.'},
+ {sig:A1,s:'\\{\\, \\varepsilon,\\ a,\\ aa,\\ aaa,\\ \\ldots \\,\\}',d:[[0]],F:[0],ex:['','a','aaa'],show:0,noex:1,t:'Any number of a’s, zero included.'},
+ {sig:A1,s:'\\{\\, a^{1},\\ a^{2},\\ a^{3},\\ \\ldots \\,\\}',d:[[1],[1]],F:[1],ex:['a','aaa',''],show:0,noex:1,t:'One or more a’s.'},
+ {sig:A1,s:'\\{\\, a^{2n} \\mid n = 0, 1, 2, \\ldots \\,\\}',d:[[1],[0]],F:[0],ex:['','aa','a','aaa','aaaa'],show:0,t:'An even number of a’s — zero counts too.'},
+ {sig:A2,s:'\\{\\, ab \\,\\}',d:[[1,3],[3,2],[3,3],[3,3]],F:[2],ex:['ab','a','b','ba','abb','aba'],show:0,noex:1,t:'Only the word ab.'},
  {sig:A2,s:'\\{\\, b^{n} \\mid n \\ge 0 \\,\\}',d:[[1,0],[1,1]],F:[0],ex:['','bbb','a','ba','ab'],show:0,t:'Only b’s, any number of them (even none) — never an a.'},
- {sig:A2,s:'\\{\\, u \\mid u \\in \\Sigma^{*} \\,\\}',d:[[0,0]],F:[0],ex:['','a','b','ab','ba','bba'],show:0,t:'Any string at all: every sequence of a’s and b’s, the empty one included.'},
- {sig:A2,s:'\\{\\, a\\,u \\mid u \\in \\Sigma^{*} \\,\\}',d:[[1,2],[1,1],[2,2]],F:[1],ex:['a','ab','b','','ba','aab'],show:0,t:'Any string that starts with a.'},
- {sig:A2,s:'\\{\\, u\\,b \\mid u \\in \\Sigma^{*} \\,\\}',d:[[0,1],[0,1]],F:[1],ex:['b','ab','ba','bba','abab',''],show:0,t:'Any string that ends with b.'},
+ {sig:A2,s:'\\Sigma^{*}',d:[[0,0]],F:[0],ex:['','a','b','ab','ba','bba'],show:0,t:'Any word at all: every sequence of a’s and b’s, the empty one included.'},
+ {sig:A2,s:'\\{\\, a\\,u \\mid u \\in \\Sigma^{*} \\,\\}',d:[[1,2],[1,1],[2,2]],F:[1],ex:['a','ab','b','','ba','aab'],show:0,t:'Any word that starts with a.'},
+ {sig:A2,s:'\\{\\, u\\,b \\mid u \\in \\Sigma^{*} \\,\\}',d:[[0,1],[0,1]],F:[1],ex:['b','ab','ba','bba','abab',''],show:0,t:'Any word that ends with b.'},
  {sig:A2,s:'\\{\\, a\\,u\\,b \\mid u \\in \\Sigma^{*} \\,\\}',d:[[1,3],[1,2],[1,2],[3,3]],F:[2],ex:['ab','aab','abab','a','b','ba','aba'],show:0,t:'Starts with a and ends with b.'},
  {sig:A2,s:'\\{\\, (ab)^{n} \\mid n \\ge 0 \\,\\}',d:[[1,2],[2,0],[2,2]],F:[0],ex:['','ab','abab','aba','abb','ba','aab'],show:0,t:'ab repeated any number of times, including zero times.'},
- {sig:A2,s:'\\{\\, w \\in \\Sigma^{*} \\mid |w|_{a} \\equiv 0 \\pmod{2} \\,\\}',d:[[1,0],[0,1]],F:[0],ex:['','aa','bab','abba','aba','a'],show:0,t:'Any string with an even number of a’s; the b’s don’t matter.'},
- {sig:A2,s:'\\{\\, w \\in \\Sigma^{*} \\mid |w| \\equiv 0 \\pmod{3} \\,\\}',d:[[1,1],[2,2],[0,0]],F:[0],ex:['','aba','ab','bbbbbb','abba'],show:0,t:'Any string whose length is a multiple of 3.'},
+ {sig:A2,s:'\\{\\, w \\in \\Sigma^{*} \\mid |w|_{a} \\text{ even} \\,\\}',d:[[1,0],[0,1]],F:[0],ex:['','aa','bab','abba','aba','a'],show:0,t:'Any word with an even number of a’s; the b’s don’t matter.'},
+ {sig:A2,s:'\\{\\, w \\in \\Sigma^{*} \\mid |w| = 3n,\\ n \\ge 0 \\,\\}',d:[[1,1],[2,2],[0,0]],F:[0],ex:['','aba','ab','bbbbbb','abba'],show:0,t:'Any word whose length is a multiple of 3.'},
  {sig:A2,s:'\\{\\, a^{n} b^{m} \\mid n, m \\ge 0 \\,\\}',d:[[0,1],[2,1],[2,2]],F:[0,1],ex:['','aab','bbb','ba','aba','abab'],show:0,t:'Zero or more a’s followed by zero or more b’s: no a’s after the b’s.'},
  {sig:A2,s:'\\{\\, a^{n} b\\, a^{m} \\mid n, m \\ge 0 \\,\\}',d:[[0,1],[1,2],[2,2]],F:[1],ex:['b','aba','','a','bb','abab'],show:0,t:'Exactly one b, with any number of a’s around it.'},
- {sig:A2,s:'\\{\\, u\\,ab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[2,2]],F:[2],ex:['ab','bab','aabb','','ba','bbaa'],show:0,t:'Any string that contains ab somewhere.'},
- {sig:A2,s:'\\{\\, u\\,aba\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[3,0],[3,3]],F:[3],ex:['aba','aabab','abba','babab','abab'],show:0,t:'Any string that contains aba somewhere.'},
+ {sig:A2,s:'\\{\\, u\\,ab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[2,2]],F:[2],ex:['ab','bab','aabb','','ba','bbaa'],show:0,t:'Any word that contains ab somewhere.'},
+ {sig:A2,s:'\\{\\, u\\,aba\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[3,0],[3,3]],F:[3],ex:['aba','aabab','abba','babab','abab'],show:0,t:'Any word that contains aba somewhere.'},
  {sig:A2,s:'\\{\\, w \\mid |w|_{a} \\equiv 0,\\ |w|_{b} \\equiv 1 \\pmod{2} \\,\\}',d:[[2,1],[3,0],[0,3],[1,2]],F:[1],ex:['b','aab','aba','ab','bb',''],show:0,t:'An even number of a’s and an odd number of b’s.'},
  {sig:A2,s:'\\{\\, w \\mid |w|_{b} \\ge 3 \\,\\}',d:[[0,1],[1,2],[2,3],[3,3]],F:[3],ex:['bbb','babab','bb','abba','bbbb'],show:0,t:'At least three b’s.'},
  {sig:A2,s:'\\{\\, w \\mid w_{1}=w_{3}=w_{5}=\\cdots=a \\,\\}',d:[[1,2],[0,0],[2,2]],F:[0,1],ex:['','a','ab','aba','b','ba','abb'],show:0,t:'Every letter in an odd position (1st, 3rd, 5th, …) is an a; the others can be anything.'},
  {sig:A2,s:'\\{\\, w \\mid |w|_{a} \\ge 2,\\ |w|_{b} \\le 1 \\,\\}',d:[[1,3],[2,4],[2,5],[4,6],[5,6],[5,6],[6,6]],F:[2,5],ex:['aa','aba','baa','aab','a','ab','abb','bab'],show:0,t:'At least two a’s and at most one b.'},
- {sig:A2,s:'\\{\\, w \\mid |w|_{ab} = |w|_{ba} \\,\\}',d:[[1,3],[1,2],[1,2],[4,3],[4,3]],F:[0,1,3],ex:['','a','aba','abba','ab','ba','bab','abab'],show:0,t:'As many ab’s as ba’s inside the string.'},
+ {sig:A2,s:'\\{\\, w \\mid |w|_{ab} = |w|_{ba} \\,\\}',d:[[1,3],[1,2],[1,2],[4,3],[4,3]],F:[0,1,3],ex:['','a','aba','abba','ab','ba','bab','abab'],show:0,t:'As many ab’s as ba’s inside the word.'},
  {sig:A2,s:'\\{\\, w \\mid \\bigl||v|_{a}-|v|_{b}\\bigr| \\le 2 \\text{ for every prefix } v \\text{ of } w \\,\\}',d:[[1,3],[2,0],[5,1],[0,4],[3,5],[5,5]],F:[0,1,2,3,4],ex:['','aab','abab','bbaa','aaa','bbb','aabba','abaaa'],show:0,t:'Reading left to right, the counts of a’s and b’s never drift more than 2 apart.'},
- {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, aa,\\ aaa \\,\\}',d:[[1,4],[2,4],[3,4],[4,4],[4,4]],F:[0,1,4],ex:['','a','aa','aaa','aaaa','b','aab'],show:0,t:'Every string except aa and aaa.'},
- {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, u\\,ab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[2,2]],F:[0,1],ex:['bbaa','','ab','bab','a','ba'],show:0,t:'All strings except those that contain ab.'},
- {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, u\\,aab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[2,0],[2,3],[3,3]],F:[0,1,2],ex:['','ab','aba','baab','aab','aaab','bbaa'],show:0,t:'All strings except those that contain aab.'},
+ {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, aa,\\ aaa \\,\\}',d:[[1,4],[2,4],[3,4],[4,4],[4,4]],F:[0,1,4],ex:['','a','aa','aaa','aaaa','b','aab'],show:0,t:'Every word except aa and aaa.'},
+ {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, u\\,ab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[1,2],[2,2]],F:[0,1],ex:['bbaa','','ab','bab','a','ba'],show:0,t:'All words except those that contain ab.'},
+ {sig:A2,s:'\\Sigma^{*} \\setminus \\{\\, u\\,aab\\,v \\mid u, v \\in \\Sigma^{*} \\,\\}',d:[[1,0],[2,0],[2,3],[3,3]],F:[0,1,2],ex:['','ab','aba','baab','aab','aaab','bbaa'],show:0,t:'All words except those that contain aab.'},
  {sig:A2,s:'\\{\\, a\\,u \\mid |u| \\text{ even} \\,\\} \\cup \\{\\, b\\,u \\mid |u| \\text{ odd} \\,\\}',d:[[1,3],[2,2],[1,1],[4,4],[3,3]],F:[1,4],ex:['a','aba','ba','bb','ab','b','','abab','bab'],show:0,t:'Starts with a and has odd length, or starts with b and has even length.'},
  {sig:A2,s:'\\{\\, w \\mid |w|_{a} \\text{ even} \\,\\} \\cup \\{\\, w \\mid |w|_{b} = 2 \\,\\}',d:[[1,2],[0,3],[3,4],[2,5],[5,6],[4,7],[7,6],[6,7]],F:[0,2,4,5,6],ex:['','aa','bab','abb','a','ab','abbb','aabbb'],show:0,t:'An even number of a’s, or exactly two b’s (or both).'}
 ];
@@ -577,7 +579,7 @@ function render(){
  for(const g of[...gE.children])if(!g.classList.contains('gone')&&!he.has(g.dataset.k))kill(g);
  const I=p.init!=null&&st(p.init);
  ia.style.display=I?'':'none';if(I)ia.setAttribute('d',`M${I.x-R-44},${I.y} L${I.x-R},${I.y}`);
- const has=p.st.length>0,wasPre=root.classList.contains('pre');root.classList.toggle('pre',TUT()&&!has);if(wasPre&&has){setTimeout(()=>sfx('chime'),RM?0:350);setTimeout(()=>sfx('put',3),RM?0:1100)}$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has);$('spg').classList.toggle('off',S.lv<3);
+ const has=p.st.length>0,wasPre=root.classList.contains('pre');root.classList.toggle('pre',TUT()&&!has);if(wasPre&&has){setTimeout(()=>sfx('chime'),RM?0:350);setTimeout(()=>sfx('put',3),RM?0:1100)}$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has);$('spg').classList.toggle('off',TUT()&&!has);
  formal();place();guide();save();
 }
 function formal(){
@@ -650,7 +652,9 @@ function moveGo(){
 }
 function vbtn(){const v=$('verify'),go=won&&canNext();$('rc').classList.toggle('can',!go&&canNext());v.innerHTML=running&&fast>1?STOP:PLAY;v.classList.toggle('lock',(running&&fast>1&&lockStop())||(!running&&TG()&&hk!=='verify'));$('nx').innerHTML=nxBad&&!go?icX:NEXT;$('nx').classList.toggle('bad',nxBad&&!go);$('rc').classList.toggle('go',go)}
 function goNext(){const n=S.lv+1;if(n>=LV.length)return;document.body.classList.add('swap');setTimeout(()=>{goLevel(n);document.body.classList.remove('swap');setTimeout(()=>sfx('chime'),300)},RM?0:540)}
-function clearRun(){if(won){won=false;vbtn()}if(nxBad){nxBad=false;vbtn()}if(running)stop();clearCur();vd.classList.remove('on');last=null;if(res.some(r=>!r.old)){res.forEach(r=>r.old=1);drawRes()}if($('lm').firstChild)initLM();else initCmp();resetList();idleTape()}
+function clearErr(){for(const g of gS.querySelectorAll('.erx'))g.classList.remove('erx')}
+function markErr(r){if(!r||!r.acc)return;const g=gS.querySelector(`.st[data-i="${r.q}"]:not(.gone)`);if(!g)return;clearErr();void g.getBoundingClientRect();g.classList.add('erx');sfx('rej')}
+function clearRun(){clearErr();if(won){won=false;vbtn()}if(nxBad){nxBad=false;vbtn()}if(running)stop();clearCur();vd.classList.remove('on');last=null;if(res.some(r=>!r.old)){res.forEach(r=>r.old=1);drawRes()}if($('lm').firstChild)initLM();else initCmp();resetList();idleTape()}
 const Ms=()=>[...document.querySelectorAll('#rl1 .mord,#rl2 .mord,#lm .lh .mord,#cmp .cM .mord')].filter(e=>e.textContent==='M');
 const cmpM=()=>[...document.querySelectorAll('#cmp .cM .mord')].find(e=>e.textContent==='M');
 function hideM(){for(const m of Ms()){m.style.transition='none';m.style.opacity=0}}
@@ -669,6 +673,7 @@ function flyM(r0){
 function addState(x,y,nc){
  const p=P();if(lvl().max&&p.st.length>=lvl().max){for(const t of p.st)shake(t.i);sfx('rej');return null}const gm=!p.st.length&&gG.querySelector('.gm'),r0=gm&&gm.getBoundingClientRect();if(!nc)commit();let i=0;while(p.st.some(s=>s.i===i))i++;
  p.st.push({i,x,y,f:false});if(p.init==null)p.init=i;if(!nc){sel=null;popK=null}
+ if(lvl().kit&&TUT()&&p.st.length===1){p.st[0].x=x-115;p.st.push({i:1,x:x+115,y,f:false});p.ed=[{a:0,b:1,s:['a']}]}
  if(r0)hideM();sfx('make');clearRun();render();if(r0)flyM(r0);return i;
 }
 function link(a,b,nc){
@@ -829,7 +834,7 @@ document.addEventListener('keydown',ev=>{
 });
 
 /* ---------- tape and execution ---------- */
-let noSpd=false;const spd=()=>noSpd?1:speed;
+let noSpd=false,qk=1,spi=0;const SPS=[1,1,4,8],runsLv={},spd=()=>noSpd?1:speed*qk,qset=x=>{qk=spi?Math.min(x,6,Math.max(1,14/speed)):1};
 const K=1.5,sp=()=>K/(spd()*fast);
 const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
 function tween(ms,f,rid){ms=RM?0:ms*sp();return new Promise(res=>{const t0=performance.now();const k=now=>{if(rid!==RID)return res(false);const t=ms?Math.min(1,(now-t0)/ms):1;f(t);t<1?requestAnimationFrame(k):res(true)};requestAnimationFrame(k)})}
@@ -954,7 +959,7 @@ function verdict(w,r,exp){
  say(t1,mem(w,r.acc,'L(M)'),mem(w,exp,'L'),r.acc===exp?'✓':'✗');
 }
 function stop(){
- RID++;running=false;stepping=false;fast=1;noSpd=false;if(boxOn||BX||MOV)openBox(true);if(stepRes){const f=stepRes;stepRes=null;f()}
+ RID++;running=false;stepping=false;fast=1;noSpd=false;qk=1;if(boxOn||BX||MOV)openBox(true);if(stepRes){const f=stepRes;stepRes=null;f()}
  fx.innerHTML='';gH.innerHTML='';gT.innerHTML='';clearCur();for(const e of document.querySelectorAll('.rd'))e.classList.remove('rd');
  for(const s of(S.p[S.lv]||{st:[]}).st){const g=gS.querySelector(`.st[data-i="${s.i}"]:not(.gone)`);if(g)g.setAttribute('transform',`translate(${s.x},${s.y})`)}
  ui();
@@ -970,8 +975,8 @@ async function go(step){
  if(rid!==RID)return;openBox();const exp=acc(lvl(),w);if(r){verdict(w,r,exp);last={...r,exp};await addRes(w,r.acc,exp,false,r.pt)}running=false;stepping=false;ui();
 }
 $('step').onclick=()=>{if(running&&stepping){if(stepRes)stepRes()}else if(running&&fast===1){stepping=true}else if(!running)go(true)};
-const SPL={1:1,4:2,8:3},nextSpd=()=>speed===1?4:speed===4?8:1;
-function setSpeed(n){speed=n;$('spd').textContent=$('spg').textContent=SPL[n]+'×';$('spg').classList.toggle('x',n>1)}
+function setSpeed(i){spi=i;speed=SPS[i];if(!i)qk=1;$('spd').textContent=$('spg').textContent=(i+1)+'×';$('spg').classList.toggle('x',i>0)}
+const nextSpd=()=>(spi+1)%SPS.length;
 $('spd').onclick=()=>setSpeed(nextSpd());
 $('spg').onclick=()=>{setSpeed(nextSpd());sfx('key')};
 $('und').onclick=doUndo;
@@ -1015,32 +1020,35 @@ async function verify(){
  stop();$('top').classList.remove('tip');const rid=++RID;running=true;fast=1.25;learn('verify');last=null;ui();res=[];drawRes();initLM();$('cmp').className='on';initCmp();win.blur();
  const D=lvl(),p=P(),ch=check(p,D);
  if(ch.noInit){say('','q_0\\ ?','','✗');running=false;fast=1;ui();return}
+ clearErr();const rn=runsLv[S.lv]||0;runsLv[S.lv]=rn+1;qset(rn?2.4:1);
  if(!await closeBox(rid))return;
  const base=new Set(D.ex),ext=[...enumL(p,5)];if(ch.ce!=null)ext.push(ch.ce);const T=[...new Set([...baseT(D),...ext])].sort(slx);
- ch.T=T;if(!await showL(rid,ch))return;
+ ch.T=T;if(!await showL(rid,ch,rn>0&&spi>0))return;
  if(!await syncList(T,rid))return;
  let ceR=null,stopped=false;const tlr=$('tlr');
  for(let ix=0;ix<T.length;ix++){const w=T[ix],it=[...tlr.children].find(t=>t.dataset.w===w);
+  qset(w===ch.ce?1:(rn?2.6:1)*(1+Math.max(0,ix-2)*.45));
   roll(ix);it.classList.add('in','cur');
   if(!await pause(380,rid))return;
   tapeIdle=false;
   fast=base.has(w)?1.25:2.2;const r=await play(w,rid,null,it.getBoundingClientRect());fast=1.25;if(!r||rid!==RID)return;it.classList.remove('cur');it.classList.add('done',r.acc?'ok':'no');
   const e=acc(D,w);verdict(w,r,e);const bad=r.acc!==e;if(bad){ch.ce=w;ch.exp=e;ceR={...r,exp:e}}await addRes(w,r.acc,e,bad,r.pt);
-  if(bad){it.classList.add('ce');if(!await pause(700,rid))return;stopped=true;break}
+  if(bad){it.classList.add('ce');markErr(r);if(!await pause(700,rid))return;stopped=true;break}
   if(!await pause(420,rid))return;
  }
- listShown=true;revealed[S.lv]=1;clearCur();idleTape();roll(0);
+ qset(rn?2:1);listShown=true;revealed[S.lv]=1;clearCur();idleTape();roll(0);
  if(!stopped){await completeLM(p,ch,rid);if(rid!==RID)return}openBox();
- await matchLM(ch,rid);if(rid!==RID)return;
+ await matchLM(ch,rid);if(rid!==RID)return;if(!ch.ok)markErr(ceR);
  if(ch.ok){
   won=true;const n=p.st.length,m=minN(D);S.done[S.lv]=Math.min(S.done[S.lv]||99,n);
   say('','L(M)=L',n>m?`|Q|=${n},\\ |Q|_{\\min}=${m}`:'','∎');
+  setTimeout(()=>{if(won&&!S.view){applyView();sfx('put',4)}},RM?0:700);
   nav();for(const x of p.st)if(x.f)fireF(x.i);setTimeout(()=>{if(!running)clearCur()},900);
  }else{
   last=ceR;
   say('',mem(ch.ce,!ch.exp,'L(M)'),mem(ch.ce,ch.exp,'L'),'✗');
  }
- tutRan[S.lv]=1;running=false;fast=1;ui();save();
+ tutRan[S.lv]=1;running=false;fast=1;qk=1;ui();save();
  setTimeout(()=>{if(!running&&document.activeElement!==win){clearCur();idleTape()}},1400);
 }
 $('verify').onclick=verify;$('nx').onclick=()=>{if(canNext())goNext();else if(!running){const n=$('nx');n.classList.remove('nope');void n.offsetWidth;n.classList.add('nope');sfx('no')}};
@@ -1073,8 +1081,8 @@ function baseT(D){if(D._bt)return D._bt;const lv=LV.indexOf(D),set=new Set(D.ex)
  let seed=lv*7919+17;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  for(let g=0;set.size<N&&g<600;g++){const L=4+Math.floor(rnd()*4);let w='';for(let i=0;i<L;i++)w+=D.sig[Math.floor(rnd()*D.sig.length)];if(set.has(w))continue;const[a,r]=cnt();if(!A.length||!Rj.length||(isA(w)?a<=r+1:r<=a+1))set.add(w)}
  return D._bt=[...set].sort(slx)}
-const revealed={};const listVis=()=>!(TUT()&&!revealed[S.lv]);
-function tiEl(w,show){const d=document.createElement('div');d.className='ti'+(show?' in':'');d.dataset.w=w;if(!w)d.dataset.tip='ε: the empty string';d.innerHTML=w?[...w].map(c=>`<span class="c">${c}</span>`).join(''):'<span class="c e">ε</span>';return d}
+const revealed={};const listVis=()=>!(S.lv===0&&!S.done[0]&&!revealed[0]);
+function tiEl(w,show){const d=document.createElement('div');d.className='ti'+(show?' in':'');d.dataset.w=w;if(!w)d.dataset.tip='ε: the empty word';d.innerHTML=w?[...w].map(c=>`<span class="c">${c}</span>`).join(''):'<span class="c e">ε</span>';return d}
 function buildList(T){const r=$('tlr'),v=listVis();r.innerHTML='';for(const w of T)r.append(tiEl(w,v));roll(0,true)}
 function roll(){}
 function resetList(){const r=$('tlr'),b=new Set(baseT(lvl()));let ch=false;for(const t of[...r.children]){if(!b.has(t.dataset.w)){t.remove();continue}if(t.classList.contains('done')||t.classList.contains('cur')){t.classList.remove('done','ok','no','cur','ce');ch=true}}if(ch||r.style.transform)roll(0)}
@@ -1088,7 +1096,7 @@ function initLM(){
  tex(lm.querySelector('.lh'),'L(M)=');alignLM();
 }
 const td=w=>w?w.replace(/(.)\1{3,}/g,(m,c)=>`${c}^{${m.length}}`):'\\varepsilon';
-function lmEl(w,dots){const x=document.createElement('span');x.className='lx';if(w==='')x.dataset.tip='ε: the empty string';if(dots){x.dataset.dots=1;tex(x,'\\ldots')}else{x.dataset.w=w;tex(x,td(w))}return x}
+function lmEl(w,dots){const x=document.createElement('span');x.className='lx';if(w==='')x.dataset.tip='ε: the empty word';if(dots){x.dataset.dots=1;tex(x,'\\ldots')}else{x.dataset.w=w;tex(x,td(w))}return x}
 function setHTML(el,ws,more){el.innerHTML='<span class="lbr">{</span><span class="ls"></span><span class="lbr">}</span>';const ls=el.querySelector('.ls');for(const w of ws)ls.append(lmEl(w));if(more)ls.append(lmEl(null,1))}
 function enumRef(D,max){const out=[];let layer=[''];for(let n=0;n<=11&&out.length<max;n++){for(const w of layer){if(acc(D,w)){out.push(w);if(out.length>=max)break}}layer=layer.flatMap(w=>D.sig.map(c=>w+c))}return out}
 function refInf(D){const n=D.d.length;let layer=[''];for(let k=0;k<2*n&&layer.length;k++){if(k>=n&&layer.some(w=>acc(D,w)))return true;layer=layer.flatMap(w=>D.sig.map(c=>w+c));if(layer.length>4096)return true}return false}
@@ -1147,7 +1155,9 @@ async function completeLM(p,ch,rid){
  if(more&&!ls.querySelector('[data-dots]')){const d=lmEl(null,1);ls.append(d);
   const W=!pumped[S.lv]&&!RM&&pumpWit(p);if(W){pumped[S.lv]=1;d.style.opacity=0;if(!await pause(250,rid))return;if(!await pumpAnim(p,W,d,rid))return}}
 }
-async function showL(rid,ch){const lang=$('lang'),lm=$('lm'),lc=$('lc'),D=lvl();lc.innerHTML='<span class="lw"><span class="pf lcl"></span><span class="lcs"></span></span>';tex(lc.querySelector('.lcl'),'L=');tex(lc.querySelector('.lcs'),D.s);lc.style.opacity=0;lc.classList.add('on');alignLabels();
+async function showL(rid,ch,quick){const lang=$('lang'),lm=$('lm'),lc=$('lc'),D=lvl();lc.innerHTML='<span class="lw"><span class="pf lcl"></span><span class="lcs"></span></span>';tex(lc.querySelector('.lcl'),'L=');tex(lc.querySelector('.lcs'),D.s);lc.style.opacity=0;lc.classList.add('on');alignLabels();
+  const fill=l=>{const TT=new Set(ch&&ch.T||enumRef(D,5)),ws=[...TT].filter(w=>acc(D,w)).sort(slx),more=refInf(D)||enumRef(D,40).some(w=>!TT.has(w));setHTML(l,ws,more)};
+  if(quick){fill(lc.querySelector('.lcs'));alignLabels();lc.style.opacity='';return true}
   const a=[...lc.querySelectorAll('.mrel')].find(e=>e.textContent==='='),b=lm.querySelector('.lh .mrel');
   const on=lang.querySelector('.vw.on')||lang.firstChild,src=on.dataset.v==='n'?on:on.querySelector('.katex'),fr=src.getBoundingClientRect(),to=lc.getBoundingClientRect(),cl=src.cloneNode(true);
   cl.style.cssText=`position:fixed;left:${fr.left}px;top:${fr.top}px;width:${fr.width}px;font-size:${getComputedStyle(src).fontSize};margin:0;transform-origin:0 0;z-index:9;pointer-events:none`;document.body.append(cl);
@@ -1157,7 +1167,7 @@ async function showL(rid,ch){const lang=$('lang'),lm=$('lm'),lc=$('lc'),D=lvl();
   if(!await pause(450,rid))return false;
   const lcs=lc.querySelector('.lcs');lcs.style.transition='opacity .35s';lcs.style.opacity=0;
   if(!await pause(260,rid))return false;
-  {const TT=new Set(ch&&ch.T||enumRef(D,5)),ws=[...TT].filter(w=>acc(D,w)).sort(slx),more=refInf(D)||enumRef(D,40).some(w=>!TT.has(w));setHTML(lcs,ws,more)}lcs.style.opacity='';sfx('put',3);
+  fill(lcs);lcs.style.opacity='';sfx('put',3);
   if(!await pause(700,rid))return false;return true}
 async function matchLM(ch,rid){noSpd=true;try{return await matchLM0(ch,rid)}finally{noSpd=false}}
 async function matchLM0(ch,rid){
@@ -1201,19 +1211,20 @@ function nav(){
 }
 $('nav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)goLevel(+b.dataset.l)});
 function expL(D){const T=new Set(baseT(D)),ws=[...T].filter(w=>acc(D,w)).sort(slx),more=refInf(D)||enumRef(D,40).some(w=>!T.has(w));return 'L=\\{\\,'+ws.map(td).join(',\\ ')+(more?',\\ \\ldots':'')+'\\,\\}'}
-function applyView(){const D=lvl(),lg=$('lang'),av={m:1,e:!D.noex,n:!!D.t},want=S.view||'m',v=av[want]?want:'m';
+function fitNat(){const v=$('lang').querySelector('[data-v="n"]'),t=v&&v.querySelector('.nt');if(!t)return;t.style.fontSize='';const w=v.scrollWidth,av=innerWidth-2*(Math.max(110,$('sub').offsetWidth)+48);if(w>av)t.style.fontSize=Math.max(13,25*av/w).toFixed(1)+'px'}
+function applyView(){const D=lvl(),lg=$('lang'),av={m:1,e:!D.noex,n:!!D.t},dn=S.done[S.lv]!=null,want=S.view||(dn?'m':'n'),v=av[want]?want:'m',cap=!S.view&&dn&&av.n;
  for(const d of lg.children)d.classList.toggle('on',d.dataset.v===v);
- for(const b of $('vsel').children){b.classList.toggle('on',b.dataset.v===want);b.disabled=!av[b.dataset.v];b.setAttribute('aria-pressed',b.dataset.v===want)}
+ for(const b of $('vsel').children){b.classList.toggle('on',b.dataset.v===v);b.disabled=!av[b.dataset.v];b.setAttribute('aria-pressed',b.dataset.v===v)}
  const tp=$('ltip');tp.innerHTML='';
- if(S.hints){for(const k of['m','e','n'])if(k!==v&&av[k]){const x=document.createElement('span');if(k==='n'){x.className='tt';x.textContent='“'+D.t+'”'}else{x.className='tx';tex(x,k==='m'?'L='+D.s:expL(D))}tp.append(x)}}
- lg.classList.toggle('has',!!tp.firstChild);$('vsel').classList.toggle('off',!(D.t&&!D.noex));$('hnt').textContent='hints: '+(S.hints?'on':'off')}
+ for(const k of['m','e','n'])if(k!==v&&av[k]&&(cap?k==='n':S.hints)){const x=document.createElement('span');if(k==='n'){x.className='tt';x.textContent='“'+D.t+'”'}else{x.className='tx';tex(x,k==='m'?'L='+D.s:expL(D))}tp.append(x)}
+ $('top').classList.toggle('cap',cap);lg.classList.toggle('has',!cap&&!!tp.firstChild);$('vsel').classList.toggle('off',!(D.t&&!D.noex));$('hnt').textContent='hints: '+(S.hints?'on':'off')}
 function spec(){
  const D=lvl(),lg=$('lang');root.classList.toggle('dig',D.sig.some(c=>/\d/.test(c)));lg.innerHTML='<div class="vw" data-v="m"></div><div class="vw" data-v="e"></div><div class="vw" data-v="n"></div>';
  const[vm,ve,vn]=lg.children;tex(vm,'L='+D.s,true);if(!D.noex)tex(ve,expL(D),true);if(D.t){vn.innerHTML='<span class="nk"></span><span class="nt"></span>';tex(vn.firstChild,'L=',true);vn.lastChild.textContent='“'+D.t+'”'}
- applyView();$('top').classList.remove('tip');tex($('rl1'),'w\\in L(M)');tex($('rl2'),'w\\notin L(M)');
+ applyView();$('sub').style.visibility=D.sig.length>1?'':'hidden';$('top').classList.remove('tip');tex($('rl1'),'w\\in L(M)');tex($('rl2'),'w\\notin L(M)');
 tex($('minq'),`\\#Q_{\\min}=${Math.max(1,minN(D))}`);
  const parts=[`\\Sigma=\\{${D.sig.length?D.sig.join(','):'\\;'}\\}`];
- const sub=$('sub');sub.innerHTML=parts.map(()=>'<span></span>').join('');[...sub.children].forEach((s,i)=>tex(s,parts[i]));
+ const sub=$('sub');sub.innerHTML=parts.map(()=>'<span></span>').join('');[...sub.children].forEach((s,i)=>tex(s,parts[i]));fitNat();
 }
 function goLevel(i){
  listShown=false;nxBad=false;msel=new Set();$('lc').className='';$('lc').innerHTML='';$('lc').style.transform='';$('lxm').classList.remove('on');{const L=$('lines');L.classList.remove('moved');L.style.left=L.style.right=''}for(const k in BD)delete BD[k];const seed=!S.p[i];won=false;gp=null;gt=null;gSig='';stop();S.lv=i;undo=[];redo=[];sel=null;popK=null;last=null;gS.innerHTML='';gE.innerHTML='';res=[];drawRes();$('lm').className='';$('lm').innerHTML='';$('lm').style.left='';$('cmp').className='on';initCmp();
@@ -1222,10 +1233,11 @@ function goLevel(i){
  if(seed&&LV[i].pre){const W=board.clientWidth,H=board.clientHeight,p=P();p.st=LV[i].pre===2?[{i:0,x:W/2-130,y:H/2,f:false},{i:1,x:W/2+130,y:H/2,f:false}]:LV[i].pre===3?[{i:0,x:W/2-260,y:H/2,f:false},{i:1,x:W/2-40,y:H/2,f:false}]:[{i:0,x:W/2-170,y:H/2,f:false}];p.init=0;p.ed=LV[i].pre===3?[{a:0,b:1,s:['a']}]:[]}
  spec();nav();win.value='';idleTape();vd.classList.remove('on');render();
 }
-const ro=new ResizeObserver(()=>{fit();render();if(BX){BX=boxRect(compOf(P()));placeMach()}shiftTape(tk,true);if($('lm').firstChild){$('lm').style.left='';alignLM()}if(won)moveGo()});ro.observe(board);
+document.fonts&&document.fonts.ready.then(()=>fitNat());
+const ro=new ResizeObserver(()=>{fit();fitNat();render();if(BX){BX=boxRect(compOf(P()));placeMach()}shiftTape(tk,true);if($('lm').firstChild){$('lm').style.left='';alignLM()}if(won)moveGo()});ro.observe(board);
 window.__T={LV,acc,check,minN,pumpWit,infinite,P,baseT};
 function start(data){
- try{const s=data&&data.p?data:JSON.parse(localStorage.getItem('automi-v4')||'null');if(s){S.night=!!s.night;S.mute=!!s.mute;S.nofx=!!s.nofx;S.view=s.view||'m';S.hints=!!s.hints}}catch(e){}
+ try{const s=data&&data.p?data:JSON.parse(localStorage.getItem('automi-v4')||'null');if(s){S.night=!!s.night;S.mute=!!s.mute;S.nofx=!!s.nofx;S.view=null;S.hints=!!s.hints}}catch(e){}
  root.classList.toggle('night',!!S.night);$('snd').classList.toggle('on',!S.mute);$('snd').setAttribute('aria-pressed',String(!S.mute));$('sfx').classList.toggle('on',!S.nofx);$('sfx').setAttribute('aria-pressed',String(!S.nofx));
  goLevel(0);
 }
