@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-23T15:00 twin-drums">
+<meta name="build" content="2026-12-23T16:30 drum-drag">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -115,7 +115,7 @@ html:not(.det) #rows{display:none}
 #board{position:relative;flex:1;min-height:0;transition:opacity .35s}
 #svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 #lines{display:none!important}
-.drum{position:relative;width:220px;height:260px}
+.drum{position:relative;width:220px;height:260px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}html.dgrab,html.dgrab *{cursor:grabbing!important}
 .drum::before,.drum::after{content:"";position:absolute;top:0;bottom:0;border-left:1.2px solid var(--ink);opacity:.3;-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent)}
 .drum::before{left:0}.drum::after{right:0}
 .dr{position:absolute;left:0;right:0;top:50%;height:50px;margin-top:-25px;display:flex;align-items:center;justify-content:center;font:italic 28px/1 KaTeX_Math,serif;letter-spacing:.1em;will-change:transform,opacity;pointer-events:none}
@@ -292,8 +292,8 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vsel" role="group" aria-label="how L is shown"><button data-v="m" aria-label="set-builder notation"></button><button data-v="e" aria-label="expanded"></button><button data-v="n" aria-label="in words"><span class="na">Aa</span></button></div>
 </section>
 <div id="prow"><button id="verify" class="ic off" aria-label="check whether L(M) = L"></button></div>
-<div id="tl"><div class="drum" id="dml" data-tip="The test words: one notch each."></div></div>
-<div id="rc"><div id="dhd" aria-live="polite"></div><div class="drum" id="dmr" data-tip="What must come out: an outline for every word that should pass."></div><div id="lines"><div id="lm" data-tip="L(M): the words your machine M accepts."></div><div id="lc"></div><div id="lxm" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 4L22 22M22 4L4 22" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></div></div><button id="nx" class="ic" aria-label="next level"></button><div id="ccol"><div id="cmp"></div></div><span id="clink"></span></div>
+<div id="tl"><div class="drum" id="dml"></div></div>
+<div id="rc"><div id="dhd" aria-live="polite"></div><div class="drum" id="dmr"></div><div id="lines"><div id="lm" data-tip="L(M): the words your machine M accepts."></div><div id="lc"></div><div id="lxm" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 4L22 22M22 4L4 22" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></div></div><button id="nx" class="ic" aria-label="next level"></button><div id="ccol"><div id="cmp"></div></div><span id="clink"></span></div>
 <div id="res"><div id="rows"><div class="rr"><span class="rl" id="rl1"></span><span class="rs" id="rin"></span></div><div class="rr"><span class="rl" id="rl2"></span><span class="rs" id="rout"></span></div></div></div>
 </header>
 <main id="board">
@@ -307,7 +307,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-23 · 15:00 · twin-drums</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-23 · 16:30 · drum-drag</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -456,8 +456,9 @@ function sfx(k,i){
  if(k==='ask'){voice(hz(74),t,.02,.6,1.2,.05,'sine');voice(hz(79),t+.12,.02,.5,1.2,.05,'sine')}
  if(k==='eq')[62,69,74,78,81,86].forEach((m,j)=>voice(hz(m),t+j*.04,.02,.8,2.2,.05,'sine'));
  if(k==='neq'){voice(hz(74),t,.01,.3,1.4,.07,'triangle');voice(hz(75),t+.02,.01,.3,1.4,.07,'triangle');voice(hz(50),t+.25,.01,0,1.6,.09,'triangle')}
- if(k==='dclick'){const v=i||1;nz(t,.011,3400,7,.13*v);nz(t+.003,.018,1750,5,.06*v)}
- if(k==='djam'){nz(t,.014,2600,6,.17);nz(t+.07,.014,2100,6,.14);nz(t+.004,.03,820,3,.08)}
+ if(k==='dclick'){const v=i||1,r=.96+Math.random()*.08;nz(t,.005,5600,2.5,.11*v);voice(2950*r,t,.0008,0,.03,.03*v,'sine');voice(4420*r,t,.0008,0,.018,.014*v,'sine')}
+ if(k==='dtick'){const r=.92+Math.random()*.16;nz(t,.0035,6400,3,.05);voice(3600*r,t,.0006,0,.014,.012,'sine')}
+ if(k==='djam'){nz(t,.012,3000,5,.16);nz(t+.065,.012,2500,5,.13);voice(2100,t,.001,0,.05,.03,'triangle');voice(1750,t+.065,.001,0,.05,.025,'triangle')}
  if(k==='bump')voice(hz(50),t,.01,0,1.6,.09,'triangle');
  if(k==='trin'){voice(hz(74),t,.01,.3,1.4,.07,'triangle');voice(hz(75),t+.02,.01,.3,1.4,.07,'triangle')}
  if(k==='rod'){const d=Math.max(.2,i||.7),n=10;for(let j=0;j<n;j++){const tj=t+d*j/n;nz(tj,.01,2600-j*110,5,.06);nz(tj+.002,.02,520-j*14,3,.04)}}
@@ -880,12 +881,13 @@ function placeMach(){if(!BX)return;const b=$('mbox'),t=tapeEl.getBoundingClientR
  const rx=t.left+hX,ry0=BX.y+BX.h,ry1=t.top+t.height/2-34-16,r=$('rod');r.setAttribute('x1',rx);r.setAttribute('x2',rx);r.setAttribute('y1',ry0);r.setAttribute('y2',ry0+(ry1-ry0)*rodK)}
 async function closeBox(rid){const p=P();if(p.init==null||RM)return true;const C=compOf(p);
  for(const g of gS.children)g.classList.toggle('out',!C.has(+g.dataset.i));for(const g of gE.children){const[a]=g.dataset.k.split('-').map(Number);g.classList.toggle('out',!C.has(a))}
- BX=boxRect(C);rodK=0;const sv=$('mach'),b=$('mbox');sv.style.display='';placeMach();shiftTape(tk,true);const L=b.getTotalLength();b.style.strokeDasharray=L;b.style.strokeDashoffset=L;$('mlab').style.opacity=0;
+ BX=boxRect(C);rodK=0;const sv=$('mach'),b=$('mbox');sv.style.display='';const SX0=new DOMMatrix(getComputedStyle(strip).transform).m41,glide=u=>{const tx=headX()-(tk+.5)*CW;strip.style.transition='none';strip.style.transform=`translateX(${Math.round(SX0+(tx-SX0)*u)}px)`;head.style.left=headX()+'px'};placeMach();head.style.opacity=0;const L=b.getTotalLength();b.style.strokeDasharray=L;b.style.strokeDashoffset=L;$('mlab').style.opacity=0;
  sfx('pack',.7*sp());if(!await tween(700,t=>{const u=ease(t);b.style.strokeDashoffset=L*(1-u);$('mlab').style.opacity=Math.max(0,(t-.6)/.4)},rid))return false;
  {const sr=svg.getBoundingClientRect(),tr=tapeEl.getBoundingClientRect(),dx=Math.round(innerWidth/2-(BX.x+BX.w/2));let dy=Math.round(innerHeight/2-(BX.y+BX.h/2));dy=Math.max(dy,sr.top+8-BX.y);dy=Math.min(dy,tr.top+tr.height/2-110-(BX.y+BX.h));if(BX.y+dy<sr.top+8)dy=Math.round(sr.top+8-BX.y);
   if(Math.abs(dx)>4||Math.abs(dy)>4){commit();MOV=[...C].map(i=>st(i)).filter(Boolean).map(t=>({s:t,x:t.x,y:t.y}));const bx0=BX.x,by0=BX.y;sfx('whoosh',.65*sp());
   if(!await tween(650,t=>{const u=ease(t);for(const m of MOV){m.s.x=m.x+dx*u;m.s.y=m.y+dy*u}BX.x=bx0+dx*u;BX.y=by0+dy*u;render();placeMach()},rid))return false}}
- {const tr=tapeEl.getBoundingClientRect(),up=Math.round(Math.min(0,BX.y+BX.h+110-(tr.top+tr.height/2)));if(up<-4){const row=$('trow');row.style.transition='none';TUP=up;sfx('whoosh',.5*sp());if(!await tween(520,t=>{row.style.transform=`translateY(${up*ease(t)}px)`;placeMach()},rid))return false}}
+ {const tr=tapeEl.getBoundingClientRect(),up=Math.round(Math.min(0,BX.y+BX.h+110-(tr.top+tr.height/2)));if(up<-4){const row=$('trow');row.style.transition='none';TUP=up;sfx('whoosh',.5*sp());if(!await tween(520,t=>{row.style.transform=`translateY(${up*ease(t)}px)`;placeMach();glide(ease(t))},rid))return false}
+  else if(Math.abs(headX()-(tk+.5)*CW-SX0)>2&&!await tween(420,t=>glide(ease(t)),rid))return false}
  placeMach();shiftTape(tk,true);
  sfx('rod',.45*sp());if(!await tween(450,t=>{rodK=ease(t);placeMach()},rid))return false;rodK=1;boxOn=true;placeMach();head.style.opacity=1;head.classList.remove('snap');void head.offsetWidth;head.classList.add('snap');sfx('cliclick');return true}
 async function openBox(inst){if(!BX&&!boxOn&&!MOV&&!TUP)return;boxOn=false;const b=$('mbox'),sv=$('mach'),M=MOV;MOV=null,
@@ -1046,7 +1048,7 @@ async function verify(){
  clearErr();const rn=runsLv[S.lv]||0;runsLv[S.lv]=rn+1;qset(rn?2.4:1);
  if(!await closeBox(rid))return;
  const base=new Set(D.ex),ext=[...enumL(p,5)];if(ch.ce!=null)ext.push(ch.ce);const T=[...new Set([...baseT(D),...ext])].sort(slx);
- ch.T=T;drumBuild(T);
+ ch.T=T;drumBuild(T,true);
  let ceR=null,stopped=false;
  for(let ix=0;ix<T.length;ix++){const w=T[ix];
   qset(w===ch.ce?1:(rn?2.6:1)*(1+Math.max(0,ix-2)*.45));
@@ -1114,15 +1116,25 @@ const dLab=w=>w?[...w].map(c=>`<span>${c}</span>`).join(''):'ε';
 function drumBuild(T,keep){const D=lvl(),seen=listVis()?' seen':'';DROWS=[...T];if(dMore(D,T))DROWS.push(null);DDIRTY=false;
  $('dml').innerHTML=DROWS.map(w=>`<div class="dr${seen}"${w===''?' data-tip="ε: the empty word"':''}><span>${w==null?'…':dLab(w)}</span></div>`).join('')+'<div class="dwin"></div>';
  $('dmr').innerHTML=DROWS.map(w=>`<div class="dr${seen}">${w==null?'<span class="slot more">…</span>':acc(D,w)?`<span class="slot">${dLab(w)}</span>`:''}</div>`).join('')+'<div class="dwin"></div>';
- for(const d of[$('dml'),$('dmr')])d.classList.remove('jam');setDrum(keep?Math.min(DP,DROWS.length-1):0)}
+ for(const d of[$('dml'),$('dmr')])d.classList.remove('jam');++DTK;setDrum(keep?Math.min(DP,DROWS.length-1):0);DQ=Math.round(DP*3)}
 function setDrum(p){DP=p;for(const id of['dml','dmr'])[...$(id).querySelectorAll('.dr')].forEach((r,j)=>{const th=(j-p)*.44;if(Math.abs(th)>1.5){r.style.opacity=0;return}const c=Math.cos(th);r.style.opacity=(c*c).toFixed(3);r.style.transform=`translateY(${(118*Math.sin(th)).toFixed(1)}px) scaleY(${c.toFixed(3)})`})}
-async function rollD(i,rid){const p0=DP,c1=1.5,c3=c1+1,far=Math.abs(i-p0)>1.5;let last=Math.round(p0);CURI=i;DDIRTY=true;
- if(Math.abs(i-p0)>.01&&!RM){if(!await tween(far?720:400,t=>{const u=far?ease(t):1+c3*(t-1)**3+c1*(t-1)**2,p=p0+(i-p0)*u;setDrum(p);if(far&&Math.round(p)!==last){last=Math.round(p);sfx('dclick',.5)}},rid))return false;sfx('dclick')}
- setDrum(i);for(const id of['dml','dmr']){const r=$(id).children[i];r&&r.classList.add('seen');const w=$(id).querySelector('.dwin');w.classList.remove('tk');void w.offsetWidth;w.classList.add('tk')}return true}
+let DTK=0,DQ=0,DTL=0;
+function dTick(p){const q=Math.round(p*3);if(q===DQ)return;DQ=q;const n=performance.now();if(n-DTL<14&&q%3)return;DTL=n;sfx(q%3?'dtick':'dclick',q%3?1:.8)}
+function drumSpin(i,ms,quiet){const id=++DTK,p0=DP,t0=performance.now();if(RM||Math.abs(i-p0)<.01){setDrum(i);DQ=Math.round(i*3);return}
+ const f=n=>{if(id!==DTK)return;const t=Math.min(1,(n-t0)/ms),p=p0+(i-p0)*(1-(1-t)**3);setDrum(t<1?p:i);if(quiet)DQ=Math.round(p*3);else dTick(t<1?p:i);if(t<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+async function rollD(i,rid){++DTK;const p0=DP,c1=1.5,c3=c1+1,far=Math.abs(i-p0)>1.5;CURI=i;DDIRTY=true;
+ if(Math.abs(i-p0)>.01){if(RM)sfx('dclick');else if(!await tween(far?Math.min(1100,420+Math.abs(i-p0)*70):400,t=>{const u=far?ease(t):1+c3*(t-1)**3+c1*(t-1)**2,p=p0+(i-p0)*u;setDrum(p);dTick(p)},rid))return false}
+ setDrum(i);DQ=Math.round(i*3);for(const id of['dml','dmr']){const r=$(id).children[i];r&&r.classList.add('seen');const w=$(id).querySelector('.dwin');w.classList.remove('tk');void w.offsetWidth;w.classList.add('tk')}return true}
+for(const id of['dml','dmr']){const d=$(id);let g=null;const last=()=>Math.max(0,DROWS.length-1);
+ d.addEventListener('pointerdown',e=>{if(running||e.button)return;++DTK;g={y:e.clientY,p:DP};try{d.setPointerCapture(e.pointerId)}catch(_){}root.classList.add('dgrab');e.preventDefault();e.stopPropagation()});
+ d.addEventListener('pointermove',e=>{if(!g)return;if(running){g=null;root.classList.remove('dgrab');return}const n=last();let p=g.p-(e.clientY-g.y)/52;if(p<0)p/=3;if(p>n)p=n+(p-n)/3;p=Math.max(-.45,Math.min(n+.45,p));setDrum(p);dTick(p)});
+ const up=()=>{if(!g)return;g=null;root.classList.remove('dgrab');if(!running)drumSpin(Math.max(0,Math.min(last(),Math.round(DP))),180)};
+ d.addEventListener('pointerup',up);d.addEventListener('pointercancel',up);
+ d.addEventListener('wheel',e=>{e.preventDefault();if(running||g||!e.deltaY)return;drumSpin(Math.max(0,Math.min(last(),Math.round(DP)+Math.sign(e.deltaY))),170)},{passive:false})}
 const dWin=id=>$(id).querySelector('.dwin').getBoundingClientRect();
 function dJam(){for(const d of[$('dml'),$('dmr')]){d.classList.remove('jam');void d.offsetWidth;d.classList.add('jam')}sfx('djam')}
 function buildList(T){drumBuild(T)}
-function resetList(){if(DDIRTY||DROWS.length!==baseT(lvl()).length+(dMore(lvl(),baseT(lvl()))?1:0))drumBuild(baseT(lvl()))}
+function resetList(){if(DDIRTY||DROWS.length!==baseT(lvl()).length+(dMore(lvl(),baseT(lvl()))?1:0)){drumBuild(baseT(lvl()),true);drumSpin(0,520,true)}}
 function alignLabels(){const a=$('lm').querySelector('.lh'),b=$('lc').querySelector('.lcl');if(!a)return;a.style.minWidth='';if(b)b.style.minWidth='';if(!b)return;const w=Math.max(a.offsetWidth,b.scrollWidth);a.style.minWidth=b.style.minWidth=w+'px'}
 function initLM(){
  initCmp();{const c=$('lc');c.style.transition=c.style.transform=''}$('lxm').classList.remove('on');{const L=$('lines');L.classList.remove('moved');L.style.left=L.style.right=''}$('lc').className='';$('lc').innerHTML='';const lm=$('lm');lm.style.left='';lm.innerHTML='<span class="lw"><span class="lh"></span><span class="lbr">{</span><span class="ls"></span><span class="lbr">}</span></span>';
