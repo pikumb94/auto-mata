@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-22T20:00 quoted-letters">
+<meta name="build" content="2026-12-23T09:30 tape-under-M">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -292,7 +292,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-22 · 20:00 · quoted-letters</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-23 · 09:30 · tape-under-M</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -857,7 +857,7 @@ function boxRect(C){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const add=r=>{if(!r.width&
  for(const g of gS.querySelectorAll('.st:not(.gone)'))if(C.has(+g.dataset.i))add(g.querySelector('.o').getBoundingClientRect()),add(g.querySelector('.fo').getBoundingClientRect());
  for(const g of gE.querySelectorAll('.ed:not(.gone)')){const[a,b]=g.dataset.k.split('-').map(Number);if(C.has(a)&&C.has(b))add(g.querySelector('.ln').getBoundingClientRect()),add(g.querySelector('.el').getBoundingClientRect())}
  add(ia.getBoundingClientRect());{const p=P(),I=p.init!=null&&st(p.init);if(I){const o=vp(I.x-R-44,I.y);add({left:o.x-48,right:o.x+48,top:o.y-34,bottom:o.y,width:96,height:34})}}const m=30;return{x:x0-m,y:y0-m-14,w:x1-x0+2*m,h:y1-y0+2*m+14}}
-let rodK=0,BX=null,MOV=null;
+let rodK=0,BX=null,MOV=null,TUP=0;const tapeDown=()=>{TUP=0;const r=$('trow');r.style.transition='none';r.style.transform='';void r.offsetWidth;r.style.transition=''};
 function placeMach(){if(!BX)return;const b=$('mbox'),t=tapeEl.getBoundingClientRect(),cx=BX.x+BX.w/2;hX=Math.max(70,Math.min(t.width-70,cx-t.left));
  b.setAttribute('x',BX.x);b.setAttribute('y',BX.y);b.setAttribute('width',BX.w);b.setAttribute('height',BX.h);const m=$('mlab');m.setAttribute('x',BX.x+16);m.setAttribute('y',BX.y+32);
  const rx=t.left+hX,ry0=BX.y+BX.h,ry1=t.top+t.height/2-34-16,r=$('rod');r.setAttribute('x1',rx);r.setAttribute('x2',rx);r.setAttribute('y1',ry0);r.setAttribute('y2',ry0+(ry1-ry0)*rodK)}
@@ -865,17 +865,18 @@ async function closeBox(rid){const p=P();if(p.init==null||RM)return true;const C
  for(const g of gS.children)g.classList.toggle('out',!C.has(+g.dataset.i));for(const g of gE.children){const[a]=g.dataset.k.split('-').map(Number);g.classList.toggle('out',!C.has(a))}
  BX=boxRect(C);rodK=0;const sv=$('mach'),b=$('mbox');sv.style.display='';placeMach();shiftTape(tk,true);const L=b.getTotalLength();b.style.strokeDasharray=L;b.style.strokeDashoffset=L;$('mlab').style.opacity=0;
  sfx('pack',.7*sp());if(!await tween(700,t=>{const u=ease(t);b.style.strokeDashoffset=L*(1-u);$('mlab').style.opacity=Math.max(0,(t-.6)/.4)},rid))return false;
- {const sr=svg.getBoundingClientRect(),tr=tapeEl.getBoundingClientRect(),dx=Math.round(innerWidth/2-(BX.x+BX.w/2));let dy=Math.round(innerHeight/2-(BX.y+BX.h/2));dy=Math.max(dy,sr.top+8-BX.y);dy=Math.min(dy,tr.top-70-(BX.y+BX.h));if(BX.y+dy<sr.top+8)dy=Math.round(sr.top+8-BX.y);
+ {const sr=svg.getBoundingClientRect(),tr=tapeEl.getBoundingClientRect(),dx=Math.round(innerWidth/2-(BX.x+BX.w/2));let dy=Math.round(innerHeight/2-(BX.y+BX.h/2));dy=Math.max(dy,sr.top+8-BX.y);dy=Math.min(dy,tr.top+tr.height/2-110-(BX.y+BX.h));if(BX.y+dy<sr.top+8)dy=Math.round(sr.top+8-BX.y);
   if(Math.abs(dx)>4||Math.abs(dy)>4){commit();MOV=[...C].map(i=>st(i)).filter(Boolean).map(t=>({s:t,x:t.x,y:t.y}));const bx0=BX.x,by0=BX.y;sfx('whoosh',.65*sp());
   if(!await tween(650,t=>{const u=ease(t);for(const m of MOV){m.s.x=m.x+dx*u;m.s.y=m.y+dy*u}BX.x=bx0+dx*u;BX.y=by0+dy*u;render();placeMach()},rid))return false}}
+ {const tr=tapeEl.getBoundingClientRect(),up=Math.round(Math.min(0,BX.y+BX.h+110-(tr.top+tr.height/2)));if(up<-4){const row=$('trow');row.style.transition='none';TUP=up;sfx('whoosh',.5*sp());if(!await tween(520,t=>{row.style.transform=`translateY(${up*ease(t)}px)`;placeMach()},rid))return false}}
  placeMach();shiftTape(tk,true);
- sfx('rod',.8*sp());if(!await tween(800,t=>{rodK=ease(t);placeMach()},rid))return false;rodK=1;boxOn=true;placeMach();head.style.opacity=1;head.classList.remove('snap');void head.offsetWidth;head.classList.add('snap');sfx('cliclick');return true}
-async function openBox(inst){if(!BX&&!boxOn&&!MOV)return;boxOn=false;const b=$('mbox'),sv=$('mach'),M=MOV;MOV=null,
+ sfx('rod',.45*sp());if(!await tween(450,t=>{rodK=ease(t);placeMach()},rid))return false;rodK=1;boxOn=true;placeMach();head.style.opacity=1;head.classList.remove('snap');void head.offsetWidth;head.classList.add('snap');sfx('cliclick');return true}
+async function openBox(inst){if(!BX&&!boxOn&&!MOV&&!TUP)return;boxOn=false;const b=$('mbox'),sv=$('mach'),M=MOV;MOV=null,
  done=()=>{sv.style.display='none';BX=null;hX=null;rodK=0;for(const g of document.querySelectorAll('.st.out,.ed.out'))g.classList.remove('out');shiftTape(tk,true)};
- if(inst||RM){done();return}const L=b.getTotalLength();head.style.opacity=0;
+ if(inst||RM){tapeDown();done();return}const L=b.getTotalLength();head.style.opacity=0;
  await animP(260,t=>{rodK=1-ease(t);placeMach()});
- await animP(420,u=>{b.style.strokeDashoffset=-L*ease(u);$('mlab').style.opacity=1-u});
- if(!boxOn)done();
+ {const u=TUP,r=$('trow');await animP(460,t=>{const e=ease(t);b.style.strokeDashoffset=-L*e;$('mlab').style.opacity=1-t;if(u&&!boxOn&&TUP)r.style.transform=`translateY(${u*(1-e)}px)`})}
+ if(!boxOn){tapeDown();done()}
  save()}
 function cellXY(c){const r=c.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}}
 const so=()=>{const r=svg.getBoundingClientRect();return{x:r.left,y:r.top}};
@@ -961,7 +962,7 @@ function verdict(w,r,exp){
  say(t1,mem(w,r.acc,'L(M)'),mem(w,exp,'L'),r.acc===exp?'✓':'✗');
 }
 function stop(){
- RID++;running=false;stepping=false;fast=1;noSpd=false;qk=1;if(boxOn||BX||MOV)openBox(true);if(stepRes){const f=stepRes;stepRes=null;f()}
+ RID++;running=false;stepping=false;fast=1;noSpd=false;qk=1;if(boxOn||BX||MOV||TUP)openBox(true);if(stepRes){const f=stepRes;stepRes=null;f()}
  fx.innerHTML='';gH.innerHTML='';gT.innerHTML='';clearCur();for(const e of document.querySelectorAll('.rd'))e.classList.remove('rd');
  for(const s of(S.p[S.lv]||{st:[]}).st){const g=gS.querySelector(`.st[data-i="${s.i}"]:not(.gone)`);if(g)g.setAttribute('transform',`translate(${s.x},${s.y})`)}
  ui();
