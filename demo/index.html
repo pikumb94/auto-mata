@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-24T13:00 redesign-2">
+<meta name="build" content="2026-12-24T15:00 L-cursor">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata · animation check</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -145,6 +145,10 @@ html.lvo #lvb{transform:none}
 .ls.cur circle{stroke-width:1.9}.ls .ld{fill:var(--ink);stroke:none}
 .ls.lock{cursor:default}.ls.lock circle,.ls.lock:hover circle{stroke:var(--mu);stroke-dasharray:3 4;stroke-width:1.1}.ls.lock text{fill:var(--mu)}
 .le{fill:none;stroke:var(--ink);stroke-width:1.2}.le.dim{stroke:var(--mu);stroke-dasharray:3 4}.lah{fill:var(--ink)}.lahd{fill:var(--mu)}
+#lf{position:fixed;left:0;top:0;z-index:8;pointer-events:none;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;will-change:transform}
+#lf.on{opacity:1;visibility:visible}#lf .katex{font-size:1.55em}
+#lang{transition:opacity .45s .42s}html.pre #lang,html.pre #ltip{opacity:0;transition:none}
+#vsel [data-v="e"]{display:none}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:9}
 .gl{position:absolute;left:0;top:0;font:italic 32px/1 KaTeX_Math,serif;color:var(--ink);will-change:transform}
 .st .hit{fill:transparent}
@@ -301,6 +305,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
 </head>
 <body>
 <div id="lvb"><div id="lvs"></div></div><button id="lvt" aria-label="levels"><svg viewBox="0 0 20 8" width="22" height="9"><path d="M3 1.5L10 6.5L17 1.5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
+<div id="lf" aria-hidden="true"></div>
 <header id="hd">
 <section id="top" aria-label="Level">
  <div id="lang"></div>
@@ -324,7 +329,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">ANIMATION CHECK · build 2026-12-24 · 13:00 · redesign-2</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">ANIMATION CHECK · build 2026-12-24 · 15:00 · L-cursor</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -615,7 +620,7 @@ function render(){
  for(const g of[...gE.children])if(!g.classList.contains('gone')&&!he.has(g.dataset.k))kill(g);
  const I=p.init!=null&&st(p.init);
  ia.style.display=I?'':'none';if(I)ia.setAttribute('d',`M${I.x-R-44},${I.y} L${I.x-R},${I.y}`);
- const has=p.st.length>0,wasPre=root.classList.contains('pre');root.classList.toggle('pre',TUT()&&!has);if(wasPre&&has){setTimeout(()=>sfx('chime'),RM?0:350);applyView();drumFill(450)}$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);root.classList.toggle('nolm',noLM());$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has);$('spg').classList.toggle('off',TUT()&&!has);
+ const has=p.st.length>0,wasPre=root.classList.contains('pre');root.classList.toggle('pre',TUT()&&!has);if(wasPre&&has){setTimeout(()=>sfx('chime'),RM?0:350);applyView();drumFill(1000)}lfShow(root.classList.contains('pre'));$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);root.classList.toggle('nolm',noLM());$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has);$('spg').classList.toggle('off',TUT()&&!has);
  formal();place();guide();save();
 }
 function formal(){
@@ -662,7 +667,7 @@ function guide(){
   else if(S.lv===1){if(!p.ed.length&&p.st.length>=2){k='link';s=st(p.init);hT=p.st.find(x=>x.i!==p.init).i}}
   else if(S.lv===2){if(p.st.length<3){const e0=p.st.find(x=>!p.ed.some(e=>e.a===x.i))||st(p.init);k='link';s=e0}}
  }
- if(k==='new'){if(!gp)gp={x:W/2,y:H*.5};gpos=gp;g=`<g id="gw" transform="translate(${gp.x},${gp.y})">${tut?`<circle class="rip" r="${R}"/>`:''}<g class="${tut?'press':''}"><circle class="gc" r="${R}"/><text class="gm">M</text></g></g>`}else gpos=null;
+ if(k==='new'){if(!gp)gp={x:W/2,y:H*.5};gpos=gp;g=tut?'':`<g id="gw" transform="translate(${gp.x},${gp.y})"><circle class="gc" r="${R}"/></g>`}else gpos=null;
  const A=(at,v,kt,D)=>`<animate attributeName="${at}" values="${v}" keyTimes="${kt}" dur="${D}" repeatCount="indefinite"/>`;
  const tapAt=(x,y,r0,D,t0)=>`<circle class="gr" cx="${x}" cy="${y}" r="${r0}" opacity="0">${A('r',`${r0};${r0};${r0+16};${r0+16}`,`0;${t0};${t0+.16};1`,D)}${A('opacity',`0;.9;0;0`,`0;${t0};${t0+.16};1`,D)}</circle>`;
  if(k==='init'){s=p.st[0];const D='2.4s',d=`M${s.x-R-46},${s.y} L${s.x-R-2},${s.y}`;g=tapAt(s.x,s.y,R,D,.05)+`<path class="gfa" d="${d}" marker-end="url(#arg)" opacity="0">${A('stroke-dashoffset','46;46;0;0','0;.3;.55;1',D)}${A('opacity','0;0;1;1;0','0;.28;.32;.85;1',D)}</path>`}
@@ -672,7 +677,7 @@ function guide(){
   g=tapAt(x1,y,4,D,.02)+`<path class="gp" d="${d}" opacity="0">${A('opacity','0;0;.9;.9;0','0;.12;.3;.85;1',D)}</path><circle class="gc" cx="${x2}" cy="${y}" r="${R}" opacity="0">${A('opacity','0;0;.8;.8;0','0;.6;.7;.88;1',D)}</circle><circle class="gd" r="5" opacity="0"><animateMotion dur="${D}" repeatCount="indefinite" path="${d}" keyPoints="0;0;1;1" keyTimes="0;.14;.62;1" calcMode="linear"/>${A('opacity','0;1;1;0;0','0;.04;.62;.72;1',D)}</circle>`}
  if(k==='final'&&s){const D='2.6s',t=finAng(s.i),c=Math.cos(t),n=Math.sin(t),d=`M${s.x+R*c},${s.y+R*n} L${s.x+(R+34)*c},${s.y+(R+34)*n}`;
   g=tapAt(s.x,s.y,R,D,.045)+tapAt(s.x,s.y,R,D,.135)+`<path class="gfa" style="stroke-dasharray:34" d="${d}" marker-end="url(#arg)" opacity="0">${A('stroke-dashoffset','34;34;0;0','0;.38;.58;1',D)}${A('opacity','0;0;1;1;0','0;.36;.4;.88;1',D)}</path>`}
- const gs=k==='new'?'new'+tut:k+g;if(gs!==gSig){gSig=gs;hintSnd=k==='new'&&tut?{k:'new',t0:performance.now()}:k==='link'?{k:'link'}:k==='verify'?{k:'verify',t0:performance.now()}:k==='final'?{k:'final',t0:performance.now()}:null;if(k==='final'){const bt=svg.getCurrentTime().toFixed(3)+'s';g=g.replace(/<animate(Motion)? /g,m=>m+`begin="${bt}" `)}gG.innerHTML=g?`<g class="hw">${g}</g>`:'';if(k==='final'){for(const x of gS.querySelectorAll('.dtap'))x.classList.remove('dtap');void gS.getBoundingClientRect()}}
+ const gs=k==='new'?'new'+tut:k+g;if(gs!==gSig){gSig=gs;hintSnd=k==='link'?{k:'link'}:k==='verify'?{k:'verify',t0:performance.now()}:k==='final'?{k:'final',t0:performance.now()}:null;if(k==='final'){const bt=svg.getCurrentTime().toFixed(3)+'s';g=g.replace(/<animate(Motion)? /g,m=>m+`begin="${bt}" `)}gG.innerHTML=g?`<g class="hw">${g}</g>`:'';if(k==='final'){for(const x of gS.querySelectorAll('.dtap'))x.classList.remove('dtap');void gS.getBoundingClientRect()}}
  hk=k;hs=s?s.i:null;for(const g of gS.children)g.classList.toggle('dtap',k==='final'&&!!s&&+g.dataset.i===s.i);$('verify').classList.toggle('nudge',k==='verify');$('tn').hidden=true;tapeEl.classList.toggle('invite',k==='own'&&document.activeElement!==win);
  $('ht').hidden=true;vbtn();
 }
@@ -713,6 +718,16 @@ function area(){const b=board.getBoundingClientRect(),l=$('dml').getBoundingClie
  AR={x0,y0,x1,y1};areaEl.setAttribute('x',x0);areaEl.setAttribute('y',y0);areaEl.setAttribute('width',Math.max(0,x1-x0));areaEl.setAttribute('height',Math.max(0,y1-y0));return AR}
 function clampS(s){const a=AR||area(),m=R+10;s.x=Math.max(a.x0+m+34,Math.min(a.x1-m,s.x));s.y=Math.max(a.y0+m+22,Math.min(a.y1-m,s.y))}
 function areaNear(L){const a=AR||area(),m=R+10;let d=1e9;for(const s of L)d=Math.min(d,s.x-a.x0-m-34,a.x1-m-s.x,s.y-a.y0-m-22,a.y1-m-s.y);areaEl.style.opacity=Math.max(0,Math.min(1,(90-d)/90))*.6}
+const lf=$('lf');let lfP=null,lfT=null,lfRaf=0,lfOn=false;
+const lfGeom=()=>{const m=lf.querySelector('.mrel'),r=lf.getBoundingClientRect(),q=m?m.getBoundingClientRect():r;return{ex:q.left+q.width/2-r.left,h:r.height}};
+function lfPut(){const g=lfGeom();lf.style.transform=`translate(${Math.round(lfP.x-g.ex)}px,${Math.round(lfP.y-g.h-12)}px)`}
+function lfAim(x,y,now){const b=board.getBoundingClientRect(),a=AR||area();lfT={x:Math.max(b.left+a.x0+70,Math.min(b.left+a.x1-90,x)),y:Math.max(b.top+a.y0+70,Math.min(b.top+a.y1-8,y))};if(!lfP||now||RM){lfP={...lfT};lfPut();return}if(!lfRaf)lfRaf=requestAnimationFrame(lfStep)}
+function lfStep(){lfRaf=0;if(!lfOn)return;lfP.x+=(lfT.x-lfP.x)*.3;lfP.y+=(lfT.y-lfP.y)*.3;if(Math.hypot(lfT.x-lfP.x,lfT.y-lfP.y)<.5)lfP={...lfT};else lfRaf=requestAnimationFrame(lfStep);lfPut()}
+function lfShow(v){if(v===lfOn)return;lfOn=v;if(!v){lfLand();return}tex(lf,'L='+LV[0].s);lf.style.opacity='';lf.classList.add('on');const b=board.getBoundingClientRect();lfAim(b.left+b.width/2,b.top+b.height/2+40,true)}
+async function lfLand(){const on=$('lang').querySelector('.vw.on'),t=on&&on.querySelector('.mrel'),m=lf.querySelector('.mrel');if(!t||!m||!lfP||RM){lf.classList.remove('on');return}
+ const a=m.getBoundingClientRect(),b=t.getBoundingClientRect(),dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2),g=lfGeom(),x0=lfP.x-g.ex,y0=lfP.y-g.h-12;
+ sfx('whoosh',.6);await animP(620,u=>{const k=ease(u);lf.style.transform=`translate(${x0+dx*k}px,${y0+dy*k}px)`;lf.style.opacity=u<.6?1:1-(u-.6)/.4});lf.classList.remove('on');lf.style.opacity=''}
+document.addEventListener('pointermove',e=>{if(lfOn&&e.pointerType==='mouse')lfAim(e.clientX,e.clientY)});
 function addState(x,y,nc){{const q={x,y};clampS(q);if(q.x!==x||q.y!==y){areaEl.style.opacity=.6;setTimeout(()=>{if(!drag)areaEl.style.opacity=0},500)}x=q.x;y=q.y}
  const p=P();if(lvl().max&&p.st.length>=lvl().max){for(const t of p.st)shake(t.i);sfx('rej');return null}const gm=!p.st.length&&gG.querySelector('.gm'),r0=gm&&gm.getBoundingClientRect();if(!nc)commit();let i=0;while(p.st.some(s=>s.i===i))i++;
  p.st.push({i,x,y,f:false});if(p.init==null)p.init=i;if(!nc){sel=null;popK=null}
@@ -788,7 +803,7 @@ svg.addEventListener('wheel',ev=>{if(running)return;const s=stateAt(pt(ev));if(!
 let msel=new Set(),mq=null;const mqEl=mk('rect');mqEl.id='mq';mqEl.style.display='none';svg.append(mqEl);
 function delSel(){const p=P(),ids=msel;if(!ids.size)return;commit();sfx('unmake');p.st=p.st.filter(s=>!ids.has(s.i));p.ed=p.ed.filter(e=>!ids.has(e.a)&&!ids.has(e.b));if(ids.has(p.init))p.init=null;msel=new Set();sel=null;popK=null;clearRun();render()}
 function emptyDown(p,ev,now){
- if(gpos){if(TUT()){if(Math.hypot(p.x-gp.x,p.y-gp.y)>R+12)return}else if(ev.pointerType!=='mouse')gaim(p.x,p.y,true);tap=null;addState(gp.x,gp.y)}
+ if(gpos){if(TUT()){}else if(ev.pointerType!=='mouse')gaim(p.x,p.y,true);tap=null;addState(gp.x,gp.y)}
  else if(tap&&tap.i==null&&now-tap.t<350&&Math.hypot(p.x-tap.x,p.y-tap.y)<24){tap=null;const a=AR||area();if(p.x<a.x0||p.x>a.x1||p.y<a.y0||p.y>a.y1){areaEl.style.opacity=.6;setTimeout(()=>{if(!drag)areaEl.style.opacity=0},600);sfx('no')}else if(!TG()||hk==='new')addState(p.x,p.y)}
  else{tap={t:now,x:p.x,y:p.y,i:null};if(sel!=null||popK||!pop.hidden){sel=null;popK=null;render()}}
 }
@@ -1309,7 +1324,7 @@ $('nav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)
 function expL(D){const T=new Set(baseT(D)),ws=[...T].filter(w=>acc(D,w)).sort(slx),more=refInf(D)||enumRef(D,40).some(w=>!T.has(w));return 'L=\\{\\,'+ws.map(td).join(',\\ ')+(more?',\\ \\ldots':'')+'\\,\\}'}
 const natH=t=>'“'+t.replace(/\[(\w+)\]/g,'‘<span class="lit">$1</span>’')+'”';
 function fitNat(){const v=$('lang').querySelector('[data-v="n"]'),t=v&&v.querySelector('.nt');if(!t)return;t.style.fontSize='';const w=v.scrollWidth,av=innerWidth-2*(Math.max(110,$('sub').offsetWidth)+48);if(w>av)t.style.fontSize=Math.max(13,25*av/w).toFixed(1)+'px'}
-function applyView(){const D=lvl(),lg=$('lang'),av={m:1,e:!D.noex,n:!!D.t},dn=S.done[S.lv]!=null,want=S.view||(dn||(S.lv===0&&!P().st.length)?'m':'n'),v=av[want]?want:'m',cap=!S.view&&dn&&av.n;
+function applyView(){const D=lvl(),lg=$('lang'),av={m:1,e:false,n:!!D.t},dn=S.done[S.lv]!=null,want=S.view||(dn||(S.lv===0&&!P().st.length)?'m':'n'),v=av[want]?want:'m',cap=!S.view&&dn&&av.n;
  for(const d of lg.children)d.classList.toggle('on',d.dataset.v===v);
  for(const b of $('vsel').children){b.classList.toggle('on',b.dataset.v===v);b.disabled=!av[b.dataset.v];b.setAttribute('aria-pressed',b.dataset.v===v)}
  const tp=$('ltip');tp.innerHTML='';
@@ -1332,7 +1347,7 @@ function goLevel(i){
  spec();nav();win.value='';idleTape();vd.classList.remove('on');area();P().st.forEach(clampS);render();if(!root.classList.contains('pre'))drumFill(700);
 }
 tex($('dhd'),'L');document.fonts&&document.fonts.ready.then(()=>fitNat());
-const ro=new ResizeObserver(()=>{fit();fitNat();area();if(!running&&!MOV)P().st.forEach(clampS);render();if(BX){BX=boxRect(compOf(P()));placeMach()}shiftTape(tk,true);if($('lm').firstChild){$('lm').style.left='';alignLM()}if(won)moveGo()});ro.observe(board);
+const ro=new ResizeObserver(()=>{fit();fitNat();area();if(lfOn&&lfP)lfAim(lfP.x,lfP.y,true);if(!running&&!MOV)P().st.forEach(clampS);render();if(BX){BX=boxRect(compOf(P()));placeMach()}shiftTape(tk,true);if($('lm').firstChild){$('lm').style.left='';alignLM()}if(won)moveGo()});ro.observe(board);
 window.__T={LV,acc,check,minN,pumpWit,infinite,P,baseT};
 function start(data){
  try{const s=data&&data.p?data:JSON.parse(localStorage.getItem('automi-v4')||'null');if(s){S.night=!!s.night;S.mute=!!s.mute;S.nofx=!!s.nofx;S.view=null;S.hints=!!s.hints}}catch(e){}
