@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-24T17:00 L-on-drum">
+<meta name="build" content="2026-12-24T18:30 L-start">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -147,7 +147,7 @@ html.lvo #lvb{transform:none}
 .le{fill:none;stroke:var(--ink);stroke-width:1.2}.le.dim{stroke:var(--mu);stroke-dasharray:3 4}.lah{fill:var(--ink)}.lahd{fill:var(--mu)}
 #lf{position:fixed;left:0;top:0;z-index:8;pointer-events:none;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;will-change:transform}
 #lf.on{opacity:1;visibility:visible}#lf .katex{font-size:1.3em}
-#lang{transition:opacity .45s .42s}html.pre #lang,html.pre #ltip{opacity:0;transition:none}
+#lang{transition:opacity .45s .42s}html.blank #lang,html.blank #ltip,html.blank #vsel{opacity:0;transition:none;pointer-events:none}#vsel{transition:opacity .45s .42s}
 #vsel [data-v="e"]{display:none}
 #hd #top{position:fixed;right:0;width:342px;bottom:calc(50% + 160px);display:flex;flex-direction:column;align-items:center;padding:0;z-index:4}
 #top.pop #lang{animation:okp .7s ease-out}
@@ -339,7 +339,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-24 · 17:00 · L-on-drum</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mu)">build 2026-12-24 · 18:30 · L-start</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -630,7 +630,7 @@ function render(){
  for(const g of[...gE.children])if(!g.classList.contains('gone')&&!he.has(g.dataset.k))kill(g);
  const I=p.init!=null&&st(p.init);
  ia.style.display=I?'':'none';if(I)ia.setAttribute('d',`M${I.x-R-44},${I.y} L${I.x-R},${I.y}`);
- const has=p.st.length>0,wasPre=root.classList.contains('pre');root.classList.toggle('pre',TUT()&&!has);if(wasPre&&has){setTimeout(()=>sfx('chime'),RM?0:350);applyView();drumFill(680)}lfShow(root.classList.contains('pre'));$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);root.classList.toggle('nolm',noLM());$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has);$('spg').classList.toggle('off',TUT()&&!has);
+ const has=p.st.length>0,wasPre=root.classList.contains('pre');root.classList.toggle('pre',TUT()&&!has);if(wasPre&&has)setTimeout(()=>sfx('chime'),RM?0:350);{const wasB=root.classList.contains('blank');root.classList.toggle('blank',!has);if(!LVSW){if(wasB&&has){applyView();drumFill(680)}else if(!wasB&&!has)drumBuild(baseT(lvl()))}lfShow(!has)}$('res').classList.toggle('on',has);$('lm').classList.toggle('on',has);root.classList.toggle('nolm',noLM());$('cmp').classList.add('on');if(!$('cmp').firstChild)initCmp();if(!has){const m=cmpM();if(m){m.style.transition='none';m.style.opacity=0}}if(has&&!$('lm').firstChild)initLM();$('trow').classList.toggle('off',!has);$('verify').classList.toggle('off',!has);$('spg').classList.toggle('off',TUT()&&!has);
  formal();place();guide();save();
 }
 function formal(){
@@ -677,7 +677,7 @@ function guide(){
   else if(S.lv===1){if(!p.ed.length&&p.st.length>=2){k='link';s=st(p.init);hT=p.st.find(x=>x.i!==p.init).i}}
   else if(S.lv===2){if(p.st.length<3){const e0=p.st.find(x=>!p.ed.some(e=>e.a===x.i))||st(p.init);k='link';s=e0}}
  }
- if(k==='new'){if(!gp)gp={x:W/2,y:H*.5};gpos=gp;g=tut?'':`<g id="gw" transform="translate(${gp.x},${gp.y})"><circle class="gc" r="${R}"/></g>`}else gpos=null;
+ if(k==='new'){if(!gp)gp={x:W/2,y:H*.5};gpos=gp;g=''}else gpos=null;
  const A=(at,v,kt,D)=>`<animate attributeName="${at}" values="${v}" keyTimes="${kt}" dur="${D}" repeatCount="indefinite"/>`;
  const tapAt=(x,y,r0,D,t0)=>`<circle class="gr" cx="${x}" cy="${y}" r="${r0}" opacity="0">${A('r',`${r0};${r0};${r0+16};${r0+16}`,`0;${t0};${t0+.16};1`,D)}${A('opacity',`0;.9;0;0`,`0;${t0};${t0+.16};1`,D)}</circle>`;
  if(k==='init'){s=p.st[0];const D='2.4s',d=`M${s.x-R-46},${s.y} L${s.x-R-2},${s.y}`;g=tapAt(s.x,s.y,R,D,.05)+`<path class="gfa" d="${d}" marker-end="url(#arg)" opacity="0">${A('stroke-dashoffset','46;46;0;0','0;.3;.55;1',D)}${A('opacity','0;0;1;1;0','0;.28;.32;.85;1',D)}</path>`}
@@ -728,16 +728,16 @@ function area(){const b=board.getBoundingClientRect(),l=$('dml').getBoundingClie
  AR={x0,y0,x1,y1};areaEl.setAttribute('x',x0);areaEl.setAttribute('y',y0);areaEl.setAttribute('width',Math.max(0,x1-x0));areaEl.setAttribute('height',Math.max(0,y1-y0));return AR}
 function clampS(s){const a=AR||area(),m=R+10;s.x=Math.max(a.x0+m+34,Math.min(a.x1-m,s.x));s.y=Math.max(a.y0+m+22,Math.min(a.y1-m,s.y))}
 function areaNear(L){const a=AR||area(),m=R+10;let d=1e9;for(const s of L)d=Math.min(d,s.x-a.x0-m-34,a.x1-m-s.x,s.y-a.y0-m-22,a.y1-m-s.y);areaEl.style.opacity=Math.max(0,Math.min(1,(90-d)/90))*.6}
-const lf=$('lf');let lfP=null,lfT=null,lfRaf=0,lfOn=false;
+const lf=$('lf');let lfP=null,lfT=null,lfRaf=0,lfOn=false,lfLv=-1,LVSW=false;
 const lfGeom=()=>{const m=lf.querySelector('.mrel'),r=lf.getBoundingClientRect(),q=m?m.getBoundingClientRect():r;return{ex:q.left+q.width/2-r.left,h:r.height}};
 function lfPut(){const g=lfGeom();lf.style.transform=`translate(${(lfP.x-g.ex).toFixed(2)}px,${(lfP.y-g.h-12).toFixed(2)}px)`}
-function lfAim(x,y,now){const b=board.getBoundingClientRect(),a=AR||area();lfT={x:Math.max(b.left+a.x0+70,Math.min(b.left+a.x1-90,x)),y:Math.max(b.top+a.y0+70,Math.min(b.top+a.y1-8,y))};if(!lfP||now||RM){lfP={...lfT};lfPut();return}if(!lfRaf)lfRaf=requestAnimationFrame(lfStep)}
+function lfAim(x,y,now){const b=board.getBoundingClientRect(),a=AR||area(),g=lfGeom(),w=lf.getBoundingClientRect().width;lfT={x:Math.max(b.left+a.x0+g.ex+16,Math.min(Math.max(b.left+a.x0+g.ex+16,b.left+a.x1-(w-g.ex)-16),x)),y:Math.max(b.top+a.y0+70,Math.min(b.top+a.y1-8,y))};if(!lfP||now||RM){lfP={...lfT};lfPut();return}if(!lfRaf)lfRaf=requestAnimationFrame(lfStep)}
 let lfN=0;function lfStep(n){lfRaf=0;if(!lfOn)return;const dt=Math.min(50,lfN?n-lfN:16),k=1-Math.exp(-dt/140);lfN=n;lfP.x+=(lfT.x-lfP.x)*k;lfP.y+=(lfT.y-lfP.y)*k;if(Math.hypot(lfT.x-lfP.x,lfT.y-lfP.y)<.3){lfP={...lfT};lfN=0}else lfRaf=requestAnimationFrame(lfStep);lfPut()}
-function lfShow(v){if(v===lfOn)return;lfOn=v;if(!v){lfLand();return}tex(lf,'L='+LV[0].s);lf.style.opacity='';lf.classList.add('on');const b=board.getBoundingClientRect();lfAim(b.left+b.width/2,b.top+b.height/2+40,true)}
+function lfShow(v){if(v===lfOn&&(!v||lfLv===S.lv))return;const was=lfOn;lfOn=v;if(!v){if(LVSW){lf.classList.remove('on')}else lfLand();return}lfLv=S.lv;tex(lf,'L='+lvl().s);lf.style.opacity='';lf.classList.add('on');if(was&&lfP)lfAim(lfT?lfT.x:lfP.x,lfT?lfT.y:lfP.y,true);else if(MS)lfAim(MS.x,MS.y,true);else{const b=board.getBoundingClientRect();lfAim(b.left+b.width/2,b.top+b.height/2+40,true)}}
 async function lfLand(){const on=$('lang').querySelector('.vw.on'),t=on&&on.querySelector('.mrel'),m=lf.querySelector('.mrel');if(!t||!m||!lfP||RM){lf.classList.remove('on');return}
  const a=m.getBoundingClientRect(),b=t.getBoundingClientRect(),dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2),g=lfGeom(),x0=lfP.x-g.ex,y0=lfP.y-g.h-12;
  sfx('whoosh',.6);await animP(620,u=>{const k=ease(u);lf.style.transform=`translate(${x0+dx*k}px,${y0+dy*k}px)`;lf.style.opacity=u<.6?1:1-(u-.6)/.4});lf.classList.remove('on');lf.style.opacity=''}
-document.addEventListener('pointermove',e=>{if(lfOn&&e.pointerType==='mouse')lfAim(e.clientX,e.clientY)});
+let MS=null;document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;MS={x:e.clientX,y:e.clientY};if(lfOn)lfAim(e.clientX,e.clientY)});
 function addState(x,y,nc){{const q={x,y};clampS(q);if(q.x!==x||q.y!==y){areaEl.style.opacity=.6;setTimeout(()=>{if(!drag)areaEl.style.opacity=0},500)}x=q.x;y=q.y}
  const p=P();if(lvl().max&&p.st.length>=lvl().max){for(const t of p.st)shake(t.i);sfx('rej');return null}const gm=!p.st.length&&gG.querySelector('.gm'),r0=gm&&gm.getBoundingClientRect();if(!nc)commit();let i=0;while(p.st.some(s=>s.i===i))i++;
  p.st.push({i,x,y,f:false});if(p.init==null)p.init=i;if(!nc){sel=null;popK=null}
@@ -813,7 +813,7 @@ svg.addEventListener('wheel',ev=>{if(running)return;const s=stateAt(pt(ev));if(!
 let msel=new Set(),mq=null;const mqEl=mk('rect');mqEl.id='mq';mqEl.style.display='none';svg.append(mqEl);
 function delSel(){const p=P(),ids=msel;if(!ids.size)return;commit();sfx('unmake');p.st=p.st.filter(s=>!ids.has(s.i));p.ed=p.ed.filter(e=>!ids.has(e.a)&&!ids.has(e.b));if(ids.has(p.init))p.init=null;msel=new Set();sel=null;popK=null;clearRun();render()}
 function emptyDown(p,ev,now){
- if(gpos){if(TUT()){}else if(ev.pointerType!=='mouse')gaim(p.x,p.y,true);tap=null;addState(gp.x,gp.y)}
+ if(gpos){tap=null;if(TUT())addState(gp.x,gp.y);else{const a=AR||area();if(p.x<a.x0||p.x>a.x1||p.y<a.y0||p.y>a.y1){areaEl.style.opacity=.6;setTimeout(()=>{if(!drag)areaEl.style.opacity=0},600);sfx('no')}else addState(p.x,p.y)}}
  else if(tap&&tap.i==null&&now-tap.t<350&&Math.hypot(p.x-tap.x,p.y-tap.y)<24){tap=null;const a=AR||area();if(p.x<a.x0||p.x>a.x1||p.y<a.y0||p.y>a.y1){areaEl.style.opacity=.6;setTimeout(()=>{if(!drag)areaEl.style.opacity=0},600);sfx('no')}else if(!TG()||hk==='new')addState(p.x,p.y)}
  else{tap={t:now,x:p.x,y:p.y,i:null};if(sel!=null||popK||!pop.hidden){sel=null;popK=null;render()}}
 }
@@ -1332,7 +1332,7 @@ $('nav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)
 function expL(D){const T=new Set(baseT(D)),ws=[...T].filter(w=>acc(D,w)).sort(slx),more=refInf(D)||enumRef(D,40).some(w=>!T.has(w));return 'L=\\{\\,'+ws.map(td).join(',\\ ')+(more?',\\ \\ldots':'')+'\\,\\}'}
 const natH=t=>'“'+t.replace(/\[(\w+)\]/g,'‘<span class="lit">$1</span>’')+'”';
 function fitNat(){const k=$('lang').querySelector('[data-v="m"] .katex');if(!k)return;k.style.fontSize='';const W=$('top').clientWidth-6;let mx=0;for(const x of k.querySelectorAll('.base'))mx=Math.max(mx,x.getBoundingClientRect().width);if(mx>W)k.style.fontSize=(1.3*W/mx).toFixed(3)+'em'}
-function applyView(){const D=lvl(),lg=$('lang'),av={m:1,e:false,n:!!D.t},dn=S.done[S.lv]!=null,want=S.view||(dn||(S.lv===0&&!P().st.length)?'m':'n'),v=av[want]?want:'m',cap=!S.view&&dn&&av.n;
+function applyView(){const D=lvl(),lg=$('lang'),av={m:1,e:false,n:!!D.t},dn=S.done[S.lv]!=null,want=S.view||(dn?'m':'n'),v=av[want]?want:'m',cap=!S.view&&dn&&av.n;
  for(const d of lg.children)d.classList.toggle('on',d.dataset.v===v);
  for(const b of $('vsel').children){b.classList.toggle('on',b.dataset.v===v);b.disabled=!av[b.dataset.v];b.setAttribute('aria-pressed',b.dataset.v===v)}
  const tp=$('ltip');tp.innerHTML='';
@@ -1352,7 +1352,7 @@ function goLevel(i){
  
  buildList(baseT(LV[i]));fit();
  if(seed&&LV[i].pre){const W=board.clientWidth,H=board.clientHeight,p=P();p.st=LV[i].pre===2?[{i:0,x:W/2-130,y:H/2,f:false},{i:1,x:W/2+130,y:H/2,f:false}]:LV[i].pre===3?[{i:0,x:W/2-260,y:H/2,f:false},{i:1,x:W/2-40,y:H/2,f:false}]:[{i:0,x:W/2-170,y:H/2,f:false}];p.init=0;p.ed=LV[i].pre===3?[{a:0,b:1,s:['a']}]:[]}
- spec();nav();win.value='';idleTape();vd.classList.remove('on');area();P().st.forEach(clampS);render();if(!root.classList.contains('pre'))drumFill(700);
+ spec();nav();win.value='';idleTape();vd.classList.remove('on');area();P().st.forEach(clampS);LVSW=true;render();LVSW=false;if(P().st.length)drumFill(700);
 }
 tex($('dhd'),'L');document.fonts&&document.fonts.ready.then(()=>fitNat());
 const ro=new ResizeObserver(()=>{fit();fitNat();area();if(lfOn&&lfP)lfAim(lfP.x,lfP.y,true);if(!running&&!MOV)P().st.forEach(clampS);render();if(BX){BX=boxRect(compOf(P()));placeMach()}shiftTape(tk,true);if($('lm').firstChild){$('lm').style.left='';alignLM()}if(won)moveGo()});ro.observe(board);
