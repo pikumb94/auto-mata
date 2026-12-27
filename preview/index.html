@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-28T14:00 axis-6">
+<meta name="build" content="2026-12-28T17:00 axis">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>auto-mata · preview</title>
+<title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
@@ -354,7 +354,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mt)">PREVIEW · build 2026-12-28 · 14:00 · axis-6</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mt)">build 2026-12-28 · 17:00 · axis</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -768,7 +768,7 @@ let MS=null;document.addEventListener('pointermove',e=>{if(e.pointerType!=='mous
 function addState(x,y,nc){{const q={x,y};clampS(q);if(q.x!==x||q.y!==y)areaFlash(x,y);x=q.x;y=q.y}
  const p=P();if(lvl().max&&p.st.length>=lvl().max){for(const t of p.st)shake(t.i);sfx('rej');return null}const gm=!p.st.length&&gG.querySelector('.gm'),r0=gm&&gm.getBoundingClientRect();if(!nc)commit();let i=0;while(p.st.some(s=>s.i===i))i++;
  p.st.push({i,x,y,f:false});if(p.init==null)p.init=i;if(!nc){sel=null;popK=null}
- if(lvl().kit&&TUT()&&p.st.length===1){p.st[0].x=x-115;p.st.push({i:1,x:x+115,y,f:false});p.st.forEach(clampS);p.ed=[{a:0,b:1,s:['a']}]}
+ if(TUT()&&p.st.length===1&&(lvl().kit||lvl().pre)){const pr=lvl().pre;if(pr===3){p.st[0].x=x-220;p.st.push({i:1,x,y,f:false})}else{p.st[0].x=x-(pr?130:115);p.st.push({i:1,x:x+(pr?130:115),y,f:false})}p.st.forEach(clampS);p.ed=pr===2?[]:[{a:0,b:1,s:['a']}]}
  const fm=false;if(fm)hideM();sfx('make');clearRun();render();if(fm)flyM(r0);return i;
 }
 function link(a,b,nc){
@@ -1387,7 +1387,7 @@ function goLevel(i){
  listShown=false;nxBad=false;msel=new Set();$('lc').className='';$('lc').innerHTML='';$('lc').style.transform='';$('lxm').classList.remove('on');{const L=$('lines');L.classList.remove('moved');L.style.left=L.style.right=''}for(const k in BD)delete BD[k];const seed=!S.p[i];won=false;gp=null;gt=null;gSig='';stop();S.lv=i;undo=[];redo=[];sel=null;popK=null;last=null;gS.innerHTML='';gE.innerHTML='';res=[];drawRes();$('lm').className='';$('lm').innerHTML='';$('lm').style.left='';$('cmp').className='on';initCmp();
  
  buildList(baseT(LV[i]));fit();
- if(seed&&LV[i].pre){const W=board.clientWidth,H=(AR||area()).y0+(AR||area()).y1+40,p=P();p.st=LV[i].pre===2?[{i:0,x:W/2-130,y:H/2,f:false},{i:1,x:W/2+130,y:H/2,f:false}]:LV[i].pre===3?[{i:0,x:W/2-260,y:H/2,f:false},{i:1,x:W/2-40,y:H/2,f:false}]:[{i:0,x:W/2-170,y:H/2,f:false}];p.init=0;p.ed=LV[i].pre===3?[{a:0,b:1,s:['a']}]:[]}
+ if(false&&seed&&LV[i].pre){const W=board.clientWidth,H=(AR||area()).y0+(AR||area()).y1+40,p=P();p.st=LV[i].pre===2?[{i:0,x:W/2-130,y:H/2,f:false},{i:1,x:W/2+130,y:H/2,f:false}]:LV[i].pre===3?[{i:0,x:W/2-260,y:H/2,f:false},{i:1,x:W/2-40,y:H/2,f:false}]:[{i:0,x:W/2-170,y:H/2,f:false}];p.init=0;p.ed=LV[i].pre===3?[{a:0,b:1,s:['a']}]:[]}
  spec();nav();win.value='';idleTape();vd.classList.remove('on');area();P().st.forEach(clampS);LVSW=true;render();LVSW=false;if(P().st.length)drumFill(700,1350);
 }
 tex($('dhd'),'L');document.fonts&&document.fonts.ready.then(()=>fitNat());
