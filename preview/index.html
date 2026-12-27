@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-27T15:00 scales">
+<meta name="build" content="2026-12-27T18:00 axis">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>auto-mata</title>
+<title>auto-mata · preview</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
@@ -166,6 +166,10 @@ html.lvo #lvb{transform:none}
 .lfr{position:absolute;width:0;height:0;pointer-events:none}.lfr::before{content:"";position:absolute;left:-7px;top:-7px;width:14px;height:14px;border:1.3px solid var(--ink);border-radius:50%;opacity:0}
 #lf.idle .lfr::before{animation:lfr 2.2s cubic-bezier(.2,.8,.25,1) infinite}@keyframes lfr{0%{opacity:0;transform:scale(.6)}12%{opacity:.8}60%,100%{opacity:0;transform:scale(3.2)}}
 @media(prefers-reduced-motion:reduce){#prow #verify.go,#lvt.hey,#lf.idle .lfr::before{animation:none}}
+#tl,#rc{top:66%}
+#hd #top{bottom:calc(34% + 206px)}
+#prow{position:fixed;left:0;right:0;top:calc(66% + 82px);padding:0;z-index:4;pointer-events:none}#prow>*{pointer-events:auto}
+#trow{position:fixed;left:0;right:0;top:calc(66% - 56px);padding:0;z-index:1;pointer-events:none}#trow>*{pointer-events:auto}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:9}
 .gl{position:absolute;left:0;top:0;font:italic 38px/1 KaTeX_Math,serif;color:var(--ink);will-change:transform}
 .st .hit{fill:transparent}
@@ -349,7 +353,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mt)">build 2026-12-27 · 15:00 · scales</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mt)">PREVIEW · build 2026-12-27 · 18:00 · axis</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -689,7 +693,7 @@ function guide(){
   else if(S.lv===1){if(!p.ed.length&&p.st.length>=2){k='link';s=st(p.init);hT=p.st.find(x=>x.i!==p.init).i}}
   else if(S.lv===2){if(p.st.length<3){const e0=p.st.find(x=>!p.ed.some(e=>e.a===x.i))||st(p.init);k='link';s=e0}}
  }
- if(k==='new'){if(!gp)gp={x:W/2,y:H*.5};gpos=gp;g=''}else gpos=null;
+ if(k==='new'){if(!gp)gp={x:W/2,y:((AR||area()).y0+(AR||area()).y1)/2+20};gpos=gp;g=''}else gpos=null;
  const A=(at,v,kt,D)=>`<animate attributeName="${at}" values="${v}" keyTimes="${kt}" dur="${D}" repeatCount="indefinite"/>`;
  const tapAt=(x,y,r0,D,t0)=>`<circle class="gr" cx="${x}" cy="${y}" r="${r0}" opacity="0">${A('r',`${r0};${r0};${r0+16};${r0+16}`,`0;${t0};${t0+.16};1`,D)}${A('opacity',`0;.9;0;0`,`0;${t0};${t0+.16};1`,D)}</circle>`;
  if(k==='init'){s=p.st[0];const D='2.4s',d=`M${s.x-R-46},${s.y} L${s.x-R-2},${s.y}`;g=tapAt(s.x,s.y,R,D,.05)+`<path class="gfa" d="${d}" marker-end="url(#arg)" opacity="0">${A('stroke-dashoffset','46;46;0;0','0;.3;.55;1',D)}${A('opacity','0;0;1;1;0','0;.28;.32;.85;1',D)}</path>`}
@@ -736,8 +740,8 @@ function flyM(r0){
 }
 const noLM=()=>false;
 let AR=null;const areaEl=mk('rect');areaEl.id='area';areaEl.setAttribute('rx',14);svg.prepend(areaEl);
-function area(){const b=board.getBoundingClientRect(),l=$('dml').getBoundingClientRect(),r=$('dmr').getBoundingClientRect(),x0=l.right+84-b.left,x1=r.left-84-b.left,y0=8,y1=b.height-8;
- AR={x0,y0,x1,y1};areaEl.setAttribute('x',x0);areaEl.setAttribute('y',y0);areaEl.setAttribute('width',Math.max(0,x1-x0));areaEl.setAttribute('height',Math.max(0,y1-y0));return AR}
+function area(){const b=board.getBoundingClientRect(),l=$('dml').getBoundingClientRect(),r=$('dmr').getBoundingClientRect(),x0=l.right+84-b.left,x1=r.left-84-b.left,AY=innerHeight*.66-b.top,y0=44,y1=AY-56-34;
+ AR={x0,y0,x1,y1};tapeEl.style.width=Math.max(200,Math.min(1000,x1-x0-8))+'px';areaEl.setAttribute('x',x0);areaEl.setAttribute('y',y0);areaEl.setAttribute('width',Math.max(0,x1-x0));areaEl.setAttribute('height',Math.max(0,AY+56+14-y0));return AR}
 {const d=mk('defs');d.innerHTML='<radialGradient id="arg"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="arm" maskUnits="userSpaceOnUse" x="-6000" y="-6000" width="14000" height="14000"><circle id="arc" r="260" fill="url(#arg)"/></mask>';svg.prepend(d);areaEl.setAttribute('mask','url(#arm)')}
 let MBK=0;
 function membrane(x,y){const id=++MBK,c=$('arc'),t0=performance.now(),D=680*K/spd();sfx('memb');areaEl.style.transition='none';c.setAttribute('cx',x);c.setAttribute('cy',y);
@@ -951,7 +955,7 @@ function placeMach(){if(!BX)return;const b=$('mbox'),t=tapeEl.getBoundingClientR
 async function closeBox(rid){const p=P();if(p.init==null||RM)return true;const C=compOf(p);
  for(const g of gS.children)g.classList.toggle('out',!C.has(+g.dataset.i));for(const g of gE.children){const[a]=g.dataset.k.split('-').map(Number);g.classList.toggle('out',!C.has(a))}
  BX=boxRect(C);rodK=0;const sv=$('mach'),b=$('mbox');sv.style.display='';const SX0=new DOMMatrix(getComputedStyle(strip).transform).m41,glide=u=>{const tx=headX()-(tk+.5)*CW;strip.style.transition='none';strip.style.transform=`translateX(${Math.round(SX0+(tx-SX0)*u)}px)`;head.style.left=headX()+'px'};placeMach();head.style.opacity=0;const L=b.getTotalLength();b.style.strokeDasharray=L;b.style.strokeDashoffset=L;$('mlab').style.opacity=0;
- {const sr=svg.getBoundingClientRect(),tr=tapeEl.getBoundingClientRect(),dx=Math.round(innerWidth/2-(BX.x+BX.w/2));let dy=Math.round(innerHeight/2-(BX.y+BX.h/2));dy=Math.max(dy,sr.top+8-BX.y);dy=Math.min(dy,tr.top+tr.height/2-110-(BX.y+BX.h));if(BX.y+dy<sr.top+8)dy=Math.round(sr.top+8-BX.y);
+ {const sr=svg.getBoundingClientRect(),tr=tapeEl.getBoundingClientRect(),dx=Math.round(innerWidth/2-(BX.x+BX.w/2));let dy=Math.round(tr.top+tr.height/2-110-(BX.y+BX.h));if(BX.y+dy<sr.top+8)dy=Math.round(sr.top+8-BX.y);
   const mv=Math.abs(dx)>4||Math.abs(dy)>4,bx0=BX.x,by0=BX.y,up0=Math.round(Math.min(0,BX.y+(mv?dy:0)+BX.h+110-(tr.top+tr.height/2))),up=up0<-4?up0:0,row=$('trow');
   if(mv){commit();MOV=[...C].map(i=>st(i)).filter(Boolean).map(t=>({s:t,x:t.x,y:t.y}))}if(up){row.style.transition='none';TUP=up}
   sfx('pack',.7*sp());if(mv||up)sfx('whoosh',.7*sp());
@@ -989,9 +993,9 @@ async function play(w,rid,item,from){
  const at=(g,x,y)=>{g.setAttribute('transform',`translate(${x},${y})`);g._x=x;g._y=y};
  const tok=mk('g','tok');tok.innerHTML=`<circle r="8"/><text y="-13"></text>`;if(w)tok.lastChild.innerHTML=[...w].map(c=>`<tspan>${c}</tspan>`).join('');else tok.lastChild.textContent='ε';tok.style.opacity=0;gT.append(tok);
  const I=st(p.init),tail={x:I.x-R-44,y:I.y};at(tok,tail.x,tail.y);
- if(from){const tr=tapeEl.getBoundingClientRect(),bb=board.getBoundingClientRect(),A=AR||area(),f=document.createElement('span');f.className='gl';f.style.fontSize='38px';tex(f,tw(w));fx.append(f);
+ if(from){const tr=tapeEl.getBoundingClientRect(),bb=board.getBoundingClientRect(),A=AR||area(),f=document.createElement('span');f.className='gl';f.style.fontSize='38px';f.textContent=w||'ε';f.style.letterSpacing='.1em';f.style.transform='translate(-999px,-999px)';fx.append(f);const LS=w?CW-20:0;
   const x0=from.left+from.width/2,y0=from.top+from.height/2,x1=tr.left+headX()+(Math.max(1,w.length)-1)*CW/2,y1=tr.top+tr.height/2,xc=bb.left+A.x0;let hit=false;
-  sfx('whoosh',.7*sp());if(!await tween(720,t=>{const u=ease(t),x=x0+(x1-x0)*u,y=y0+(y1-y0)*u-Math.sin(u*Math.PI)*22;if(!hit&&x>=xc){hit=true;membrane(A.x0,y-bb.top)}const q=1-.24*Math.max(0,1-Math.abs(x-xc)/55);f.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) scale(${q.toFixed(3)},${(2-q).toFixed(3)})`},rid)){f.remove();return null}
+  sfx('whoosh',.7*sp());if(!await tween(720,t=>{const u=ease(t),ls=LS*Math.max(0,(u-.55)/.45),x=x0+(x1-x0)*u+ls/2,y=y0+(y1-y0)*u;f.style.letterSpacing=ls>1?ls+'px':'.1em';if(!hit&&x>=xc){hit=true;membrane(A.x0,y-bb.top)}const q=1-.24*Math.max(0,1-Math.abs(x-xc)/55);f.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) scale(${q.toFixed(3)},${(2-q).toFixed(3)})`},rid)){f.remove();return null}
   buildTape(w);shiftTape(0,true);const cs=[...strip.children].filter(c=>!c.classList.contains('bl'));cs.forEach((c,i)=>{c.style.animationDelay=Math.round(i*60*sp())+'ms';c.classList.add('pop')});if(w)sfx('print',w.length);
   anim(240,t=>{f.style.opacity=1-t;if(t>=1)f.remove()});
   if(!await pause(240+60*cs.length,rid)){f.remove();return null}for(const c of cs){c.classList.remove('pop');c.style.animationDelay=''}}
@@ -1097,14 +1101,14 @@ function chip(r){const c=document.createElement('span');c.className='ch'+(r.old?
 function drawRes(){const a=$('rin'),b=$('rout');a.innerHTML='';b.innerHTML='';for(const r of res)(r.acc?a:b).append(chip(r))}
 async function addRes(w,ac,exp,ce,from){
  res=res.filter(x=>x.w!==w);res.push({w,acc:ac,exp,ce});drawRes();
- const t=tapeEl.getBoundingClientRect(),x0=from?from.x:t.left+t.width/2,y0=from?from.y:t.top+t.height/2;
+ const t=tapeEl.getBoundingClientRect(),n=w.length,x0=t.left+headX()-(n?(n+1)/2*CW:0),y0=t.top+t.height/2,LS=n?CW-20:0;
  if(!ac){
-  const f=document.createElement('span');f.className='gl';tex(f,tw(w));fx.append(f);
-  const fall=animP(1150,u=>{const y=u<.18?-14*Math.sin(u/.18*Math.PI/2):-14+(u-.18)**2/(.82**2)*150;f.style.transform=`translate(${x0+u*10}px,${y0+y}px) translate(-50%,-50%) scale(.58) rotate(${u*u*14}deg)`;f.style.opacity=u<.45?1:1-(u-.45)/.55}).then(()=>f.remove());await Promise.race([fall,new Promise(r=>setTimeout(r,RM?0:340*K/spd()))]);
+  for(const c of strip.children)if(c.textContent.trim()){c.style.transition='opacity .4s,transform .4s cubic-bezier(.5,0,.8,.4)';c.style.opacity=0;c.style.transform='translateY(16px)'}
+  const f=document.createElement('span');const fall=animP(340,u=>{const y=u<.18?-14*Math.sin(u/.18*Math.PI/2):-14+(u-.18)**2/(.82**2)*150;f.style.transform=`translate(${x0+u*10}px,${y0+y}px) translate(-50%,-50%) scale(.58) rotate(${u*u*14}deg)`;f.style.opacity=u<.45?1:1-(u-.45)/.55}).then(()=>f.remove());await Promise.race([fall,new Promise(r=>setTimeout(r,RM?0:340*K/spd()))]);
   return;
  }
- const row=$('dmr').children[CURI],q=dWin('dmr'),tx=q.left+q.width/2,ty=q.top+q.height/2,f=document.createElement('span');f.className='gl';f.style.fontSize='38px';f.textContent=w||'ε';fx.append(f);
- {const bb=board.getBoundingClientRect(),A=AR||area(),xc=bb.left+A.x1;let hit=false;sfx('whoosh',.66*K/spd());await animP(660,u=>{const k=ease(u),x=x0+(tx-x0)*k,y=y0+(ty-y0)*k-Math.sin(k*Math.PI)*22,g=.6+.4*Math.min(1,u/.35),q=1-.24*Math.max(0,1-Math.abs(x-xc)/55);if(!hit&&x>=xc&&x0<xc){hit=true;membrane(A.x1,y-bb.top)}f.style.opacity=Math.min(1,u/.15);f.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) scale(${(g*q).toFixed(3)},${(g*(2-q)).toFixed(3)})`});f.remove()}
+ const row=$('dmr').children[CURI],q=dWin('dmr'),tx=q.left+q.width/2,ty=q.top+q.height/2,f=document.createElement('span');f.className='gl';f.style.fontSize='38px';f.textContent=w||'ε';f.style.transform='translate(-999px,-999px)';fx.append(f);for(const c of strip.children){c.style.transition='none';c.style.opacity=0}
+ {const bb=board.getBoundingClientRect(),A=AR||area(),xc=bb.left+A.x1;let hit=false;sfx('whoosh',.66*K/spd());await animP(660,u=>{const k=ease(u),ls=LS*Math.max(0,1-k/.45),x=x0+(tx-x0)*k+ls/2,y=y0+(ty-y0)*k,g=1,q=1-.24*Math.max(0,1-Math.abs(x-xc)/55);f.style.letterSpacing=ls>1?ls+'px':'.1em';if(!hit&&x>=xc&&x0<xc){hit=true;membrane(A.x1,y-bb.top)}f.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) scale(${(g*q).toFixed(3)},${(g*(2-q)).toFixed(3)})`});f.remove()}
  if(!row)return;const sl=row.querySelector('.slot');if(sl){sl.classList.add('full');vprog();sfx('put',Math.min(7,$('dmr').querySelectorAll('.slot.full').length))}
  else{const x=document.createElement('span');x.className='xt';x.innerHTML=dLab(w);row.append(x);void x.offsetWidth;x.classList.add('on')}
 }
@@ -1375,7 +1379,7 @@ function goLevel(i){
  listShown=false;nxBad=false;msel=new Set();$('lc').className='';$('lc').innerHTML='';$('lc').style.transform='';$('lxm').classList.remove('on');{const L=$('lines');L.classList.remove('moved');L.style.left=L.style.right=''}for(const k in BD)delete BD[k];const seed=!S.p[i];won=false;gp=null;gt=null;gSig='';stop();S.lv=i;undo=[];redo=[];sel=null;popK=null;last=null;gS.innerHTML='';gE.innerHTML='';res=[];drawRes();$('lm').className='';$('lm').innerHTML='';$('lm').style.left='';$('cmp').className='on';initCmp();
  
  buildList(baseT(LV[i]));fit();
- if(seed&&LV[i].pre){const W=board.clientWidth,H=board.clientHeight,p=P();p.st=LV[i].pre===2?[{i:0,x:W/2-130,y:H/2,f:false},{i:1,x:W/2+130,y:H/2,f:false}]:LV[i].pre===3?[{i:0,x:W/2-260,y:H/2,f:false},{i:1,x:W/2-40,y:H/2,f:false}]:[{i:0,x:W/2-170,y:H/2,f:false}];p.init=0;p.ed=LV[i].pre===3?[{a:0,b:1,s:['a']}]:[]}
+ if(seed&&LV[i].pre){const W=board.clientWidth,H=(AR||area()).y0+(AR||area()).y1+40,p=P();p.st=LV[i].pre===2?[{i:0,x:W/2-130,y:H/2,f:false},{i:1,x:W/2+130,y:H/2,f:false}]:LV[i].pre===3?[{i:0,x:W/2-260,y:H/2,f:false},{i:1,x:W/2-40,y:H/2,f:false}]:[{i:0,x:W/2-170,y:H/2,f:false}];p.init=0;p.ed=LV[i].pre===3?[{a:0,b:1,s:['a']}]:[]}
  spec();nav();win.value='';idleTape();vd.classList.remove('on');area();P().st.forEach(clampS);LVSW=true;render();LVSW=false;if(P().st.length)drumFill(700,1350);
 }
 tex($('dhd'),'L');document.fonts&&document.fonts.ready.then(()=>fitNat());
