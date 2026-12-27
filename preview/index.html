@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-28T10:00 axis-4">
+<meta name="build" content="2026-12-28T12:00 axis-5">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata · preview</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -124,7 +124,7 @@ html:not(.det) #rows{display:none}
 html.dig .dr{font-family:KaTeX_Main,serif;font-style:normal}
 .dr .slot{display:inline-flex;letter-spacing:0;padding:2px 15px;border:1.3px dashed color-mix(in srgb,var(--ink) 45%,transparent);border-radius:9px;color:color-mix(in srgb,var(--ink) 24%,transparent);transition:color .3s,border-color .3s}
 .dr .slot{position:relative}.dr .slot.full{color:var(--ink)}.dr .slot.done{border-color:transparent}.sring{position:absolute;left:-1.3px;top:-1.3px;overflow:visible;pointer-events:none;transition:opacity .45s}.sring rect{fill:none;stroke:var(--ink);stroke-width:1.8;transition:stroke-dasharray .5s cubic-bezier(.2,.8,.25,1)}.slot.done .sring{opacity:0}.dr .slot.miss{border-color:var(--ink);animation:shk .5s 3}
-.dr .xt{display:inline-block;letter-spacing:0;padding:2px 8px;border-bottom:1.8px dashed var(--ink);opacity:0}.dr .xt.on{opacity:1;animation:shk .5s 3}
+.dr .xt{position:relative;display:inline-block;letter-spacing:0;padding:2px 10px;opacity:0}.dr .xt::after{content:"";position:absolute;left:0;right:0;top:54%;border-top:2px dashed var(--ink)}.dr .xt.on{opacity:1;animation:shk .5s 3}
 .dwin{position:absolute;left:-7px;right:-7px;top:50%;height:86px;margin-top:-43px;box-sizing:border-box;border:1.8px solid var(--ink);border-radius:8px;pointer-events:none}
 .dwin.tk{animation:dtk .2s cubic-bezier(.3,1.6,.5,1)}@keyframes dtk{40%{transform:translateY(3px)}}
 .drum.jam{animation:djam .5s 2}@keyframes djam{20%{transform:translateY(-5px)}40%{transform:translateY(5px)}60%{transform:translateY(-3px)}80%{transform:translateY(2px)}}
@@ -170,6 +170,7 @@ html.lvo #lvb{transform:none}
 #hd #top{bottom:calc(34% + 206px)}
 #prow{position:fixed;left:0;right:0;top:calc(66% + 82px);padding:0;z-index:4;pointer-events:none}#prow>*{pointer-events:auto}
 #trow{position:fixed;left:0;right:0;top:calc(66% - 56px);padding:0;z-index:1;pointer-events:none}#trow>*{pointer-events:auto}
+#hd #ltip,#hd #top.cap #ltip,#hd #top.tip #ltip{top:auto;bottom:100%;left:auto;right:16px;width:max-content;min-width:380px;max-width:72vw;box-sizing:border-box;transform:none;white-space:normal;text-align:center;margin:0 0 8px;font-size:14px}#hd #ltip .tx{font-size:20px;background:var(--bg)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:9}
 .gl{position:absolute;left:0;top:0;font:italic 38px/1 KaTeX_Math,serif;color:var(--ink);will-change:transform}
 .st .hit{fill:transparent}
@@ -353,7 +354,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mt)">PREVIEW · build 2026-12-28 · 10:00 · axis-4</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mt)">PREVIEW · build 2026-12-28 · 12:00 · axis-5</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -1371,7 +1372,7 @@ function applyView(){const D=lvl(),lg=$('lang'),av={m:1,e:false,n:!!D.t},dn=S.do
  for(const d of lg.children)d.classList.toggle('on',d.dataset.v===v);
  for(const b of $('vsel').children){b.classList.toggle('on',b.dataset.v===v);b.disabled=!av[b.dataset.v];b.setAttribute('aria-pressed',b.dataset.v===v)}
  const tp=$('ltip');tp.innerHTML='';
- for(const k of['m','e','n'])if(k!==v&&av[k]&&(cap?k==='n':S.hints)){const x=document.createElement('span');if(k==='n'){x.className='tt';x.innerHTML=natH(D.t)}else{x.className='tx';tex(x,k==='m'?'L='+D.s:expL(D))}tp.append(x)}
+ if(cap||S.hints){const x=document.createElement('span');if(cap){x.className='tt';x.innerHTML=natH(D.t)}else{x.className='tx';tex(x,expL(D))}tp.append(x)}
  $('top').classList.toggle('cap',cap);lg.classList.toggle('has',!cap&&!!tp.firstChild);$('vsel').classList.toggle('off',!(D.t&&!D.noex));$('hnt').textContent='hints: '+(S.hints?'on':'off')}
 function spec(){
  const D=lvl(),lg=$('lang');root.classList.toggle('dig',D.sig.some(c=>/\d/.test(c)));lg.innerHTML='<div class="vw" data-v="m"></div><div class="vw" data-v="e"></div><div class="vw" data-v="n"></div>';
