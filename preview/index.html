@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-27T23:00 axis-3">
+<meta name="build" content="2026-12-28T10:00 axis-4">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata · preview</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -119,7 +119,7 @@ html:not(.det) #rows{display:none}
 .drum::before,.drum::after{content:"";position:absolute;top:0;bottom:0;border-left:1.3px solid var(--ink);opacity:.3;-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent)}
 .drum::before{left:0}.drum::after{right:0}
 .dr{position:absolute;left:0;right:0;top:50%;height:72px;margin-top:-36px;display:flex;align-items:center;justify-content:center;font:italic 38px/1 KaTeX_Math,serif;letter-spacing:.1em;will-change:transform,opacity;pointer-events:none}
-.dr::before,.dr::after{content:"";position:absolute;top:0;width:10px;border-top:1.3px solid var(--ink);opacity:.55}.dr::before{left:0}.dr::after{right:0}
+.dr::before,.dr::after{content:"";position:absolute;top:0;width:10px;border-top:1.3px solid var(--ink);opacity:.55}.dr::before{left:0}.dr::after{right:0}#dmr .dr::before,#dmr .dr::after{bottom:0;box-sizing:border-box;border-left:0 solid var(--ink);border-right:0 solid var(--ink);transition:opacity .35s,border-width .35s}#dmr .dr.ok::before{opacity:1;border-top-width:1.8px;border-left-width:1.8px}#dmr .dr.ok::after{opacity:1;border-top-width:1.8px;border-right-width:1.8px}
 .dr:not(.seen)>*{visibility:hidden}
 html.dig .dr{font-family:KaTeX_Main,serif;font-style:normal}
 .dr .slot{display:inline-flex;letter-spacing:0;padding:2px 15px;border:1.3px dashed color-mix(in srgb,var(--ink) 45%,transparent);border-radius:9px;color:color-mix(in srgb,var(--ink) 24%,transparent);transition:color .3s,border-color .3s}
@@ -353,7 +353,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mt)">PREVIEW · build 2026-12-27 · 23:00 · axis-3</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mt)">PREVIEW · build 2026-12-28 · 10:00 · axis-4</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -717,7 +717,8 @@ function moveGo(){
  if(won&&c&&!running){const q=c.getBoundingClientRect();gx=Math.round(q.left+q.width/2-(bx+r.width/2));gy=Math.round(q.bottom+16-by)}else gx=gy=0;
  gx=gy=0;
 }
-function vprog(){const a=$('dmr').querySelectorAll('.slot').length,f=$('dmr').querySelectorAll('.slot.full').length;$('vring').firstElementChild.setAttribute('stroke-dasharray',(won?100:a?Math.round(100*f/a):0)+' 100')}
+function rowOk(i){const r=$('dmr').children[i];if(r&&r.classList.contains('dr'))r.classList.add('ok');vprog()}
+function vprog(){const a=$('dmr').querySelectorAll('.dr:not(.blank)').length,f=$('dmr').querySelectorAll('.dr.ok').length;$('vring').firstElementChild.setAttribute('stroke-dasharray',(won?100:a?Math.round(100*f/a):0)+' 100')}
 function slotFill(sl){if(!sl||sl.classList.contains('full'))return;sl.classList.add('full');if(RM){sl.classList.add('done');return}
  const w=sl.offsetWidth,h=sl.offsetHeight;sl.insertAdjacentHTML('beforeend',`<svg class="sring" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect x=".9" y=".9" width="${w-1.8}" height="${h-1.8}" rx="8.4" pathLength="100" stroke-dasharray="0 100"/></svg>`);
  const r=sl.lastChild.firstChild;void r.getBoundingClientRect();r.setAttribute('stroke-dasharray','100 100');setTimeout(()=>sl.classList.add('done'),620)}
@@ -1109,11 +1110,11 @@ async function addRes(w,ac,exp,ce,from){
  const t=tapeEl.getBoundingClientRect(),n=w.length,x0=n?t.left+headX()-(n+1)/2*CW:from?from.x:t.left+headX(),y0=n||!from?t.top+t.height/2:from.y,LS=n?CW-20:0;
  if(!ac){
   if(!exp)sfx('put',Math.min(7,CURI+1));
-  for(const c of strip.children)if(c.textContent.trim()){c.style.transition='opacity .4s,transform .4s cubic-bezier(.5,0,.8,.4)';c.style.opacity=0;c.style.transform='translateY(16px)'}
+  {const L=[...strip.children].filter(c=>c.textContent.trim()).map(c=>{const r=c.getBoundingClientRect(),g=document.createElement('span');g.className='gl';g.style.fontSize='38px';g.textContent=c.textContent;fx.append(g);return{g,x:r.left+r.width/2,y:r.top+r.height/2}});buildTape('');shiftTape(0,true);const put=u=>{for(const l of L){l.g.style.transform=`translate(${l.x}px,${l.y+18*u*u}px) translate(-50%,-50%)`;l.g.style.opacity=.3*(1-u)}};put(0);animP(420,put).then(()=>{for(const l of L)l.g.remove()})}
   const f=document.createElement('span');const fall=animP(340,u=>{const y=u<.18?-14*Math.sin(u/.18*Math.PI/2):-14+(u-.18)**2/(.82**2)*150;f.style.transform=`translate(${x0+u*10}px,${y0+y}px) translate(-50%,-50%) scale(.58) rotate(${u*u*14}deg)`;f.style.opacity=u<.45?1:1-(u-.45)/.55}).then(()=>f.remove());await Promise.race([fall,new Promise(r=>setTimeout(r,RM?0:340*K/spd()))]);
   return;
  }
- const row=$('dmr').children[CURI],q=dWin('dmr'),tx=q.left+q.width/2,ty=q.top+q.height/2,f=document.createElement('span');f.className='gl';f.style.fontSize='38px';f.textContent=w||'ε';f.style.transform='translate(-999px,-999px)';fx.append(f);for(const c of strip.children){c.style.transition='none';c.style.opacity=0}
+ const row=$('dmr').children[CURI],q=dWin('dmr'),tx=q.left+q.width/2,ty=q.top+q.height/2,f=document.createElement('span');f.className='gl';f.style.fontSize='38px';f.textContent=w||'ε';f.style.transform='translate(-999px,-999px)';fx.append(f);buildTape('');shiftTape(0,true);
  {const bb=board.getBoundingClientRect(),A=AR||area(),xc=bb.left+A.x1;let hit=false;await animP(660,u=>{const k=ease(u),ls=LS*Math.max(0,1-k/.45),x=x0+(tx-x0)*k+ls/2,y=y0+(ty-y0)*k,g=1,q=1-.24*Math.max(0,1-Math.abs(x-xc)/55);f.style.letterSpacing=ls>1?ls+'px':'.1em';if(!w)f.style.opacity=Math.min(1,Math.max(0,(k-.15)/.35));if(!hit&&x>=xc&&x0<xc){hit=true;membrane(A.x1,y-bb.top)}f.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) scale(${(g*q).toFixed(3)},${(g*(2-q)).toFixed(3)})`});f.remove()}
  if(!row)return;const sl=row.querySelector('.slot');if(sl){slotFill(sl);vprog();sfx('put',Math.min(7,CURI+1))}
  else{const x=document.createElement('span');x.className='xt';x.innerHTML=dLab(w);row.append(x);void x.offsetWidth;x.classList.add('on')}
@@ -1140,11 +1141,11 @@ async function verify(){
   fast=base.has(w)?1.25:2.2;const r=await play(w,rid,null,dWin('dml'));fast=1.25;if(!r||rid!==RID)return;
   const e=acc(D,w);verdict(w,r,e);const bad=r.acc!==e;if(bad){ch.ce=w;ch.exp=e;ceR={...r,exp:e}}const failNow=()=>{dJam();markErr(r);setTimeout(()=>{if(rid!==RID)return;nxBad=true;xT=performance.now()+2600;vbtn();setTimeout(vbtn,2650)},RM?0:260)};if(bad&&!r.acc){const sl=$('dmr').children[ix].querySelector('.slot');sl&&sl.classList.add('miss');failNow();sfx('no')}await addRes(w,r.acc,e,bad,r.pt);
   if(bad){if(r.acc)failNow();if(!await pause(480,rid))return;stopped=true;break}
-  if(!await pause(240,rid))return;
+  rowOk(ix);if(!await pause(240,rid))return;
  }
  qset(rn?2:1);listShown=true;revealed[S.lv]=1;clearCur();idleTape();
  if(!stopped&&DROWS[DROWS.length-1]===null){const di=DROWS.length-1,dots=$('dmr').children[di].querySelector('.slot');if(!await rollD(di,rid))return;
-  const Wp=!pumped[S.lv]&&!RM&&pumpWit(p);if(Wp){pumped[S.lv]=1;if(!await pause(250,rid))return;if(!await pumpAnim(p,Wp,dots,rid))return}slotFill(dots);vprog();sfx('dclick')}
+  const Wp=!pumped[S.lv]&&!RM&&pumpWit(p);if(Wp){pumped[S.lv]=1;if(!await pause(250,rid))return;if(!await pumpAnim(p,Wp,dots,rid))return}slotFill(dots);rowOk(DROWS.length-1);sfx('dclick')}
  openBox();
  await new Promise(r=>setTimeout(r,RM?0:450));if(rid!==RID)return;
  if(ch.ok){sfx('eq');for(const w of document.querySelectorAll('.dwin')){w.classList.remove('tk');void w.offsetWidth;w.classList.add('tk')}}
