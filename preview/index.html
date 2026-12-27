@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-28T12:00 axis-5">
+<meta name="build" content="2026-12-28T14:00 axis-6">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata · preview</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -354,7 +354,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mt)">PREVIEW · build 2026-12-28 · 12:00 · axis-5</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mt)">PREVIEW · build 2026-12-28 · 14:00 · axis-6</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -756,7 +756,7 @@ function areaFlash(x,y){const a=AR||area();areaLit(Math.max(a.x0,Math.min(a.x1,x
 function clampS(s){const a=AR||area(),m=R+10;s.x=Math.max(a.x0+m+34,Math.min(a.x1-m,s.x));s.y=Math.max(a.y0+m+22,Math.min(a.y1-m,s.y))}
 function areaNear(L){const a=AR||area(),m=R+10;let d=1e9,n=L[0];for(const s of L){const e=Math.min(s.x-a.x0-m-34,a.x1-m-s.x,s.y-a.y0-m-22,a.y1-m-s.y);if(e<d){d=e;n=s}}areaLit(n.x,n.y,Math.max(0,Math.min(1,(90-d)/90))*.95)}
 let lfIdle=0;const lf=$('lf');let lfP=null,lfT=null,lfRaf=0,lfOn=false,lfLv=-1,LVSW=false;
-const lfGeom=()=>{const m=lf.querySelector('.mrel'),r=lf.getBoundingClientRect(),q=m?m.getBoundingClientRect():r;return{ex:q.left+q.width/2-r.left,h:r.height}};
+const lfGeom=()=>{const m=lf.querySelector('.mrel'),r=lf.getBoundingClientRect(),q=m?m.getBoundingClientRect():r;return{ex:r.width/2,h:r.height}};
 function lfPut(){const g=lfGeom();lf.style.transform=`translate(${(lfP.x-g.ex).toFixed(2)}px,${(lfP.y-g.h-12).toFixed(2)}px)`}
 function lfAim(x,y,now){const b=board.getBoundingClientRect(),a=AR||area(),g=lfGeom(),w=lf.getBoundingClientRect().width;lfT={x:Math.max(b.left+a.x0+g.ex+16,Math.min(Math.max(b.left+a.x0+g.ex+16,b.left+a.x1-(w-g.ex)-16),x)),y:Math.max(b.top+a.y0+70,Math.min(b.top+a.y1-8,y))};if(!lfP||now||RM){lfP={...lfT};lfPut();return}if(!lfRaf)lfRaf=requestAnimationFrame(lfStep)}
 let lfN=0;function lfStep(n){lfRaf=0;if(!lfOn)return;const dt=Math.min(50,lfN?n-lfN:16),k=1-Math.exp(-dt/140);lfN=n;lfP.x+=(lfT.x-lfP.x)*k;lfP.y+=(lfT.y-lfP.y)*k;if(Math.hypot(lfT.x-lfP.x,lfT.y-lfP.y)<.3){lfP={...lfT};lfN=0}else lfRaf=requestAnimationFrame(lfStep);lfPut()}
@@ -1260,17 +1260,17 @@ function pumpWit(p){
  return best;
 }
 async function pumpAnim(p,W,dots,rid){
- const N=11,steps=[],add=(P_,k)=>{for(let i=0;i<P_.s.length;i++)steps.push({c:P_.s[i],a:P_.q[i],b:P_.q[i+1],k})};
+ const N=22,steps=[],add=(P_,k)=>{for(let i=0;i<P_.s.length;i++)steps.push({c:P_.s[i],a:P_.q[i],b:P_.q[i+1],k})};
  add(W.u,-1);for(let k=0;k<N;k++)add(W.v,k);add(W.w,N);
  const word=steps.map(x=>x.c).join('');tapeIdle=false;buildTape(word);
- [...strip.children].forEach((c,i)=>{if(!steps[i])return;const sk=steps[i].k;if(sk>=0&&sk<N)c.style.opacity=Math.max(.12,1-sk*.11)});
+ [...strip.children].forEach((c,i)=>{if(!steps[i])return;const sk=steps[i].k;if(sk>=0&&sk<N)c.style.opacity=Math.max(.12,1-sk*.05)});
  shiftTape(0,true);head.style.opacity='';
  const at=(g,x,y)=>{g.setAttribute('transform',`translate(${x},${y})`);g._x=x;g._y=y};
  const tok=mk('g','tok');tok.innerHTML='<circle r="8"/>';gT.append(tok);const I=st(p.init);at(tok,I.x-R-44,I.y);
  if(!await tween(420,t=>{const u=ease(t);at(tok,I.x-R-44+(R+44)*u,I.y)},rid))return false;setCurs([p.init]);
  let dt=430;
  for(let i=0;i<steps.length;i++){const x=steps[i];
-  if(x.k>=0&&x.k<N&&i>0&&steps[i-1].k!==x.k&&x.k>0)dt=Math.max(16,dt*.6);if(x.k===N)dt=300;
+  if(x.k>=0&&x.k<N&&i>0&&steps[i-1].k!==x.k&&x.k>0)dt=Math.max(12,dt*.8);
   const A=st(x.a),B=st(x.b),ge=gE.querySelector(`.ed[data-k="${x.a}-${x.b}"]:not(.gone) .ln`);if(!ge)return false;const L=ge.getTotalLength();
   setCurs([]);if(dt*sp()>40||i%3===0)sfx('key');shiftTape(i+1,false,dt);
   if(!await tween(dt,t=>{const u=t<.15?0:t>.85?1:(t-.15)/.7,pp=ge.getPointAtLength(u*L),q=t<.15?{x:A.x+(pp.x-A.x)*t/.15,y:A.y+(pp.y-A.y)*t/.15}:t>.85?{x:pp.x+(B.x-pp.x)*(t-.85)/.15,y:pp.y+(B.y-pp.y)*(t-.85)/.15}:pp;at(tok,q.x,q.y)},rid))return false;
