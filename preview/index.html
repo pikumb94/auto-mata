@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-29T14:00 tutorial-fail">
+<meta name="build" content="2026-12-29T15:00 eps-tip">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -356,7 +356,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mt)">build 2026-12-29 · 14:00 · tutorial-fail</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mt)">build 2026-12-29 · 15:00 · eps-tip</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -1205,8 +1205,8 @@ const dMore=(D,T)=>{const t=new Set(T);return refInf(D)||enumRef(D,40).some(w=>!
 const dLab=w=>w?[...w].map(c=>`<span>${c}</span>`).join(''):'ε';
 const BLK='<div class="dr blank seen"></div>'.repeat(9);
 function drumBuild(T,keep){const D=lvl(),seen=listVis()?' seen':'';DROWS=[...T];if(dMore(D,T))DROWS.push(null);DDIRTY=false;
- $('dml').innerHTML=DROWS.map(w=>`<div class="dr${seen}"><span${w===''?' data-tip="ε is the empty word: no letters at all"':''}>${w==null?'…':dLab(w)}</span></div>`).join('')+BLK+'<div class="dwin"></div>';
- $('dmr').innerHTML=DROWS.map(w=>`<div class="dr${seen}">${w==null?'<span class="slot more">…</span>':acc(D,w)?`<span class="slot"${w===''?' data-tip="ε is the empty word: no letters at all"':''}>${dLab(w)}</span>`:''}</div>`).join('')+BLK+'<div class="dwin"></div>';
+ $('dml').innerHTML=DROWS.map(w=>`<div class="dr${seen}"><span${w===''?' data-tip="'+EPS+'"':''}>${w==null?'…':dLab(w)}</span></div>`).join('')+BLK+'<div class="dwin"></div>';
+ $('dmr').innerHTML=DROWS.map(w=>`<div class="dr${seen}">${w==null?'<span class="slot more">…</span>':acc(D,w)?`<span class="slot"${w===''?' data-tip="'+EPS+'"':''}>${dLab(w)}</span>`:''}</div>`).join('')+BLK+'<div class="dwin"></div>';
  for(const d of[$('dml'),$('dmr')])d.classList.remove('jam');++DTK;setDrum(keep?Math.min(DP,DROWS.length-1):0);DQ=Math.round(DP*3);++FTK;OFF.dml=OFF.dmr=0;for(const d of[$('dml'),$('dmr')])d.classList.toggle('mt',!keep&&!RM);$('dhd').classList.toggle('wait',!keep&&!RM);vprog()}
 const OFF={dml:0,dmr:0};
 function setDrum(p){DP=p;for(const id of['dml','dmr'])[...$(id).querySelectorAll('.dr')].forEach((r,j)=>{const th=(j-p-OFF[id])*.44;if(Math.abs(th)>1.5){r.style.opacity=0;return}const c=Math.cos(th),y1=165*Math.sin(Math.max(-1.5708,th-.22)),y2=165*Math.sin(Math.min(1.5708,th+.22));r.style.opacity=(c*c).toFixed(3);r.style.transform=`translateY(${((y1+y2)/2).toFixed(1)}px) scaleY(${((y2-y1)/72).toFixed(3)})`})}
@@ -1372,14 +1372,16 @@ function nav(){if(lvOpen())lvbar();
 }
 $('nav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)goLevel(+b.dataset.l)});
 function expL(D){const T=new Set(baseT(D)),ws=[...T].filter(w=>acc(D,w)).sort(slx),more=refInf(D)||enumRef(D,40).some(w=>!T.has(w));return 'L=\\{\\,'+ws.map(td).join(',\\ ')+(more?',\\ \\ldots':'')+'\\,\\}'}
-const natH=t=>'“'+t.replace(/\[(\w+)\]/g,'‘<span class="lit">$1</span>’')+'”';
+const natH=t=>'“'+t.replace(/ε/g,'<span data-tip="ε is the empty word: no letters at all">ε</span>').replace(/\[(\w+)\]/g,'‘<span class="lit">$1</span>’')+'”';
 function fitNat(){const k=$('lang').querySelector('[data-v="m"] .katex');if(!k)return;k.style.fontSize='';const W=$('lang').clientWidth-4;let mx=0;for(const x of k.querySelectorAll('.base'))mx=Math.max(mx,x.getBoundingClientRect().width);if(mx>W)k.style.fontSize=(1.3*W/mx).toFixed(3)+'em'}
+const EPS='ε is the empty word: no letters at all';
+function epsTips(el){for(const x of el.querySelectorAll('.katex-html span'))if(!x.firstElementChild&&x.textContent==='ε')x.dataset.tip=EPS}
 function applyView(){const D=lvl(),lg=$('lang'),av={m:1,e:false,n:!!D.t},dn=S.done[S.lv]!=null,want=S.view||(dn?'m':'n'),v=av[want]?want:'m',cap=!S.view&&dn&&av.n;
  for(const d of lg.children)d.classList.toggle('on',d.dataset.v===v);
  for(const b of $('vsel').children){b.classList.toggle('on',b.dataset.v===v);b.disabled=!av[b.dataset.v];b.setAttribute('aria-pressed',b.dataset.v===v)}
  const tp=$('ltip');tp.innerHTML='';
  if(cap||S.hints){const x=document.createElement('span');if(cap){x.className='tt';x.innerHTML=natH(D.t)}else{x.className='tx';tex(x,expL(D))}tp.append(x)}
- $('top').classList.toggle('cap',cap);lg.classList.toggle('has',!cap&&!!tp.firstChild);$('vsel').classList.toggle('off',!(D.t&&!D.noex));$('hnt').textContent='hints: '+(S.hints?'on':'off')}
+ epsTips($('top'));$('top').classList.toggle('cap',cap);lg.classList.toggle('has',!cap&&!!tp.firstChild);$('vsel').classList.toggle('off',!(D.t&&!D.noex));$('hnt').textContent='hints: '+(S.hints?'on':'off')}
 function spec(){
  const D=lvl(),lg=$('lang');root.classList.toggle('dig',D.sig.some(c=>/\d/.test(c)));lg.innerHTML='<div class="vw" data-v="m"></div><div class="vw" data-v="e"></div><div class="vw" data-v="n"></div>';
  const[vm,ve,vn]=lg.children;tex(vm,'L='+D.s);if(!D.noex)tex(ve,expL(D),true);if(D.t){vn.innerHTML='<span class="nk"></span><span class="nt"></span>';tex(vn.firstChild,'L=');vn.lastChild.innerHTML=natH(D.t)}
