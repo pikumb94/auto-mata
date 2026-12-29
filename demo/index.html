@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-29T10:00 tutorial">
+<meta name="build" content="2026-12-29T12:00 own-word">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>auto-mata · animation check</title>
 <meta name="claude:search" content="auto-mata: a minimal puzzle game about building finite state automata on a blank sheet, white by day and black by night, with calm ambient music. The player reads a formal language in mathematical notation, draws states and transitions with gestures, and watches symbols travel from the tape through the automaton. Verification checks exact equivalence and shows the shortest counterexample. An educational formal-languages puzzle in a LaTeX, Computer Modern style.">
@@ -171,6 +171,7 @@ html.lvo #lvb{transform:none}
 #prow{position:fixed;left:0;right:0;top:calc(66% + 82px);padding:0;z-index:4;pointer-events:none}#prow>*{pointer-events:auto}
 #trow{position:fixed;left:0;right:0;top:calc(66% - 56px);padding:0;z-index:1;pointer-events:none}#trow>*{pointer-events:auto}
 #hd #ltip,#hd #top.cap #ltip,#hd #top.tip #ltip{top:auto;bottom:100%;left:auto;right:16px;width:max-content;min-width:380px;max-width:72vw;box-sizing:border-box;transform:none;white-space:normal;text-align:center;margin:0 0 8px;font-size:14px}#hd #ltip .tx{font-size:20px;background:var(--bg)}
+.drum,#top{transition:opacity .4s}html.own .drum,html.own #hd #top{opacity:.3}html.own #strip .c:not(.bl){border-color:var(--ink)}html.own #strip .c.bl{border-color:color-mix(in srgb,var(--ink) 50%,transparent)}html.own #verify{border-style:solid;border-color:var(--ink)}html.own #vring{opacity:0}#verify .vi,#verify .vi *{pointer-events:none}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:9}
 .gl{position:absolute;left:0;top:0;font:italic 38px/1 KaTeX_Math,serif;color:var(--ink);will-change:transform}
 .st .hit{fill:transparent}
@@ -354,7 +355,7 @@ html.dig #strip .c,html.dig .ti .c,html.dig .el,html.dig .tok text,html.dig #pop
  <div id="vd" aria-live="polite"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="mk"></span></div>
  <aside id="det" aria-label="Details">
   <nav id="nav" aria-label="Levels"></nav>
-  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mt)">ANIMATION CHECK · build 2026-12-29 · 10:00 · tutorial</p>
+  <p id="ver" style="margin:0 0 6px;font-size:13px;color:var(--mt)">ANIMATION CHECK · build 2026-12-29 · 12:00 · own-word</p>
   <p id="minq" style="margin:0 0 6px"></p>
   <div id="tuple"></div>
   <div class="tw"><table id="dt"></table></div>
@@ -725,7 +726,8 @@ function vprog(){const a=$('dmr').querySelectorAll('.dr:not(.blank)').length,f=$
 function slotFill(sl){if(!sl||sl.classList.contains('full'))return;sl.classList.add('full');if(RM){sl.classList.add('done');return}
  const w=sl.offsetWidth,h=sl.offsetHeight;sl.insertAdjacentHTML('beforeend',`<svg class="sring" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect x=".9" y=".9" width="${w-1.8}" height="${h-1.8}" rx="8.4" pathLength="100" stroke-dasharray="0 100"/></svg>`);
  const r=sl.lastChild.firstChild;void r.getBoundingClientRect();r.setAttribute('stroke-dasharray','100 100');setTimeout(()=>sl.classList.add('done'),620)}
-function vbtn(){const v=$('verify'),go=won&&canNext();$('dhd').classList.toggle('on',won);$('rc').classList.toggle('can',!go&&canNext());v.firstChild.innerHTML=nxBad&&performance.now()<xT?icX:running&&fast>1?STOP:go?NEXT:PLAY;v.classList.toggle('go',go);v.classList.toggle('xs',!go&&nxBad&&performance.now()<xT);vprog();v.classList.toggle('lock',(running&&fast>1&&lockStop())||(!running&&TG()&&hk!=='verify'));$('nx').innerHTML=nxBad&&!go?icX:NEXT;$('nx').classList.toggle('bad',nxBad&&!go);$('rc').classList.toggle('go',go)}
+let OWNRUN=false;const ENT='<svg viewBox="0 0 20 16"><path d="M16 2v6.5H4.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M8.5 4.5L4 8.5l4.5 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>',ownW=()=>!running&&!!win.value;
+function vbtn(){const v=$('verify'),go=won&&canNext();root.classList.toggle('own',ownW());$('dhd').classList.toggle('on',won);$('rc').classList.toggle('can',!go&&canNext());{const ic=nxBad&&performance.now()<xT?icX:running&&(fast>1||OWNRUN)?STOP:ownW()?ENT:go?NEXT:PLAY;if(v._ic!==ic){v._ic=ic;v.firstChild.innerHTML=ic}}v.classList.toggle('go',go);v.classList.toggle('xs',!go&&nxBad&&performance.now()<xT);vprog();v.classList.toggle('lock',(running&&fast>1&&lockStop())||(!running&&TG()&&hk!=='verify'));$('nx').innerHTML=nxBad&&!go?icX:NEXT;$('nx').classList.toggle('bad',nxBad&&!go);$('rc').classList.toggle('go',go)}
 function goNext(){const n=S.lv+1;if(n>=LV.length)return;document.body.classList.add('swap');setTimeout(()=>{goLevel(n);document.body.classList.remove('swap');setTimeout(()=>sfx('chime'),300)},RM?0:540)}
 function clearErr(){for(const g of gS.querySelectorAll('.err,.erx'))g.classList.remove('err','erx')}
 function markErr(r){if(!r||r.q==null)return;const g=gS.querySelector(`.st[data-i="${r.q}"]:not(.gone)`);if(!g)return;clearErr();void g.getBoundingClientRect();g.classList.add(r.acc?'erx':'err');if(!r.acc)shake(r.q);sfx('rej')}
@@ -989,7 +991,7 @@ function shake(i){const s=st(i),g=gS.querySelector(`.st[data-i="${i}"]:not(.gone
 win.addEventListener('focus',()=>{wPrev=win.value.length;if(running)return;tapeIdle=false;tapeEl.classList.add('typing');tapeEl.classList.remove('ph');clearCur();vd.classList.remove('on');strip.innerHTML=cells(win.value);shiftTape(win.value.length,false,260);guide()});
 win.addEventListener('blur',()=>{tapeEl.classList.remove('typing');if(running)return;const v=win.value;tapeIdle=!v;strip.innerHTML=cells(v);shiftTape(v.length,true);guide()});
 let wPrev=0;
-win.addEventListener('input',()=>{const v=[...win.value].filter(c=>SIG().includes(c)).join('');if(v!==win.value)win.value=v;if(running)return;const del=v.length<wPrev;wPrev=v.length;strip.innerHTML=cells(v);shiftTape(v.length);sfx(del?'keylow':'key')});
+win.addEventListener('input',()=>{const v=[...win.value].filter(c=>SIG().includes(c)).join('');if(v!==win.value)win.value=v;if(running)return;const del=v.length<wPrev;wPrev=v.length;strip.innerHTML=cells(v);shiftTape(v.length);sfx(del?'keylow':'key');vbtn()});
 win.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();win.blur();go(false)}});
 const cellW=it=>it.querySelector('.c').getBoundingClientRect().width;
 function vp(x,y){const r=svg.getBoundingClientRect();return{x:r.left+x,y:r.top+y}}
@@ -1065,7 +1067,7 @@ function verdict(w,r,exp){
  say(t1,mem(w,r.acc,'L(M)'),mem(w,exp,'L'),r.acc===exp?'✓':'✗');
 }
 function stop(){
- RID++;running=false;stepping=false;fast=1;noSpd=false;qk=1;++MBK;areaEl.style.transition='';areaEl.style.opacity=0;if(boxOn||BX||MOV||TUP)openBox(true);if(stepRes){const f=stepRes;stepRes=null;f()}
+ RID++;running=false;stepping=false;fast=1;noSpd=false;qk=1;OWNRUN=false;++MBK;areaEl.style.transition='';areaEl.style.opacity=0;if(boxOn||BX||MOV||TUP)openBox(true);if(stepRes){const f=stepRes;stepRes=null;f()}
  fx.innerHTML='';gH.innerHTML='';gT.innerHTML='';clearCur();for(const e of document.querySelectorAll('.rd'))e.classList.remove('rd');
  for(const s of(S.p[S.lv]||{st:[]}).st){const g=gS.querySelector(`.st[data-i="${s.i}"]:not(.gone)`);if(g)g.setAttribute('transform',`translate(${s.x},${s.y})`)}
  ui();
@@ -1076,9 +1078,9 @@ function ui(){
  vbtn();place();guide();
 }
 async function go(step){
- stop();const rid=++RID;running=true;stepping=step;sel=null;popK=null;learn('own');ui();
+ stop();const rid=++RID;running=true;OWNRUN=true;stepping=step;sel=null;popK=null;learn('own');ui();
  const w=win.value;{const T=DROWS.filter(x=>x!=null);if(!T.includes(w))drumBuild([...T,w].sort(slx),true)}if(!await closeBox(rid))return;if(!await rollD(DROWS.indexOf(w),rid))return;const r=await play(w,rid);
- if(rid!==RID)return;openBox();const exp=acc(lvl(),w);if(r){verdict(w,r,exp);last={...r,exp};await addRes(w,r.acc,exp,false,r.pt);if(r.acc!==exp){if(!r.acc){const sl=$('dmr').children[CURI].querySelector('.slot');sl&&sl.classList.add('miss')}dJam()}}running=false;stepping=false;ui();
+ if(rid!==RID)return;openBox();const exp=acc(lvl(),w);if(r){verdict(w,r,exp);last={...r,exp};await addRes(w,r.acc,exp,false,r.pt);if(r.acc!==exp){if(!r.acc){const sl=$('dmr').children[CURI].querySelector('.slot');sl&&sl.classList.add('miss')}dJam()}}running=false;stepping=false;ui();OWNRUN=false;win.value='';idleTape();vbtn();
 }
 $('step').onclick=()=>{if(running&&stepping){if(stepRes)stepRes()}else if(running&&fast===1){stepping=true}else if(!running)go(true)};
 function setSpeed(i){spi=i;speed=SPS[i];if(!i)qk=1;$('spd').textContent=$('spg').textContent=(i+1)+'×';$('spg').classList.toggle('x',i>0)}
@@ -1125,6 +1127,8 @@ async function addRes(w,ac,exp,ce,from){
 const tutRan={};const lockStop=()=>TUT()&&!tutRan[S.lv];
 function nope(){const v=$('verify');v.classList.remove('nope');void v.offsetWidth;v.classList.add('nope');sfx('no')}
 async function verify(){
+ if(running&&OWNRUN){stop();win.value='';idleTape();vbtn();return}
+ if(ownW()&&!TG()){win.blur();go(false);return}
  if(!running&&won&&canNext()){goNext();return}
  if(running&&fast>1){if(lockStop()){nope();return}stop();return}
  if(!running&&TG()&&hk!=='verify'){nope();return}
